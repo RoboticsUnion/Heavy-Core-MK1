@@ -49,6 +49,11 @@ class DataPrep {
                 R"(^\s*-?[0-9]+([.][0-9]+)?([,\s]+-?[0-9]+([.][0-9]+)?){5}\s*$)"
             )},
 
+            // Relative movement (offset to current position)
+            {"MOVEREL", std::regex(
+                R"(^\s*-?[0-9]+([.][0-9]+)?([,\s]+-?[0-9]+([.][0-9]+)?){5}\s*$)"
+            )},
+
             // Chamber commands
             {"CHAMBER", std::regex(
                 R"(^\s*(FAN (ON|OFF|SPEED\+|SPEED-|AUTO)|LIGHTS (ON|OFF)|PSU (ON|OFF)|READ - (HUM|PRESS|TEMP|CONTROLER TEMP))\s*$)"
@@ -67,12 +72,22 @@ class DataPrep {
 
             // Settings
             {"SET", std::regex(
-                R"(^\s*(SPEED|ACCEL|DECEL)\[(100|[1-9][0-9]?)\]|HOME\[[0-6]\]\s*$)"
+                R"(^\s*(?:(SPEED|ACCEL|DECEL)\[(100|[1-9][0-9]?)\]|HOME\[[0-6]\]|SET\s+CONFIG-NOW)\s*$)"
             )},
+
 
             // Standalone HOME command
             {"HOME", std::regex(
                 R"(^\s*\[[0-6]\]\s*$)"
+            )},
+
+            // ROUND command
+            {"ROUND", std::regex(
+                R"(^\s*RAD\s+([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|1000)\s*[+-]\s*([0-9]|[1-9][0-9]|[12][0-9][0-9]|3[0-5][0-9]|360)\s*$)"
+            )},
+
+            {"STAND", std::regex(
+                R"(^\s*[1-9][0-9]{0,5}\s*$)"
             )}
 };
 

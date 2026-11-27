@@ -69,18 +69,40 @@ class DeCode {
 
         struct REPEAT
         {
-            int X;
-            int Y;
-            int Z;
-            int Rx;
-            int Ry;
-            int Rz;
+            double X;
+            double Y;
+            double Z;
+            double Rx;
+            double Ry;
+            double Rz;
 
             int repeat_nbr;
 
-            int changex;
-            int changey;
-            int changez;
+            double changex;
+            double changey;
+            double changez;
+        };
+
+        struct ROUND
+        {
+            double radius;
+            std::string dr;
+            double radius_lenght;
+        };
+
+        struct STAND
+        {
+            double dellay;
+        };
+
+        struct MOVEREL
+        {
+            double X;
+            double Y;
+            double Z;
+            double Rx;
+            double Ry;
+            double Rz;
         };
 
         struct functions{
@@ -96,6 +118,9 @@ class DeCode {
             std::vector<HOME> home;
             std::vector<XSTOPX> xstopx;
             std::vector<XENDX> xendx;
+            std::vector<STAND> stand;
+            std::vector<MOVEREL> moverel;
+            std::vector<ROUND> rnd;
         };
 
         functions active_functions;
@@ -113,7 +138,10 @@ class DeCode {
             SET,
             HOME,
             XSTOPX,
-            XENDX
+            XENDX,
+            ROUND,
+            MOVEREL,
+            STAND
         >;
 
         std::vector<CommandResult> DeCode_code_blk(std::vector<std::string> code_blk);

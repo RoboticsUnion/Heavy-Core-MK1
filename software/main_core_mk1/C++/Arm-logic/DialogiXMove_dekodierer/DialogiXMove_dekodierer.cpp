@@ -176,6 +176,27 @@ namespace{
             logger.log_to("[DialogiXMOVE] XENDX-Command");
 
             return xe;
+        
+        } else if(command == "ROUND" && tokens.size() == 4){
+            DeCode::ROUND rnd;
+
+            logger.log_to("[DialogiXMOVE] Round command");
+
+            return rnd;
+        
+        } else if(command == "STAND" && tokens.size() == 2){
+            DeCode::STAND stnd;
+
+            logger.log_to("[DialogiXMOVE] Stand command");
+            
+            return stnd;
+        
+        } else if(command == "MOVEREL" && tokens.size() == 7){
+            DeCode::MOVEREL moverel;
+
+            logger.log_to("[DialogiXMOVE] MOVEREL command");
+
+            return moverel;
 
         } else {
             logger.log_to("[DialogiXMOVE] Command does not exists");
@@ -214,6 +235,16 @@ vector<DeCode::CommandResult> DeCode::DeCode_code_line(string code_line) { // fu
 
         else if (holds_alternative<DeCode::XENDX>(result))
             active_functions.xendx.push_back(get<DeCode::XENDX>(result));
+        else if (holds_alternative<DeCode::MOVEREL>(result))
+            active_functions.moverel.push_back(get<DeCode::MOVEREL>(result));
+        else if (holds_alternative<DeCode::STAND>(result))
+            active_functions.stand.push_back(get<DeCode::STAND>(result));
+        else if (holds_alternative<DeCode::ROUND>(result))
+            active_functions.rnd.push_back(get<DeCode::ROUND>(result));
+        else{
+            terminal_out.terminal_custom_output(terminal_out.terminal_error_output("DECODE_ER_holds_alternative"), ansi_color_chart::red);
+        }
+
     }
 
     return single_line_vec;

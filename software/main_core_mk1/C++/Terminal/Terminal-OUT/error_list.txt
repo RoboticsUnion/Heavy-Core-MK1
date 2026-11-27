@@ -77,3 +77,5 @@ INVALID_CON2_HANDLE - Invalid or unavailable serial handle for Controller 2 (CON
 !READING_CON1_2 - Failed to retrieve incoming data from the controllers. One or both serial connections may be inactive, or no valid data may have been received. Verify the controller connections, check the communication settings, and ensure that the devices are transmitting data.
 
 READING_CON1_2_HANDLE - Failed to read incoming data because one or both controller communication handles are invalid or unavailable. Verify that the serial connections were initialized successfully and that the handles remain valid before attempting another read operation.
+
+DECODE_ER_holds_alternative - Error while validating could be a problem in the kernel.
