@@ -64,7 +64,7 @@ class DeCode {
         struct JOINT
         {
             int joint_nbr;
-            int joint_angle;
+            double joint_angle;
         };
 
         struct REPEAT

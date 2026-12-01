@@ -30,11 +30,26 @@ UserManager usr_manager;
 bool run = true;
 
 int main()
-{
+{   
    while (true){
+    logger.clear_log();
 
-
-    usr_manager.startup_terminal("David");
+    if(usr_manager.loaded_user.empty() || usr_manager.loaded_password.empty())
+    {
+        usr_manager.startup_terminal("Not logged in!");
+        terminal_out.terminal_custom_output(
+            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data",
+            ansi_color_chart::white
+        );
+    }
+    else
+    {
+        usr_manager.startup_terminal(usr_manager.loaded_user);
+        terminal_out.terminal_custom_output(
+            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data",
+            ansi_color_chart::white
+        );
+    }
 
     terminal_out.terminal_custom_output(
         "Menu option:",

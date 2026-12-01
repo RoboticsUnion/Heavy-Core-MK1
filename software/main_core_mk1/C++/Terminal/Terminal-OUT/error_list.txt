@@ -79,3 +79,5 @@ INVALID_CON2_HANDLE - Invalid or unavailable serial handle for Controller 2 (CON
 READING_CON1_2_HANDLE - Failed to read incoming data because one or both controller communication handles are invalid or unavailable. Verify that the serial connections were initialized successfully and that the handles remain valid before attempting another read operation.
 
 DECODE_ER_holds_alternative - Error while validating could be a problem in the kernel.
+
+!log_open_del - Log file tryed to clean itself but could not becouse its open somewere else. Warning if this failure pops up often the file size can get extreamly big!

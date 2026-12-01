@@ -43,169 +43,216 @@ namespace{
         return split;
     }
 
-    DeCode::CommandResult parser(const string&line) { // parser function
-        logger.log_to("parser function");
+    DeCode::CommandResult parser(const string& line) {
+        logger.log_to("Parser function");
+
         vector<string> tokens = split(line);
-        if(tokens.empty()){
-            terminal_out.terminal_custom_output(terminal_out.terminal_error_output("tk_empty"), ansi_color_chart::red);
-            return {};
-        }
-        string command = tokens[0];
 
-        // checks which command exist
-
-        if(command == "MOVE" && tokens.size() == 7) {
-            DeCode::MOVE m{
-                stod(tokens[1]), stod(tokens[2]), stod(tokens[3]), stod(tokens[4]),
-                stod(tokens[5]), stod(tokens[6])
-            };
-
-            logger.log_to("[DialogiXMOVE] MOVE-Command");
-
-            return m;
-
-        } else if(command == "ENAM" && tokens.size() >= 2){
-            DeCode::ENAM ea{
-                join_tokens(tokens, 1)
-            };
-
-            logger.log_to("[DialogiXMOVE] ENAM-Command");
-
-            return ea;
-
-        } else if(command == "DISM" && tokens.size() >= 2){
-            DeCode::DISM dm{
-                join_tokens(tokens, 1)
-            };
-
-            logger.log_to("[DialogiXMOVE] DISM-Command");
-
-            return dm;
-
-        } else if(command == "DISC" && tokens.size() >= 2){
-            DeCode::DISC dc{
-                join_tokens(tokens, 1)
-            };
-
-            logger.log_to("[DialogiXMOVE] DISC-Command");
-
-            return dc;
-
-        } else if(command == "ENAC" && tokens.size() >= 2){
-            DeCode::ENAC ec{
-                join_tokens(tokens, 1)
-            };
-
-            logger.log_to("[DialogiXMOVE] ENAC-Command");
-
-            return ec;
-
-        } else if(command == "CHAMBER" && tokens.size() >= 2){
-            DeCode::CHAMBER chber{
-                join_tokens(tokens, 1)
-            };
-
-            logger.log_to("[DialogiXMOVE] CHAMBER-Command");
-
-            return chber;
-
-        } else if(command == "REPEAT" && tokens.size() >= 11){
-            DeCode::REPEAT rep{
-                stoi(tokens[1]), stoi(tokens[2]), stoi(tokens[3]), stoi(tokens[4]), stoi(tokens[5]),
-                stoi(tokens[6]), stoi(tokens[7]), stoi(tokens[8]), stoi(tokens[9]), stoi(tokens[10])
-            };
-
-            logger.log_to("[DialogiXMOVE] REPEAT-Command");
-
-            return rep;
-
-        } else if(command == "SINGLE JOINT MOVE" && tokens.size() >= 3){
-            DeCode::JOINT jn{
-                stoi(tokens[1]), stoi(tokens[2])
-            };
-
-            logger.log_to("[DialogiXMOVE] JOINT-Command");
-
-            return jn;
-
-        } else if(command == "SET" && tokens.size() == 2){
-
-            regex pattern(R"((\w+)\[(\d+)\])");
-            smatch match;
-
-            if (!regex_match(tokens[1], match, pattern)) {
-            throw invalid_argument("Invalid SET syntax: " + tokens[1]);
-            }
-
-            DeCode::SET st{
-                match[1].str(),
-                stoi(match[2].str())
-            };
-
-            logger.log_to("[DialogiXMOVE] SET-Command");
-
-            return st;
-
-        } else if(command.rfind("HOME[", 0) == 0 && tokens.size() == 1){
-
-            regex pattern(R"(HOME\[(\d+)\])");
-            smatch match;
-
-            if (!regex_match(command, match, pattern)) {
-                throw invalid_argument("Invalid HOME syntax: " + command);
-            }
-
-            DeCode::HOME hm{
-                stoi(match[1].str())
-            };
-
-            logger.log_to("[DialogiXMOVE] HOME-Command");
-
-            return hm;
-
-        } else if(command == "XSTOPX" && tokens.size() == 1){
-            DeCode::XSTOPX xs;
-
-            logger.log_to("[DialogiXMOVE] XSTOPX-Command");
-
-            return xs;
-
-        } else if(command == "XENDX" && tokens.size() == 1){
-            DeCode::XENDX xe;
-
-            logger.log_to("[DialogiXMOVE] XENDX-Command");
-
-            return xe;
-        
-        } else if(command == "ROUND" && tokens.size() == 4){
-            DeCode::ROUND rnd;
-
-            logger.log_to("[DialogiXMOVE] Round command");
-
-            return rnd;
-        
-        } else if(command == "STAND" && tokens.size() == 2){
-            DeCode::STAND stnd;
-
-            logger.log_to("[DialogiXMOVE] Stand command");
-            
-            return stnd;
-        
-        } else if(command == "MOVEREL" && tokens.size() == 7){
-            DeCode::MOVEREL moverel;
-
-            logger.log_to("[DialogiXMOVE] MOVEREL command");
-
-            return moverel;
-
-        } else {
-            logger.log_to("[DialogiXMOVE] Command does not exists");
-            terminal_out.terminal_custom_output(terminal_out.terminal_error_output("DiXM_ER_!cm"), ansi_color_chart::red);
-
+        if (tokens.empty()) {
+            terminal_out.terminal_custom_output(
+                terminal_out.terminal_error_output("tk_empty"),
+                ansi_color_chart::red
+            );
             return monostate{};
         }
 
+            const string& command = tokens[0];
+
+        try {
+
+            // MOVE: X Y Z RX RY RZ
+            if (command == "MOVE" && tokens.size() == 7) {
+                DeCode::MOVE move{
+                    stod(tokens[1]), stod(tokens[2]), stod(tokens[3]),
+                    stod(tokens[4]), stod(tokens[5]), stod(tokens[6])
+                };
+
+                logger.log_to("[DialogiXMOVE] MOVE-Command");
+                return move;
+            }
+
+            // MOVEREL: Relative movement
+            if (command == "MOVEREL" && tokens.size() == 7) {
+                DeCode::MOVEREL move{
+                    stod(tokens[1]), stod(tokens[2]), stod(tokens[3]),
+                    stod(tokens[4]), stod(tokens[5]), stod(tokens[6])
+                };
+
+                logger.log_to("[DialogiXMOVE] MOVEREL-Command");
+                return move;
+            }
+
+            // ENAM: Enable motors
+            if (command == "ENAM" && tokens.size() >= 2) {
+                DeCode::ENAM result{join_tokens(tokens, 1)};
+
+                logger.log_to("[DialogiXMOVE] ENAM-Command");
+                return result;
+            }
+
+            // DISM: Disable motors
+            if (command == "DISM" && tokens.size() >= 2) {
+                DeCode::DISM result{join_tokens(tokens, 1)};
+
+                logger.log_to("[DialogiXMOVE] DISM-Command");
+                return result;
+            }
+
+            // ENAC: Enable axis controllers
+            if (command == "ENAC" && tokens.size() >= 2) {
+                DeCode::ENAC result{join_tokens(tokens, 1)};
+
+                logger.log_to("[DialogiXMOVE] ENAC-Command");
+                return result;
+            }
+
+            // DISC: Disable axis controllers
+            if (command == "DISC" && tokens.size() >= 2) {
+                DeCode::DISC result{join_tokens(tokens, 1)};
+
+                logger.log_to("[DialogiXMOVE] DISC-Command");
+                return result;
+            }
+
+            // CHAMBER: Chamber commands
+            if (command == "CHAMBER" && tokens.size() >= 2) {
+                DeCode::CHAMBER result{join_tokens(tokens, 1)};
+
+                logger.log_to("[DialogiXMOVE] CHAMBER-Command");
+                return result;
+            }
+
+            // REPEAT: Six movement values, repeat count, three additional values
+            if (command == "REPEAT" && tokens.size() == 11) {
+                DeCode::REPEAT result{
+                    stod(tokens[1]), stod(tokens[2]), stod(tokens[3]),
+                    stod(tokens[4]), stod(tokens[5]), stod(tokens[6]),
+                    stoi(tokens[7]),
+                    stod(tokens[8]), stod(tokens[9]), stod(tokens[10])
+                };
+
+                logger.log_to("[DialogiXMOVE] REPEAT-Command");
+                return result;
+            }
+
+            // SJM: Single joint movement
+            if (command == "SJM" && tokens.size() == 3) {
+                DeCode::JOINT result{
+                    stoi(tokens[1]),
+                    stod(tokens[2])
+                };
+
+                logger.log_to("[DialogiXMOVE] SJM-Command");
+                return result;
+            }
+
+            // SET: SPEED[50], ACCEL[50], DECEL[50], HOME[3]
+            if (command == "SET" && tokens.size() == 2) {
+                static const regex pattern(
+                    R"((SPEED|ACCEL|DECEL|HOME)\[(\d+)\])"
+                );
+
+                smatch match;
+
+                if (!regex_match(tokens[1], match, pattern)) {
+                    throw invalid_argument("Invalid SET syntax: " + tokens[1]);
+                }
+
+                DeCode::SET result{
+                    match[1].str(),
+                    stoi(match[2].str())
+                };
+
+                logger.log_to("[DialogiXMOVE] SET-Command");
+                return result;
+            }
+
+            // HOME: HOME[3]
+            if (command.rfind("HOME[", 0) == 0 && tokens.size() == 1) {
+                static const regex pattern(R"(HOME\[(\d+)\])");
+
+                smatch match;
+
+                if (!regex_match(command, match, pattern)) {
+                    throw invalid_argument("Invalid HOME syntax: " + command);
+                }
+
+                DeCode::HOME result{
+                    stoi(match[1].str())
+                };
+
+                logger.log_to("[DialogiXMOVE] HOME-Command");
+                return result;
+            }
+
+            // XSTOPX: Stop command
+            if (command == "XSTOPX" && tokens.size() == 1) {
+                logger.log_to("[DialogiXMOVE] XSTOPX-Command");
+                return DeCode::XSTOPX{};
+            }
+
+            // XENDX: End command
+            if (command == "XENDX" && tokens.size() == 1) {
+                logger.log_to("[DialogiXMOVE] XENDX-Command");
+                return DeCode::XENDX{};
+            }
+
+            // ROUND: ROUND RAD 100 + 90
+            if (command == "ROUND" && tokens.size() == 5 &&
+                tokens[1] == "RAD" &&
+                (tokens[3] == "+" || tokens[3] == "-")) {
+
+                DeCode::ROUND result{
+                    stod(tokens[2]),
+                    tokens[3],
+                    stod(tokens[4])
+                };
+
+                logger.log_to("[DialogiXMOVE] ROUND-Command");
+                return result;
+            }
+
+            // STAND: Delay
+            if (command == "STAND" && tokens.size() == 2) {
+                DeCode::STAND result{stod(tokens[1])};
+
+                logger.log_to("[DialogiXMOVE] STAND-Command");
+                return result;
+            }
+
+            // Unknown command or incorrect argument count
+            logger.log_to("[DialogiXMOVE] Invalid command or argument count");
+
+            terminal_out.terminal_custom_output(
+                terminal_out.terminal_error_output("DiXM_ER_!cm"),
+                ansi_color_chart::red
+            );
+
+            return monostate{};
+
+        }
+        catch (const invalid_argument& error) {
+            logger.log_to(string("[DialogiXMOVE] Invalid argument: ") + error.what());
+
+            terminal_out.terminal_custom_output(
+                terminal_out.terminal_error_output("DiXM_ER_!cm"),
+                ansi_color_chart::red
+            );
+
+            return monostate{};
+        }
+        catch (const out_of_range& error) {
+            logger.log_to(string("[DialogiXMOVE] Value out of range: ") + error.what());
+
+            terminal_out.terminal_custom_output(
+                terminal_out.terminal_error_output("DiXM_ER_!cm"),
+                ansi_color_chart::red
+            );
+
+            return monostate{};
+        }
     }
+
 }
 
 vector<DeCode::CommandResult> DeCode::DeCode_code_line(string code_line) { // functions for a  single line reused in code blk
