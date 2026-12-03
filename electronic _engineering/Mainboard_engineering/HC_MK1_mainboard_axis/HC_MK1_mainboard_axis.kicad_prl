@@ -120,7 +120,7 @@
     "selection_filter": {
       "graphics": true,
       "images": true,
-      "labels": true,
+      "labels": false,
       "lockedItems": false,
       "otherItems": true,
       "pins": true,
