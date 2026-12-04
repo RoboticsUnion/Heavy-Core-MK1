@@ -943,7 +943,7 @@
 				(pin passive line
 					(at -5.08 17.78 0)
 					(length 3.81)
-					(name "VCC"
+					(name "VCC3.3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1051,7 +1051,7 @@
 				(pin passive line
 					(at -5.08 2.54 0)
 					(length 3.81)
-					(name "GND"
+					(name "CLK"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1069,7 +1069,7 @@
 				(pin passive line
 					(at -5.08 0 0)
 					(length 3.81)
-					(name "DT"
+					(name "A+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1087,7 +1087,7 @@
 				(pin passive line
 					(at -5.08 -2.54 0)
 					(length 3.81)
-					(name "SCK"
+					(name "A-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1105,7 +1105,7 @@
 				(pin passive line
 					(at -5.08 -5.08 0)
 					(length 3.81)
-					(name "VCC"
+					(name "B+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1123,7 +1123,7 @@
 				(pin passive line
 					(at -5.08 -7.62 0)
 					(length 3.81)
-					(name "GND"
+					(name "B-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1141,7 +1141,7 @@
 				(pin passive line
 					(at -5.08 -10.16 0)
 					(length 3.81)
-					(name "VCC"
+					(name "VCC5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1213,7 +1213,7 @@
 				(pin passive line
 					(at -5.08 -20.32 0)
 					(length 3.81)
-					(name "CLK"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1231,7 +1231,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_02x06_Odd_Even"
+		(symbol "Connector_Generic:Conn_02x07_Counter_Clockwise"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1239,24 +1239,24 @@
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "J1"
-				(at 2.5401 -10.16 90)
+				(at 2.5401 10.16 90)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
+					(justify left)
 				)
 			)
-			(property "Value" "Conn_02x06_Odd_Even"
-				(at 0.0001 -10.16 90)
+			(property "Value" "Conn_02x07_Counter_Clockwise"
+				(at 0.0001 10.16 90)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
+					(justify left)
 				)
 			)
-			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical"
+			(property "Footprint" ""
 				(at 0 0 0)
 				(effects
 					(font
@@ -1274,7 +1274,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, double row, 02x06, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, double row, 02x07, counter clockwise pin numbering scheme (similar to DIP package numbering), script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1301,9 +1301,9 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_02x06_Odd_Even_1_1"
+			(symbol "Conn_02x07_Counter_Clockwise_1_1"
 				(rectangle
-					(start -1.27 6.35)
+					(start -1.27 8.89)
 					(end 3.81 -8.89)
 					(stroke
 						(width 0.254)
@@ -1311,6 +1311,17 @@
 					)
 					(fill
 						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 				(rectangle
@@ -1371,6 +1382,17 @@
 				(rectangle
 					(start -1.27 -7.493)
 					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 7.747)
+					(end 2.54 7.493)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -1446,7 +1468,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 5.08 0)
+					(at -5.08 7.62 0)
 					(length 3.81)
 					(name "GND"
 						(effects
@@ -1464,97 +1486,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "MOSI"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "CS1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "SCK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "VCC-LED-Signal"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "VCC-5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 5.08 180)
+					(at -5.08 5.08 0)
 					(length 3.81)
 					(name "MISO"
 						(effects
@@ -1572,9 +1504,27 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 2.54 180)
+					(at -5.08 2.54 0)
 					(length 3.81)
-					(name "CLK"
+					(name "CS2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1590,9 +1540,27 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at -5.08 -2.54 0)
 					(length 3.81)
-					(name "DT"
+					(name "VCC-LED-Signal"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "B+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1608,16 +1576,16 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -2.54 180)
+					(at -5.08 -7.62 0)
 					(length 3.81)
-					(name "TEMP-DATA"
+					(name "B-"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "8"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1626,9 +1594,81 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -5.08 180)
+					(at 7.62 7.62 180)
 					(length 3.81)
-					(name "VCC-3.3"
+					(name "CS1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 3.81)
+					(name "MOSI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "A+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "TEMP-DATA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "VCC3.3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1644,16 +1684,34 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -7.62 180)
+					(at 7.62 -5.08 180)
 					(length 3.81)
-					(name "CS2"
+					(name "CLK"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "12"
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -7.62 180)
+					(length 3.81)
+					(name "VCC5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2268,16 +2326,16 @@
 		)
 	)
 	(junction
-		(at 82.55 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "02f31b27-4540-47dc-9d8d-51526501529c")
-	)
-	(junction
 		(at 87.63 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "14382e4f-cea9-4d90-b96c-07b66de1cac9")
+	)
+	(junction
+		(at 90.17 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "34f0e770-a3cc-4d4c-9be1-f33002a44f9f")
 	)
 	(junction
 		(at 59.69 59.69)
@@ -2286,22 +2344,10 @@
 		(uuid "81f73a1d-6a00-45b0-8022-5e81d314a8e6")
 	)
 	(junction
-		(at 78.74 50.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a03b04d2-5da5-4b8e-af59-299c3ee837d3")
-	)
-	(junction
 		(at 62.23 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ba8bf24d-0268-432a-9fb7-00fb860dfa68")
-	)
-	(junction
-		(at 72.39 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f06c2232-2dba-4b1a-bbbd-61cf90c5d5ed")
 	)
 	(wire
 		(pts
@@ -2345,6 +2391,16 @@
 	)
 	(wire
 		(pts
+			(xy 95.25 46.99) (xy 95.25 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "147bb3b2-2179-4484-9300-62557f3dca1a")
+	)
+	(wire
+		(pts
 			(xy 69.85 46.99) (xy 69.85 62.23)
 		)
 		(stroke
@@ -2352,6 +2408,16 @@
 			(type default)
 		)
 		(uuid "157faec4-0840-40d5-a53b-4ce549cc3248")
+	)
+	(wire
+		(pts
+			(xy 85.09 60.96) (xy 86.36 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17483850-86e8-4f87-8ebb-9af96e7dd8e4")
 	)
 	(wire
 		(pts
@@ -2365,23 +2431,13 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 46.99) (xy 102.87 66.04)
+			(xy 116.84 46.99) (xy 116.84 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "19acb17d-9abd-42c8-b44b-970db2e9d390")
-	)
-	(wire
-		(pts
-			(xy 82.55 46.99) (xy 82.55 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1a09c5e6-f2ce-41fc-a778-b1c196dc654b")
 	)
 	(wire
 		(pts
@@ -2405,7 +2461,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 71.12) (xy 106.68 71.12)
+			(xy 115.57 71.12) (xy 120.65 71.12)
 		)
 		(stroke
 			(width 0)
@@ -2415,7 +2471,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 46.99) (xy 80.01 85.09)
+			(xy 80.01 46.99) (xy 80.01 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2465,7 +2521,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 46.99) (xy 110.49 69.85)
+			(xy 124.46 46.99) (xy 124.46 69.85)
 		)
 		(stroke
 			(width 0)
@@ -2505,16 +2561,6 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 59.69) (xy 72.39 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54f2c874-483b-4c6b-960c-71fca1525b43")
-	)
-	(wire
-		(pts
 			(xy 41.91 90.17) (xy 87.63 90.17)
 		)
 		(stroke
@@ -2525,7 +2571,7 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 62.23) (xy 76.2 62.23)
+			(xy 69.85 62.23) (xy 85.09 62.23)
 		)
 		(stroke
 			(width 0)
@@ -2555,7 +2601,17 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 59.69) (xy 82.55 59.69)
+			(xy 82.55 46.99) (xy 82.55 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62f9dc61-45c7-4f6e-9497-6d1bdf421662")
+	)
+	(wire
+		(pts
+			(xy 62.23 59.69) (xy 90.17 59.69)
 		)
 		(stroke
 			(width 0)
@@ -2572,6 +2628,16 @@
 			(type default)
 		)
 		(uuid "6bf7280d-afa8-4b73-b5d3-157903fc52e1")
+	)
+	(wire
+		(pts
+			(xy 86.36 60.96) (xy 86.36 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70c4ab02-e4ca-4dec-8655-2bc7b96e25e0")
 	)
 	(wire
 		(pts
@@ -2595,7 +2661,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 69.85) (xy 104.14 69.85)
+			(xy 124.46 69.85) (xy 118.11 69.85)
 		)
 		(stroke
 			(width 0)
@@ -2615,7 +2681,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 68.58) (xy 109.22 74.93)
+			(xy 123.19 68.58) (xy 123.19 74.93)
 		)
 		(stroke
 			(width 0)
@@ -2645,7 +2711,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 69.85) (xy 104.14 74.93)
+			(xy 118.11 69.85) (xy 118.11 74.93)
 		)
 		(stroke
 			(width 0)
@@ -2685,13 +2751,33 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 71.12) (xy 106.68 74.93)
+			(xy 82.55 85.09) (xy 76.2 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e83d0ca-ae52-449a-b82a-333efbfe6554")
+	)
+	(wire
+		(pts
+			(xy 120.65 71.12) (xy 120.65 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "926f1f3f-6468-4148-85da-9e3ab1fef8a9")
+	)
+	(wire
+		(pts
+			(xy 85.09 46.99) (xy 85.09 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93c95251-f8e2-45d5-ae22-e939aeb9c922")
 	)
 	(wire
 		(pts
@@ -2705,7 +2791,7 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 66.04) (xy 111.76 66.04)
+			(xy 116.84 66.04) (xy 125.73 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2715,7 +2801,7 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 46.99) (xy 105.41 68.58)
+			(xy 119.38 46.99) (xy 119.38 68.58)
 		)
 		(stroke
 			(width 0)
@@ -2755,17 +2841,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 59.69) (xy 62.23 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a7f79130-3276-4c54-95df-2abaa10141b3")
-	)
-	(wire
-		(pts
-			(xy 76.2 62.23) (xy 76.2 87.63)
+			(xy 85.09 62.23) (xy 85.09 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2775,7 +2851,7 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 87.63) (xy 66.04 87.63)
+			(xy 85.09 87.63) (xy 66.04 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2795,7 +2871,17 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 66.04) (xy 111.76 74.93)
+			(xy 95.25 59.69) (xy 90.17 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af008691-9186-4967-969e-f562d0aa460f")
+	)
+	(wire
+		(pts
+			(xy 125.73 66.04) (xy 125.73 74.93)
 		)
 		(stroke
 			(width 0)
@@ -2805,7 +2891,17 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 85.09) (xy 73.66 85.09)
+			(xy 72.39 72.39) (xy 73.66 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afb35d42-1574-4018-afcf-5dce9fcc96ae")
+	)
+	(wire
+		(pts
+			(xy 80.01 91.44) (xy 73.66 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2835,6 +2931,16 @@
 	)
 	(wire
 		(pts
+			(xy 73.66 85.09) (xy 73.66 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb13f25c-5faf-48b0-b519-186e8527a3e5")
+	)
+	(wire
+		(pts
 			(xy 74.93 46.99) (xy 74.93 67.31)
 		)
 		(stroke
@@ -2855,16 +2961,6 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 50.8) (xy 85.09 46.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c69192a0-01e7-4fa2-84ab-5cde5593aca4")
-	)
-	(wire
-		(pts
 			(xy 92.71 46.99) (xy 92.71 86.36)
 		)
 		(stroke
@@ -2875,7 +2971,7 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 63.5) (xy 101.6 63.5)
+			(xy 121.92 63.5) (xy 115.57 63.5)
 		)
 		(stroke
 			(width 0)
@@ -2885,7 +2981,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 63.5) (xy 101.6 71.12)
+			(xy 115.57 63.5) (xy 115.57 71.12)
 		)
 		(stroke
 			(width 0)
@@ -2905,17 +3001,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 46.99) (xy 72.39 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2336a9a-3c77-4230-9f8e-ed4e56721fbf")
-	)
-	(wire
-		(pts
-			(xy 105.41 68.58) (xy 109.22 68.58)
+			(xy 119.38 68.58) (xy 123.19 68.58)
 		)
 		(stroke
 			(width 0)
@@ -2975,7 +3061,7 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 46.99) (xy 107.95 63.5)
+			(xy 121.92 46.99) (xy 121.92 63.5)
 		)
 		(stroke
 			(width 0)
@@ -2985,13 +3071,23 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 50.8) (xy 85.09 50.8)
+			(xy 72.39 46.99) (xy 72.39 72.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f9bb680a-7ad0-4e52-b7b8-211740e743bd")
+		(uuid "faee0eb2-2f4a-41e4-8bdf-3b242fca65a4")
+	)
+	(wire
+		(pts
+			(xy 86.36 72.39) (xy 76.2 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe52061f-92a5-477e-adc8-25ea8a25cabe")
 	)
 	(wire
 		(pts
@@ -3072,35 +3168,35 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_02x06_Odd_Even")
-		(at 66.04 80.01 90)
+		(lib_id "Connector_Generic:Conn_02x07_Counter_Clockwise")
+		(at 68.58 80.01 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "970d73c2-ae18-427d-8e08-ccc0a87f32d2")
+		(uuid "771a2edb-fe1f-4185-aeac-2b9477e4b43f")
 		(property "Reference" "J1"
-			(at 76.2 77.4699 90)
+			(at 58.42 77.4699 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Value" "Conn_02x06_Odd_Even"
-			(at 76.2 80.0099 90)
+		(property "Value" "Conn_02x07_Counter_Clockwise"
+			(at 58.42 80.0099 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical"
-			(at 66.04 80.01 0)
+		(property "Footprint" ""
+			(at 68.58 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3109,7 +3205,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 66.04 80.01 0)
+			(at 68.58 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3117,50 +3213,56 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x06, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 66.04 80.01 0)
+		(property "Description" "Generic connector, double row, 02x07, counter clockwise pin numbering scheme (similar to DIP package numbering), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 68.58 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "2"
-			(uuid "936ff747-8ae0-41ed-a283-d3ab4466f1a5")
-		)
-		(pin "3"
-			(uuid "d42d38ff-6c1f-4e3b-af35-b35f3b7a7560")
-		)
-		(pin "5"
-			(uuid "2d20a878-98ae-4388-830b-1d1cf4fdfe47")
-		)
-		(pin "7"
-			(uuid "7be625ec-edd1-4e5b-8c70-583025e6d9fe")
-		)
-		(pin "4"
-			(uuid "24bd1163-1307-477e-8011-1bf7c1a84695")
-		)
-		(pin "11"
-			(uuid "d6311d25-bf36-4d53-a4d6-8a7ece64cfa6")
-		)
-		(pin "8"
-			(uuid "e1015eaa-bd19-419c-9f5c-df02ffa7cf4f")
-		)
-		(pin "10"
-			(uuid "b8669b05-1667-4ac5-9e2c-36ce0fe3c964")
-		)
-		(pin "12"
-			(uuid "fe6777f3-a5c0-432e-bc72-fb1c33c09e7e")
 		)
 		(pin "1"
-			(uuid "5db18ff2-daa5-4d3f-a13c-003f5fd03ca0")
+			(uuid "515111f4-f654-48f3-bc9b-e4edf2dc09c0")
+		)
+		(pin "2"
+			(uuid "ec71992b-0137-406a-8159-25fe70f729ef")
+		)
+		(pin "5"
+			(uuid "726635ee-fd44-4b35-98da-5d546985a736")
+		)
+		(pin "10"
+			(uuid "4ee92023-a691-4dec-aae1-42b2f0a3f528")
+		)
+		(pin "14"
+			(uuid "85d03b7c-8cf7-4091-b5ed-70cec631acf2")
 		)
 		(pin "9"
-			(uuid "3b793690-3a88-466e-92f8-73973c2f6aa4")
+			(uuid "58d5e177-ab6b-440e-b70a-1a7ab6247aba")
+		)
+		(pin "11"
+			(uuid "2bbb0f1f-0140-4309-8078-35d9dd8519e7")
+		)
+		(pin "8"
+			(uuid "8045cff9-c002-4a16-ba2c-697f7e6b7a91")
+		)
+		(pin "7"
+			(uuid "58849664-3b24-434e-a889-ad15aa055c52")
+		)
+		(pin "13"
+			(uuid "321bc937-c02a-4d1a-afb1-1c3d1129663e")
 		)
 		(pin "6"
-			(uuid "8e71e56d-f0bc-48b1-98cf-e1bbefbc0587")
+			(uuid "0d721c1e-0474-447e-ad8e-a29a7401620c")
+		)
+		(pin "12"
+			(uuid "2c794688-838a-414f-9303-0182dc0cc72a")
+		)
+		(pin "4"
+			(uuid "50a70e47-8951-4b05-9d88-d8beee5afa73")
+		)
+		(pin "3"
+			(uuid "24fdd36e-a671-4352-b9b2-bb97749ec5ca")
 		)
 		(instances
 			(project "HC_MK1_mainboard_axis"
@@ -3251,7 +3353,7 @@
 	(symbol
 		(lib_name "Screw_Terminal_01x04_1")
 		(lib_id "Connector:Screw_Terminal_01x04")
-		(at 105.41 41.91 90)
+		(at 119.38 41.91 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3260,7 +3362,7 @@
 		(fields_autoplaced yes)
 		(uuid "b934df81-f934-43e0-9853-01a81a471fc2")
 		(property "Reference" "J3"
-			(at 106.68 35.56 90)
+			(at 120.65 35.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3268,7 +3370,7 @@
 			)
 		)
 		(property "Value" "Screw_Terminal_01x04"
-			(at 106.68 38.1 90)
+			(at 120.65 38.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3276,7 +3378,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-4-5.08_1x04_P5.08mm_Horizontal"
-			(at 105.41 41.91 0)
+			(at 119.38 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3285,7 +3387,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 105.41 41.91 0)
+			(at 119.38 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3294,7 +3396,7 @@
 			)
 		)
 		(property "Description" "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 105.41 41.91 0)
+			(at 119.38 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3435,7 +3537,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x04")
-		(at 109.22 80.01 270)
+		(at 123.19 80.01 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3444,7 +3546,7 @@
 		(fields_autoplaced yes)
 		(uuid "f99dcccf-ae14-4d97-a361-73c265b121ec")
 		(property "Reference" "J2"
-			(at 107.95 83.82 90)
+			(at 121.92 83.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3452,7 +3554,7 @@
 			)
 		)
 		(property "Value" "Screw_Terminal_01x04"
-			(at 107.95 86.36 90)
+			(at 121.92 86.36 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3460,7 +3562,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-4-5.08_1x04_P5.08mm_Horizontal"
-			(at 109.22 80.01 0)
+			(at 123.19 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3469,7 +3571,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 109.22 80.01 0)
+			(at 123.19 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3478,7 +3580,7 @@
 			)
 		)
 		(property "Description" "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 109.22 80.01 0)
+			(at 123.19 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
