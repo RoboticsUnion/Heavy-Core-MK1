@@ -1,18 +1,20 @@
 HeavyMk1 C++ fix notes
 
-Changes made in this repair (2026-12-12):
-- Arm-logic/Serial-Data-logic/Serial-conection/serial-conection.cpp: corrected spelling in comments and user-visible connection status messages. Reason: make the source comments and terminal output readable without changing program behavior.
-- Terminal/Terminal-OUT/error_list.txt: corrected the log-cleanup warning grammar and spelling. Reason: the old message contained several typos and was difficult to understand.
-- Internal function names, filenames, error keys, and persisted JSON keys with historical spelling mistakes were left unchanged. Reason: changing them could break callers or existing user data.
-- Checked source files for Git merge-conflict markers and common encoding-corruption characters; none were found, so no unrelated code was rewritten.
+Review and changes (2026-12-12):
+- Arm-logic/Serial-Data-logic/Data-send-back/Data-send-back.cpp: restored the damaged send_data_back_CON1 code, which had missing braces and a malformed WriteFile call. Added one shared serial-write helper for GUI, CON1, and CON2. It rejects invalid handles, rejects payloads too large for the Windows DWORD byte count, and reports failure if WriteFile fails or writes fewer bytes than requested. Reason: the old source did not compile and could continue after an invalid handle or incorrectly report a partial write as successful.
+- Terminal/Terminal-OUT/error_list.txt: clarified the DECODE_ER_holds_alternative message. Reason: the original sentence was grammatically unclear and did not describe the decoder error clearly. The error key remains unchanged for compatibility.
+- Main_runtime/main.exe: replaced it with the executable produced by the successful build below. The archive's other existing object/debug files were retained and may be stale; build from source when changing code.
+- ai_fix_note.txt: repaired a stray control character that had corrupted the word "functions". Reason: keep the repair record readable.
+- Internal function names, filenames, error keys, and persisted JSON keys with historical spelling mistakes remain unchanged. Reason: renaming them could break callers or existing user data.
+- Reviewed the archive for common merge-conflict markers and common encoding-corruption characters. None were found in source files.
 
-- Arm-logic/DialogiXMove_dekodierer/DialogiXMove_dekodierer.hpp: verified that unctions active_functions is the categorized command collection and CommandResult is a separate std::variant return type. The pasted excerpt omitted the alias and the ENAM, ROUND, MOVEREL, and STAND declarations; these are present in this archive and must remain aligned with the parser implementation. Reason: prevent undeclared-type/template syntax errors and keep decoded command types consistent.
+Build validation:
+- Built the complete project with Visual Studio 2022 MSVC, C++17, and /W4. The build completed successfully with 0 compiler errors and 34 warnings.
+- 17 C4005 warnings come from duplicate Windows SDK serial macros in Windows headers.
+- Other warnings: C4100 (6 unused serial-status parameters), C4101 (2 unused JSON parse exception variables), C4244 (3 possible character narrowing conversions), C4458 (1 local name hides a class member), C4459 (1 local name hides a global), C4702 (3 unreachable statements), and C4996 (1 use of localtime).
+- The build checks compilation only. It does not test serial hardware or runtime communication.
 
-Validation:
-- All JSON configuration and data files in the archive parse successfully.
-- A C++ build could not be run here because no C++ compiler (MSVC, Clang, or GCC) is available in this environment.
-
-Existing package notes retained from the source archive:
+Earlier repair notes retained:
 - Error messages load from either the project root or Main_runtime working directory.
 - load_error_message() updates the error definitions used by terminal_error_output().
 - Unknown error keys show the actual requested key and the error-list path.
@@ -22,9 +24,17 @@ Existing package notes retained from the source archive:
 - UserManager::register_user() returns bool and main prints a success message only when saving succeeds.
 - The canonical user database starts as valid empty JSON at Terminal/Login-Register-Presetloading/preset-user.json.
 
-Build notes:
+Build instructions:
 - Build using the provided VS Code C/C++ build task from the C++ project folder.
-- This archive contains compiled binaries and object/debug artifacts. They may be stale; rebuild from source before running the program.
 
 Security note:
 - This project currently stores passwords as plain text in JSON. Do not use a real/reused password until password hashing is implemented.
+
+Possible follow-up issues identified, not changed in this review:
+- Serial::check_serial_available() does not use any of its six port/baud parameters and creates a local return_handle that hides the member. Confirm whether those parameters are obsolete or whether this method is incomplete.
+- Serial::search_for_serial_ports() narrows a wide string to char; non-ASCII port names could be corrupted.
+- to_lower() has a return before a logger call (unreachable code) and generates a narrowing warning from std::tolower.
+- The preset and user managers have unreachable logger calls and catch JSON parse exceptions without using their exception details.
+- Logging::log_to() creates a local UserManager that shadows the global object.
+- UserManager::time() uses localtime, which MSVC marks unsafe.
+- Windows SDK headers redefine serial macros; this is a header warning, separate from the project source errors.

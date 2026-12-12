@@ -15,6 +15,9 @@ class UserManager {
 
         PresetLoader presetLoader;
 
+        std::string loaded_user;
+        std::string loaded_password;
+
     private:
     
         std::string db_file = "Terminal/Login-Register-Presetloading/preset-user.json";

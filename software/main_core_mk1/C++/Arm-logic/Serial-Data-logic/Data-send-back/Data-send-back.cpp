@@ -16,70 +16,79 @@
 #include <fstream>
 #include <iterator>
 #include <unordered_map>
+#include <limits>
 
 using namespace std;
-
-bool data_send_back::send_data_back_GUI(string contents){
-    if(serial.m_hSerialGUI == INVALID_HANDLE_VALUE){
-        terminal_out.terminal_custom_output(terminal_out.terminal_error_output("INVALID_GUI_HANDLE"), ansi_color_chart::red);
+namespace {
+bool send_serial_data(HANDLE handle, const string& contents, const string& invalid_handle_key, const string& write_error_key)
+{
+    if (handle == INVALID_HANDLE_VALUE || handle == nullptr)
+    {
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(invalid_handle_key),
+            ansi_color_chart::red
+        );
+        return false;
     }
 
-    DWORD bytesWritten = 0;
+    if (contents.size() > (numeric_limits<DWORD>::max)())
+    {
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(write_error_key),
+            ansi_color_chart::red
+        );
+        return false;
+    }
 
-    bool success = WriteFile(
-        serial.m_hSerialGUI,
-        contents.c_str(),
-        contents.length(),
-        &bytesWritten,
-        NULL
+    DWORD bytes_written = 0;
+    const DWORD bytes_to_write = static_cast<DWORD>(contents.size());
+    const BOOL success = WriteFile(
+        handle,
+        contents.data(),
+        bytes_to_write,
+        &bytes_written,
+        nullptr
     );
 
-    if(!success){
-        terminal_out.terminal_custom_output(terminal_out.terminal_error_output("!WRITING_GUI"), ansi_color_chart::red);
-        return false;
-
-    if(serial.m_hSerialCON1 == INVALID_HANDLE_VALUE){
-        terminal_out.terminal_custom_output(terminal_out.terminal_error_output("INVALID_CON1_HANDLE"), ansi_color_chart::red);
-    }
-
-    DWORD bytesWritten = 0;
-
-    bool success = WriteFile(
-        serial.m_hSerialCON1,
-        contents.c_str(),
-        contents.length(),
-        &bytesWritten,
-        NULL
+    if (!success || bytes_written != bytes_to_write)
+    {
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(write_error_key),
+            ansi_color_chart::red
+        );
         return false;
     }
 
     return true;
-    
-
+}
 }
 
-bool data_send_back::send_data_back_CON2(string contents){
-    
-    if(serial.m_hSerialCON2 == INVALID_HANDLE_VALUE){
-        terminal_out.terminal_custom_output(terminal_out.terminal_error_output("INVALID_CON2_HANDLE"), ansi_color_chart::red);
-    }
-
-    DWORD bytesWritten = 0;
-
-    bool success = WriteFile(
-        serial.m_hSerialCON2,
-        contents.c_str(),
-        contents.length(),
-        &bytesWritten,
-        NULL
+bool data_send_back::send_data_back_GUI(string contents)
+{
+    return send_serial_data(
+        serial.m_hSerialGUI,
+        contents,
+        "INVALID_GUI_HANDLE",
+        "!WRITING_GUI"
     );
+}
 
-    if(!success){
-        terminal_out.terminal_custom_output(terminal_out.terminal_error_output("!WRITING_CON2"), ansi_color_chart::red);
-        return false;
-    }
+bool data_send_back::send_data_back_CON1(string contents)
+{
+    return send_serial_data(
+        serial.m_hSerialCON1,
+        contents,
+        "INVALID_CON1_HANDLE",
+        "!WRITING_CON1"
+    );
+}
 
-    return true;
-    
-
+bool data_send_back::send_data_back_CON2(string contents)
+{
+    return send_serial_data(
+        serial.m_hSerialCON2,
+        contents,
+        "INVALID_CON2_HANDLE",
+        "!WRITING_CON2"
+    );
 }
