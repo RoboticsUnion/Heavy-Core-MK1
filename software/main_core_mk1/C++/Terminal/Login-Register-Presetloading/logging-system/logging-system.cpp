@@ -45,3 +45,13 @@ string Logging::log_to(string contents)
 
     return "OK";
 }
+
+bool Logging::clear_log() {
+    std::ofstream file(log_txt_path, std::ios::out | std::ios::trunc);
+    if (!file.is_open()) {
+        print_error("!log_open_del");
+        return false;
+    }
+    file.close();
+    return true;
+}

@@ -1,6 +1,7 @@
 # Heavy Core mk1 — C++ Codebase Guide
 ###### `This dok was written by chatgpt with in the prompt the infos.`
 
+
 This document is a developer guide for the **Heavy Core mk1** project. It explains the current C++ modules, their public functions, how to use them, and how to investigate common problems.
 
 Heavy Core mk1 is being developed as a control system for a robotic arm. The project is intended to connect a GUI and a terminal to the robot, receive and interpret commands, and communicate with the connected hardware.
@@ -29,17 +30,27 @@ Heavy Core mk1 is being developed as a control system for a robotic arm. The pro
 - [16. Known limitations and development notes](#16-known-limitations-and-development-notes)
 - [17. Planned development](#17-planned-development)
 - [18. Safety note](#18-safety-note)
+- [19. Current code additions and configuration update](#19-current-code-additions-and-configuration-update)
+  - [19.1 Current `preset-user.json` structure](#191-current-preset-userjson-structure)
+  - [19.2 Updated preset manager — `PresetLoader`](#192-updated-preset-manager--presetloader)
+  - [19.3 New serial send and controller receive functions](#193-new-serial-send-and-controller-receive-functions)
+  - [19.4 Expanded DialogiXMove command decoder](#194-expanded-dialogixmove-command-decoder)
+  - [19.5 Command sequencing scaffold — `IK_prep`](#195-command-sequencing-scaffold--ik_prep)
+  - [19.6 Updated serial-port discovery](#196-updated-serial-port-discovery)
+  - [19.7 Additional safety requirements for these additions](#197-additional-safety-requirements-for-these-additions)
 
 ---
 
 ## 1. Project structure
 
-The repository separates the C++ runtime, terminal tools, serial communication, robot-command decoding, and Python code.
+The current C++ source tree separates terminal services, serial transport, command decoding, command sequencing, user/configuration handling, and the runtime entry point. The tree below lists the relevant source and configuration files from this snapshot; generated `.obj`, `.exe`, `.pdb`, and `.ilk` files are intentionally omitted.
 
 ```text
 Heavy Core mk1/
 ├── C++/
 │   ├── .vscode/
+│   │   ├── c_cpp_properties.json
+│   │   ├── launch.json
 │   │   └── tasks.json
 │   ├── ansi_color_chart/
 │   │   └── ansi_color_chart.hpp
@@ -47,29 +58,56 @@ Heavy Core mk1/
 │   │   ├── DialogiXMove_dekodierer/
 │   │   │   ├── DialogiXMove_dekodierer.cpp
 │   │   │   └── DialogiXMove_dekodierer.hpp
+│   │   ├── IK-logic/
+│   │   │   ├── IK-calculations/
+│   │   │   │   ├── IK-calculations.cpp
+│   │   │   │   └── IK-calculations.hpp
+│   │   │   └── IK-prep/
+│   │   │       ├── IK-prep.cpp
+│   │   │       └── IK-prep.hpp
 │   │   └── Serial-Data-logic/
+│   │       ├── Data-send-back/
+│   │       │   ├── Data-send-back.cpp
+│   │       │   └── Data-send-back.hpp
 │   │       ├── GUI-data-prep/
 │   │       │   ├── GUI-data-prep.cpp
 │   │       │   └── GUI-data-prep.hpp
+│   │       ├── read-serial-con1-2/
+│   │       │   ├── read-serial-con1-2.cpp
+│   │       │   └── read-serial-con1-2.hpp
 │   │       └── Serial-conection/
 │   │           ├── serial-conection.cpp
 │   │           └── serial-conection.hpp
 │   ├── Main_runtime/
-│   │   └── main.cpp
-│   └── Terminal/
-│       ├── Login-Register-Presetloading/
-│       │   ├── logging-system/
-│       │   ├── nlohmann/
-│       │   ├── preset-manager/
-│       │   ├── usr-manager/
-│       │   └── preset-user.json
-│       ├── Terminal-IN/
-│       ├── Terminal-Interpreter/
-│       └── Terminal-OUT/
-│           └── error_list.txt
-└── Python/
-    └── inverse_kinematics/
-        └── inverse_kinematik.py
+│   │   ├── main.cpp
+│   │   └── main.hpp
+│   ├── Terminal/
+│   │   ├── Login-Register-Presetloading/
+│   │   │   ├── logging-system/
+│   │   │   │   ├── log.txt
+│   │   │   │   ├── logging-system.cpp
+│   │   │   │   └── logging-system.hpp
+│   │   │   ├── nlohmann/
+│   │   │   │   └── json.hpp
+│   │   │   ├── preset-manager/
+│   │   │   │   ├── preset-manager.cpp
+│   │   │   │   └── preset-manager.hpp
+│   │   │   ├── usr-manager/
+│   │   │   │   ├── usr-manager.cpp
+│   │   │   │   └── usr-manager.hpp
+│   │   │   └── preset-user.json
+│   │   ├── Terminal-IN/
+│   │   │   ├── Terminal-IN.cpp
+│   │   │   └── Terminal-IN.hpp
+│   │   ├── Terminal-Interpreter/
+│   │   │   ├── Terminal-Interpreter.cpp
+│   │   │   └── Terminal-Interpreter.hpp
+│   │   └── Terminal-OUT/
+│   │       ├── error_list.txt
+│   │       ├── Terminal-OUT.cpp
+│   │       └── Terminal-OUT.hpp
+│   ├── Doc-Code-main-core.md
+│   └── ai_fix_note.txt
 ```
 
 ### Main module responsibilities
@@ -81,10 +119,14 @@ Heavy Core mk1/
 | `Terminal-Interpreter` | Dispatches terminal commands to registered command handlers. |
 | `Serial-conection` | Opens, configures, checks, and closes the GUI, CON1, and CON2 serial connections. |
 | `GUI-data-prep` | Reads serial input line by line or as a complete code block and validates command syntax. |
+| `Data-send-back` | Sends raw payloads to GUI, CON1, or CON2 through the currently open serial handles. |
+| `read-serial-con1-2` | Reads newline-delimited controller responses and framed `BEGINN`/`END` blocks from CON1 or CON2. |
 | `DialogiXMove_dekodierer` | Converts supported DialogiXMove command lines into typed C++ command objects. |
+| `IK-prep` | Queues decoded command variants and advances one command after a caller-provided controller acknowledgement. |
+| `IK-calculations` / `IK_calk` | Contains the current `IK_prep::execute_*` stubs; they mark a command as waiting but do not calculate or transmit motion. `IK_calk` itself is currently an empty placeholder class. |
 | `usr-manager` | Registers, authenticates, and deletes users in the JSON database. |
-| `preset-manager` | Provides the interface for loading and changing user presets. Its implementation is currently incomplete. |
-| `logging-system` | Appends timestamped messages to the log file. |
+| `preset-manager` | Loads a named preset and changes a named value while preserving existing integer/float/string types. |
+| `logging-system` | Appends timestamped messages to the log file and can truncate the current log through `clear_log()`. |
 | `ansi_color_chart` | Defines ANSI color strings for terminal output. |
 
 ---
@@ -1106,3 +1148,209 @@ Before enabling physical movement, the control pipeline should include independe
 The decoder is only a text-to-data conversion stage. It must never be treated as the safety system.
 
 ###### `This dok was written by chatgpt with in the prompt the infos.`
+
+---
+
+## 19. Current code additions and configuration update
+
+> **Precedence:** This section documents the code and JSON configuration currently present in this source snapshot. If it conflicts with an earlier section of this document, this section is authoritative. Earlier sections are retained to preserve the existing documentation history.
+
+### 19.1 Current `preset-user.json` structure
+
+**File:** `Terminal/Login-Register-Presetloading/preset-user.json`  
+**Current configured account:** `rbu-main`  
+**Current product preset:** `HC-MK1`
+
+The configuration is now a complete per-axis preset database, rather than only a small set of arm lengths and speeds. Its required shape is:
+
+```json
+{
+  "users": {
+    "<lowercase-user-name>": {
+      "created_at": "DD-MM-YYYY HH:MM:SS",
+      "password": "<plaintext-password>",
+      "presets": {
+        "product": "HC-MK1",
+        "standard_l1_lenght": 210,
+        "axis_1_speed": 50
+      }
+    }
+  }
+}
+```
+
+The password from the supplied configuration is intentionally not copied into this document. The application currently stores passwords as plaintext; treat the database as confidential.
+
+#### Current preset key groups
+
+For each axis number `n` from `1` through `6`, the current file contains these keys:
+
+| Key pattern | Current value | Meaning / current runtime behavior |
+|---|---:|---|
+| `standard_l{n}_lenght` | `210` | Standard arm-segment length. Loaded after login; not yet sent to an IK calculation. |
+| `axis_{n}_speed` | `50` | Nominal speed. Loaded only; no automatic controller transmission or range enforcement. |
+| `axis_{n}_acceleration` | `50` | Nominal acceleration. Loaded only. |
+| `axis_{n}_deceleration` | `50` | Nominal deceleration. Loaded only. |
+| `axis_{n}_max_speed` | `50` | Configured maximum speed. It is not currently enforced. |
+| `axis_{n}_min_angle` | `-180` | Configured lower joint-angle bound. It is not currently enforced. |
+| `axis_{n}_max_angle` | `180` | Configured upper joint-angle bound. It is not currently enforced. |
+| `axis_{n}_ΔISTR_max` | `0.2` | Configured maximum `ΔISTR` threshold; the source does not yet define or enforce its unit. |
+| `axis_{n}_ΔISTR_min` | `0.2` | Configured minimum `ΔISTR` threshold; the source does not yet define or enforce its unit. |
+| `axis_{n}_x_ofset` | `0` | X offset. Loaded only. |
+| `axis_{n}_y_ofset` | `0` | Y offset. Loaded only. |
+| `axis_{n}_z_ofset` | `0` | Z offset. Loaded only. |
+
+The persisted spellings `lenght` and `ofset`, plus the Unicode `Δ` in `ΔISTR`, must remain unchanged unless the C++ lookups and all stored configuration files are migrated together.
+
+`UserManager::login_user()` reads all of these values into the positional member `loaded_preset`. It does not expose named accessors or enforce any configured limit. New code should define a named configuration type before using vector indices for hardware behavior.
+
+### 19.2 Updated preset manager — `PresetLoader`
+
+The current public interface is:
+
+```cpp
+std::string load_user_preset(std::string user, std::string preset_name);
+bool change_user_preset(
+    std::string user,
+    std::string preset_name,
+    std::string preset_value
+);
+```
+
+This supersedes the earlier incomplete-interface description.
+
+| Function | Parameters | Return value | Current behavior |
+|---|---|---|---|
+| `load_user_preset` | User name and preset key | JSON value as `std::string`, or empty string on missing user/key/file/parse error. | Converts the user name to lowercase. Existing string values are returned as strings; numeric values are returned with JSON `dump()`, for example `"50"` or `"0.2"`. |
+| `change_user_preset` | User name, key, new text value | `true` only after the complete JSON file was rewritten successfully. | Preserves an existing integer using `std::stoi`, a floating-point value using `std::stod`, or writes a string for other/new keys. |
+
+Example:
+
+```cpp
+const std::string maximum_angle =
+    prset_loader.load_user_preset("rbu-main", "axis_1_max_angle");
+
+const bool changed = prset_loader.change_user_preset(
+    "rbu-main", "axis_1_speed", "40"
+);
+```
+
+For an existing numeric key, `preset_value` must be a valid numeric representation. `change_user_preset()` does not catch `std::invalid_argument` or `std::out_of_range` from `stoi`/`stod`, and it uses a truncating rewrite. Back up the JSON file and validate values before changing it.
+
+### 19.3 New serial send and controller receive functions
+
+#### `data_send_back`
+
+**Files:** `Arm-logic/Serial-Data-logic/Data-send-back/Data-send-back.hpp/.cpp`  
+**Dependency:** a valid matching `Serial` handle and the Windows `WriteFile` API.
+
+| Function | Parameter | Return value | Behavior |
+|---|---|---|---|
+| `send_data_back_GUI(std::string contents)` | Raw GUI payload | `true` when `WriteFile` reports success; otherwise `false`. | Writes to `serial.m_hSerialGUI`. |
+| `send_data_back_CON1(std::string contents)` | Raw CON1 payload | `true`/`false`. | Writes to `serial.m_hSerialCON1`. |
+| `send_data_back_CON2(std::string contents)` | Raw CON2 payload | `true`/`false`. | Writes to `serial.m_hSerialCON2`. |
+
+Call these only after the matching `serial_conect_*()` succeeded. The current implementation prints an invalid-handle error but still calls `WriteFile`; it also does not verify that `bytesWritten` equals `contents.length()`. A successful return is not a device acknowledgement.
+
+#### `data_read_back`
+
+**Files:** `Arm-logic/Serial-Data-logic/read-serial-con1-2/read-serial-con1-2.hpp/.cpp`  
+**State:** public `current_line` contains pending bytes for both controller ports.
+
+| Function | Return value | Behavior |
+|---|---|---|
+| `read_data_back_line_CON1()` | One newline-delimited CON1 line, or empty string on read failure. | Removes a trailing `\r`; waits until a non-empty line is available. |
+| `read_data_back_line_CON2()` | One newline-delimited CON2 line, or empty string on read failure. | Same behavior for CON2. |
+| `read_data_back_blk_CON1()` | Non-empty payload lines between `BEGINN` and `END`, or empty vector on failure. | Framing lines are excluded. |
+| `read_data_back_blk_CON2()` | Non-empty payload lines between `BEGINN` and `END`, or empty vector on failure. | Same behavior for CON2. |
+
+The block protocol is:
+
+```text
+BEGINN
+payload line
+END
+```
+
+Do not read CON1 and CON2 concurrently with this implementation: both functions consume the shared `data_rd_b.current_line` buffer. These reads have no overall timeout; a missing newline, `BEGINN`, or `END` can block the caller indefinitely.
+
+### 19.4 Expanded DialogiXMove command decoder
+
+The decoder now has the following `CommandResult` variants in addition to the command families described earlier:
+
+| Text command | Variant fields | Decoder rule |
+|---|---|---|
+| `MOVEREL X Y Z Rx Ry Rz` | `MOVEREL` with six `double` values | Exactly seven whitespace tokens. |
+| `SET SPEED[n]`, `SET ACCEL[n]`, `SET DECEL[n]`, `SET HOME[n]` | `SET { setting, value }` | Exactly two tokens; setting must match the bracket form. |
+| `HOME[n]` | `HOME { axis }` | One token with bracketed axis value. |
+| `XSTOPX` | `XSTOPX {}` | One token. |
+| `XENDX` | `XENDX {}` | One token. |
+| `ROUND RAD radius + angle` / `-` | `ROUND { radius, dr, radius_lenght }` | Exactly five tokens. |
+| `STAND delay` | `STAND { dellay }` | Exactly two tokens. |
+
+`DeCode::DeCode_code_line()` returns an empty vector for an invalid line or a one-element vector for a valid line; it also appends each successful result to the matching `active_functions` vector. `DeCode::DeCode_code_blk()` processes all supplied lines and omits parse failures from its return vector.
+
+The decoder uses whitespace tokenization. Even though the GUI validator accepts comma-separated numeric values for some commands, decoder input should use whitespace-separated values:
+
+```text
+MOVE 100 200 300 0 0 90
+MOVEREL 10 0 0 0 0 0
+SJM 2 -45.5
+ROUND RAD 100 + 90
+```
+
+The parser performs conversion only. It does not apply preset limits, collision checks, unit conversion, controller authorization, inverse kinematics, or serial transmission.
+
+### 19.5 Command sequencing scaffold — `IK_prep`
+
+**Files:** `Arm-logic/IK-logic/IK-prep/IK-prep.hpp/.cpp`, `IK-calculations.cpp`
+
+| Function | Parameters | Return value | Current behavior |
+|---|---|---|---|
+| `load_block(const std::vector<DeCode::CommandResult>& parsed)` | Decoded command vector | none | Replaces the queued vector, sets position to zero, and clears wait state. |
+| `update()` | none | none | Dispatches the current variant if not waiting. A `std::monostate` advances immediately. |
+| `on_serial_ok()` | none | none | Clears wait state and advances exactly one queued command when waiting. |
+| `is_finished() const` | none | `true` after all commands are consumed and no acknowledgement is pending. | Completion check for caller-controlled loop. |
+
+Every private `execute_*` handler currently only sets `waiting_for_ok = true`. This includes MOVE, MOVEREL, JOINT, STAND, HOME, SET, XSTOPX, XENDX, ENAM, ENAC, DISC, DISM, CHAMBER, REPEAT, and ROUND. No command is currently sent and no IK calculation is performed.
+
+Example scaffold:
+
+```cpp
+IK_prep sequence;
+sequence.load_block(parsed);
+
+while (!sequence.is_finished()) {
+    sequence.update();
+
+    // Parse and authenticate the reply for the currently active command.
+    if (controller_confirmed_current_command) {
+        sequence.on_serial_ok();
+    }
+}
+```
+
+Never call `on_serial_ok()` merely because any serial text arrived. A future implementation must correlate a controller response to the active command and add timeout, cancellation, fault, emergency-stop, and fail-safe handling.
+
+### 19.6 Updated serial-port discovery
+
+`Serial::search_for_serial_ports()` now uses the Windows SetupAPI (`GUID_DEVINTERFACE_COMPORT`) rather than the older DOS-device-name approach described in previous notes. It returns display strings such as:
+
+```text
+COM3 | Arduino
+COM4 | ESP
+COM5 | STM
+COM6 | Standard COM
+```
+
+Pass only the `COM` name to a connection function. The menu path for option 5 removes the display suffix; option 4 still passes entered text unchanged.
+
+### 19.7 Additional safety requirements for these additions
+
+1. The JSON angle, speed, and distance presets are not protection limits until code explicitly validates every outgoing command against them.
+2. Add a controller-specific acknowledgement format, command ID, timeout, and failure state before connecting `IK_prep` to hardware.
+3. Give every serial read a bounded timeout and a recovery path; do not allow a lost marker to block a safety-critical control thread.
+4. Do not store or log real passwords. The current user validation logs the complete JSON object, which includes the password field.
+5. Test parser/validator agreement for every command syntax. A validator success must not be treated as a successful decode or as permission to move hardware.
+
+###### `Documentation update: current code and current JSON configuration added without removing the earlier reference.`

@@ -6,16 +6,6 @@
 
 class DeCode {
     public:
-<<<<<<< Updated upstream
-        
-        struct MOVE{
-            int X;
-            int Y;
-            int Z;
-            int Rx;
-            int Ry;
-            int Rz;
-=======
 
         struct SET {
             std::string setting;
@@ -37,7 +27,6 @@ class DeCode {
             double Rx;
             double Ry;
             double Rz;
->>>>>>> Stashed changes
 
             //bool oldX = false;
             //bool oldY = false;
@@ -75,23 +64,45 @@ class DeCode {
         struct JOINT
         {
             int joint_nbr;
-            int joint_angle;
+            double joint_angle;
         };
 
         struct REPEAT
         {
-            int X;
-            int Y;
-            int Z;
-            int Rx;
-            int Ry;
-            int Rz;
+            double X;
+            double Y;
+            double Z;
+            double Rx;
+            double Ry;
+            double Rz;
 
             int repeat_nbr;
 
-            int changex;
-            int changey;
-            int changez;
+            double changex;
+            double changey;
+            double changez;
+        };
+
+        struct ROUND
+        {
+            double radius;
+            std::string dr;
+            double radius_lenght;
+        };
+
+        struct STAND
+        {
+            double dellay;
+        };
+
+        struct MOVEREL
+        {
+            double X;
+            double Y;
+            double Z;
+            double Rx;
+            double Ry;
+            double Rz;
         };
 
         struct functions{
@@ -103,22 +114,18 @@ class DeCode {
             std::vector<CHAMBER> chamber;
             std::vector<JOINT> joint;
             std::vector<REPEAT> repeat;
-<<<<<<< Updated upstream
-=======
             std::vector<SET> set;
             std::vector<HOME> home;
             std::vector<XSTOPX> xstopx;
             std::vector<XENDX> xendx;
->>>>>>> Stashed changes
+            std::vector<STAND> stand;
+            std::vector<MOVEREL> moverel;
+            std::vector<ROUND> rnd;
         };
 
         functions active_functions;
 
-<<<<<<< Updated upstream
-        using CommandResult = std::variant< // summ type
-=======
         using CommandResult = std::variant<
->>>>>>> Stashed changes
             std::monostate,
             MOVE,
             ENAM,
@@ -127,15 +134,14 @@ class DeCode {
             DISM,
             DISC,
             REPEAT,
-<<<<<<< Updated upstream
-            CHAMBER
-=======
             CHAMBER,
             SET,
             HOME,
             XSTOPX,
-            XENDX
->>>>>>> Stashed changes
+            XENDX,
+            ROUND,
+            MOVEREL,
+            STAND
         >;
 
         std::vector<CommandResult> DeCode_code_blk(std::vector<std::string> code_blk);

@@ -30,26 +30,76 @@ class DataPrep {
         std::vector<std::string> g_code_buffer; //buffer for the g-code data that is being read from the serial port
 
         std::string current_line = ""; //current line of data that is being read from the serial port
+        
+       
+        const std::unordered_map<std::string, std::regex> COMMAND_GRAMMAR = {
 
-        const std::unordered_map<std::string, std::regex> COMMAND_GRAMMAR = { //COMMAND list for checking
-            {"HAA",            std::regex(R"(^\s*(#|1|DUMMY)?\s*$)")},
-            {"XSTOPX",         std::regex(R"(^\s*(#|1|DUMMY)?\s*$)")},
-            {"XENDX",          std::regex(R"(^\s*(#|1|DUMMY)?\s*$)")},
+            // Commands without arguments
+            {"XSTOPX", std::regex(R"(^\s*$)")},
+            {"XENDX",  std::regex(R"(^\s*$)")},
 
-            {"ENAM",         std::regex(R"(^\s*(ALL|[1-6]([,\s]+[1-6])*)\s*$)")},
-            {"DISM",         std::regex(R"(^\s*(ALL|[1-6]([,\s]+[1-6])*)\s*$)")},
-            {"ENAC",         std::regex(R"(^\s*(ALL|[1-6]([,\s]+[1-6])*)\s*$)")},
-            {"DISC",         std::regex(R"(^\s*(ALL|[1-6]([,\s]+[1-6])*)\s*$)")},
+            // Enable / Disable motors and controllers
+            {"ENAM", std::regex(
+                R"(^\s*(ALL|[1-6]([,\s]+[1-6])*)\s*$)"
+            )},
+            {"DISM", std::regex(
+                R"(^\s*(ALL|[1-6]([,\s]+[1-6])*)\s*$)"
+            )},
+            {"ENAC", std::regex(
+                R"(^\s*(ALL|[1-6]([,\s]+[1-6])*)\s*$)"
+            )},
+            {"DISC", std::regex(
+                R"(^\s*(ALL|[1-6]([,\s]+[1-6])*)\s*$)"
+            )},
 
-            {"MOVE",         std::regex(R"(^\s*(-?\d+\.?\d*([,\s]+-?\d+\.?\d*){5})\s*$)")},
-    
-            {"CHAMBER",      std::regex(R"(^\s*(FAN (ON|OFF|SPEED\+|SPEED-|AUTO)|LIGHTS (ON|OFF)|PSU (ON|OFF)|READ - (HUM|PRESS|TEMP|CONTROLER TEMP))\s*$)")},
-    
-            {"SINGLE JOINT", std::regex(R"(^\s*MOVE[,\s]+[1-7][,\s]+-?\d+\.?\d*\s*$)")},
-    
-            {"DO AGAIN",     std::regex(R"(^.+$)")} 
-        };
+            // Movement: exactly six numeric values
+            {"MOVE", std::regex(
+                R"(^\s*-?[0-9]+(\.[0-9]+)?([,\s]+-?[0-9]+(\.[0-9]+)?){5}\s*$)"
+            )},
+
+            // Relative movement
+            {"MOVEREL", std::regex(
+                R"(^\s*-?[0-9]+(\.[0-9]+)?([,\s]+-?[0-9]+(\.[0-9]+)?){5}\s*$)"
+            )},
+
+            // Chamber commands
+            {"CHAMBER", std::regex(
+                R"(^\s*(FAN (ON|OFF|SPEED\+|SPEED-|AUTO)|LIGHTS (ON|OFF)|PSU (ON|OFF)|READ - (HUM|PRESS|TEMP|CONTROLER TEMP))\s*$)"
+            )},
+
+            // Single joint movement: Joint number + angle
+            {"SJM", std::regex(
+                R"(^\s*[1-7][,\s]+-?[0-9]+(\.[0-9]+)?\s*$)"
+            )},
+
+            // Repeat: six movement values + repeat count + three additional values
+            {"REPEAT", std::regex(
+                R"(^\s*-?[0-9]+(\.[0-9]+)?([,\s]+-?[0-9]+(\.[0-9]+)?){5}[,\s]+[1-9][0-9]*([,\s]+-?[0-9]+(\.[0-9]+)?){3}\s*$)"
+            )},
+
+            // Settings
+            {"SET", std::regex(
+                R"(^\s*(?:(SPEED|ACCEL|DECEL)\[(100|[1-9][0-9]?)\]|HOME\[[0-6]\]|CONFIG-NOW)\s*$)"
+            )},
+
+            // Standalone HOME command
+            {"HOME", std::regex(
+                R"(^\s*\[[0-6]\]\s*$)"
+            )},
+
+            // ROUND: RAD + radius + direction + angle
+            {"ROUND", std::regex(
+                R"(^\s*RAD\s+([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|1000)\s*[+-]\s*([0-9]|[1-9][0-9]|[12][0-9][0-9]|3[0-5][0-9]|360)\s*$)"
+            )},
+
+            // STAND: Positive delay
+            {"STAND", std::regex(
+                R"(^\s*[1-9][0-9]{0,5}\s*$)"
+        )}
+};
+
 
 };
 
 extern DataPrep data_prep;
+

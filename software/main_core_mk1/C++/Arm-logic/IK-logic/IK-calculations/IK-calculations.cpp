@@ -3,12 +3,7 @@
 
 using namespace std;
 
-IK_prep ik_prep;
-
 void IK_prep::execute_move(const DeCode::MOVE& cmd){
-
-    cmd.X;
-    ik_prep.a1speed;
 
     
 

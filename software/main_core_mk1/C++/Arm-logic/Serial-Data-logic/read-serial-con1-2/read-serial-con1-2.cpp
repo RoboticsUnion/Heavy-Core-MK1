@@ -48,8 +48,6 @@ namespace  {
             line.pop_back();
         }
 
-        logger.log_to("[DEBUG] Line extracted: " + line);
-
         return true;
     }
 
@@ -78,12 +76,7 @@ namespace  {
         char buffer[256]; // buffer for incoming line
         DWORD bytesRead = 0;
         string line;
-
         do {
-
-            if (extract_line(data_rd_b.current_line, line)) {
-                break;
-            }
 
             BOOL success = ReadFile(
                 serial_con1_2,
