@@ -60,7 +60,7 @@ string Serial::serial_conect_GUI(string PORT_GUI, int baudrate_GUI) {
     dcbSerialParams.ByteSize = 8;
     dcbSerialParams.StopBits = ONESTOPBIT;
     dcbSerialParams.Parity = NOPARITY;
-    // error set atributes
+    // Error setting attributes
     if (!SetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
@@ -85,11 +85,11 @@ string Serial::serial_conect_GUI(string PORT_GUI, int baudrate_GUI) {
 }
 
 void Serial::disconnect_serial_GUI() {
-    // closing conection
+    // Closing connection
     if (m_hSerialGUI != INVALID_HANDLE_VALUE) {
         CloseHandle(this->m_hSerialGUI);
         this->m_hSerialGUI = INVALID_HANDLE_VALUE;
-        terminal_out.terminal_custom_output("Gui Port disconected", ansi_color_chart::green);
+        terminal_out.terminal_custom_output("GUI port disconnected", ansi_color_chart::green);
 
     }
 }
@@ -134,7 +134,7 @@ string Serial::serial_conect_CON1(string PORT_CON1, int baudrate_CON1) {
     dcbSerialParams.ByteSize = 8;
     dcbSerialParams.StopBits = ONESTOPBIT;
     dcbSerialParams.Parity = NOPARITY;
-    // error set atributes
+    // Error setting attributes
     if (!SetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
@@ -159,11 +159,11 @@ string Serial::serial_conect_CON1(string PORT_CON1, int baudrate_CON1) {
 }
 
 void Serial::disconnect_serial_CON1() {
-    // closing conection
+    // Closing connection
     if (m_hSerialCON1 != INVALID_HANDLE_VALUE) {
         CloseHandle(this->m_hSerialCON1);
         this->m_hSerialCON1 = INVALID_HANDLE_VALUE;
-        terminal_out.terminal_custom_output("CON1 Port disconected", ansi_color_chart::green);
+        terminal_out.terminal_custom_output("CON1 port disconnected", ansi_color_chart::green);
 
     }
 }
@@ -208,7 +208,7 @@ string Serial::serial_conect_CON2(string PORT_CON2, int baudrate_CON2) {
     dcbSerialParams.ByteSize = 8;
     dcbSerialParams.StopBits = ONESTOPBIT;
     dcbSerialParams.Parity = NOPARITY;
-    // error set atributes
+    // Error setting attributes
     if (!SetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
@@ -233,18 +233,18 @@ string Serial::serial_conect_CON2(string PORT_CON2, int baudrate_CON2) {
 }
 
 void Serial::disconnect_serial_CON2() {
-    // closing conection
+    // Closing connection
     if (m_hSerialCON2 != INVALID_HANDLE_VALUE) {
         CloseHandle(this->m_hSerialCON2);
         this->m_hSerialCON2 = INVALID_HANDLE_VALUE;
-        terminal_out.terminal_custom_output("CON2 Port disconected", ansi_color_chart::green);
+        terminal_out.terminal_custom_output("CON2 port disconnected", ansi_color_chart::green);
 
     }
 }
 
 vector<string> Serial::check_serial_available(string PORT_GUI, int baudrate_GUI, string PORT_CON1, int baudrate_CON1, string PORT_CON2, int baudrate_CON2) {
 
-    terminal_out.terminal_custom_output("Checking conection status to Serial GUI, CON1 and CON2", ansi_color_chart::bright_blue);
+    terminal_out.terminal_custom_output("Checking connection status for Serial GUI, CON1, and CON2", ansi_color_chart::bright_blue);
     DWORD errors;
     COMSTAT status;
     string error_output;

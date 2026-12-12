@@ -11,11 +11,8 @@ class UserManager {
 
         std::string time();
 
-<<<<<<< Updated upstream
-=======
         std::vector<std::string> loaded_preset = {}; // loaded preset values reading
 
->>>>>>> Stashed changes
         PresetLoader presetLoader;
 
     private:

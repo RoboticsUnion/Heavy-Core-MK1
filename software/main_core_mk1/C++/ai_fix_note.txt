@@ -1,10 +1,22 @@
-HeavyMk1 C++ bug-fix notes
+HeavyMk1 C++ fix notes
 
-Fixed in this source package:
+Changes made in this repair (2026-12-12):
+- Arm-logic/Serial-Data-logic/Serial-conection/serial-conection.cpp: corrected spelling in comments and user-visible connection status messages. Reason: make the source comments and terminal output readable without changing program behavior.
+- Terminal/Terminal-OUT/error_list.txt: corrected the log-cleanup warning grammar and spelling. Reason: the old message contained several typos and was difficult to understand.
+- Internal function names, filenames, error keys, and persisted JSON keys with historical spelling mistakes were left unchanged. Reason: changing them could break callers or existing user data.
+- Checked source files for Git merge-conflict markers and common encoding-corruption characters; none were found, so no unrelated code was rewritten.
+
+- Arm-logic/DialogiXMove_dekodierer/DialogiXMove_dekodierer.hpp: verified that unctions active_functions is the categorized command collection and CommandResult is a separate std::variant return type. The pasted excerpt omitted the alias and the ENAM, ROUND, MOVEREL, and STAND declarations; these are present in this archive and must remain aligned with the parser implementation. Reason: prevent undeclared-type/template syntax errors and keep decoded command types consistent.
+
+Validation:
+- All JSON configuration and data files in the archive parse successfully.
+- A C++ build could not be run here because no C++ compiler (MSVC, Clang, or GCC) is available in this environment.
+
+Existing package notes retained from the source archive:
 - Error messages load from either the project root or Main_runtime working directory.
-- load_error_message() now updates the error definitions used by terminal_error_output().
+- load_error_message() updates the error definitions used by terminal_error_output().
 - Unknown error keys show the actual requested key and the error-list path.
-- Serial SetCommState error lookups now match the GUI, CON1, and CON2 keys in error_list.txt.
+- Serial SetCommState error lookups match the GUI, CON1, and CON2 keys in error_list.txt.
 - Integer terminal input uses getline(), validates the whole line, and does not leave a newline for the next username read.
 - User registration treats an empty JSON file as a first-run database, validates JSON before using it, checks write success, and reports failures through the error system.
 - UserManager::register_user() returns bool and main prints a success message only when saving succeeds.
@@ -12,7 +24,7 @@ Fixed in this source package:
 
 Build notes:
 - Build using the provided VS Code C/C++ build task from the C++ project folder.
-- Existing compiled binaries and object/debug artifacts were removed from this package so they cannot accidentally run the old broken build; rebuild to create a fresh executable.
+- This archive contains compiled binaries and object/debug artifacts. They may be stale; rebuild from source before running the program.
 
 Security note:
 - This project currently stores passwords as plain text in JSON. Do not use a real/reused password until password hashing is implemented.

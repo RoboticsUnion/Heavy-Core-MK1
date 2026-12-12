@@ -80,4 +80,4 @@ READING_CON1_2_HANDLE - Failed to read incoming data because one or both control
 
 DECODE_ER_holds_alternative - Error while validating could be a problem in the kernel.
 
-!log_open_del - Log file tryed to clean itself but could not becouse its open somewere else. Warning if this failure pops up often the file size can get extreamly big!
+!log_open_del - The log file could not be cleared because it is open elsewhere. If this warning appears often, the file may become extremely large.
