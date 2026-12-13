@@ -8410,6 +8410,16 @@
 	)
 	(wire
 		(pts
+			(xy 591.82 264.16) (xy 591.82 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d84ef37-2223-4133-8dcb-c8f4e04d905a")
+	)
+	(wire
+		(pts
 			(xy 454.66 195.58) (xy 454.66 251.46)
 		)
 		(stroke
@@ -10390,6 +10400,16 @@
 	)
 	(wire
 		(pts
+			(xy 233.68 264.16) (xy 233.68 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52274190-1e26-4ee7-a8dd-08af0893381e")
+	)
+	(wire
+		(pts
 			(xy 734.06 344.17) (xy 731.52 344.17)
 		)
 		(stroke
@@ -10747,6 +10767,16 @@
 			(type default)
 		)
 		(uuid "5b1bf21d-345d-4675-b545-b62206a7720f")
+	)
+	(wire
+		(pts
+			(xy 407.67 264.16) (xy 407.67 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b472ecb-5fe6-4795-a348-f2ce819b4455")
 	)
 	(wire
 		(pts
@@ -13640,16 +13670,6 @@
 	)
 	(wire
 		(pts
-			(xy 407.67 267.97) (xy 407.67 264.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "af2d7e0b-8441-4643-9860-e40e4712c11e")
-	)
-	(wire
-		(pts
 			(xy 243.84 340.36) (xy 243.84 278.13)
 		)
 		(stroke
@@ -15410,16 +15430,6 @@
 	)
 	(wire
 		(pts
-			(xy 591.82 267.97) (xy 591.82 264.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e40ccff2-a283-4534-9c9f-7e376d1ec754")
-	)
-	(wire
-		(pts
 			(xy 243.84 238.76) (xy 243.84 234.95)
 		)
 		(stroke
@@ -16020,16 +16030,6 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 267.97) (xy 233.68 264.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6235f2b-9a97-4c20-a79a-6b6aa69d6b4c")
-	)
-	(wire
-		(pts
 			(xy 830.58 346.71) (xy 834.39 346.71)
 		)
 		(stroke
@@ -16448,16 +16448,6 @@
 		)
 		(uuid "123a7005-5c0f-4082-bb4a-4eacf8c1d32d")
 	)
-	(label "VCC"
-		(at 407.67 267.97 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "170eaf76-1430-42fc-abe4-8a028ce21803")
-	)
 	(label "LOAD_CELL_DT_5"
 		(at 631.19 259.08 270)
 		(effects
@@ -16858,6 +16848,16 @@
 		)
 		(uuid "7175b695-e365-4aaf-96e5-f77aef5a902c")
 	)
+	(label "GND"
+		(at 233.68 273.05 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "72017402-084a-4ca9-bffc-343cc6517498")
+	)
 	(label "SPI_MOSI_4"
 		(at 431.8 213.36 90)
 		(effects
@@ -17048,16 +17048,6 @@
 		)
 		(uuid "99b19a96-8b2f-4153-b430-35bcf72ea4cf")
 	)
-	(label "VCC"
-		(at 591.82 267.97 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9d1603e2-ffa9-4ac1-84d9-16ea3f8d65fc")
-	)
 	(label "SPI_MOSI_5"
 		(at 585.47 224.79 90)
 		(effects
@@ -17158,6 +17148,16 @@
 		)
 		(uuid "b4f1b685-648b-4b4f-9b43-70d96431c1ff")
 	)
+	(label "GND"
+		(at 407.67 273.05 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b59e94af-4253-4d61-bf55-6ab1557ac5fc")
+	)
 	(label "SPI_MISO_5"
 		(at 313.69 454.66 90)
 		(effects
@@ -17257,16 +17257,6 @@
 			(justify left bottom)
 		)
 		(uuid "cc653006-44e0-4f6b-8945-b7021bf7f041")
-	)
-	(label "VCC"
-		(at 233.68 267.97 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cc74a0dc-2781-434a-860b-4813a292c2a7")
 	)
 	(label "LED_SIGNAL_5"
 		(at 303.53 471.17 270)
@@ -17407,6 +17397,16 @@
 			(justify right bottom)
 		)
 		(uuid "deb30f5c-6c3c-498b-a539-628399a3253c")
+	)
+	(label "GND"
+		(at 591.82 273.05 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ded40aa2-cefd-4ba4-8ab7-340bf14ece0e")
 	)
 	(label "SPI_MOSI_2"
 		(at 273.05 454.66 90)
@@ -18517,7 +18517,7 @@
 				)
 			)
 		)
-		(property "Value" "dt sck gnd vcc Load cell chip 2"
+		(property "Value" "dt sck gnd vcc Load cell chip 2 J32"
 			(at 629.666 303.276 90)
 			(effects
 				(font
@@ -18952,7 +18952,7 @@
 				)
 			)
 		)
-		(property "Value" "dt sck gnd vcc Load cell chip 2"
+		(property "Value" "dt sck gnd vcc Load cell chip 2 J35"
 			(at 712.216 304.546 90)
 			(effects
 				(font
@@ -19939,7 +19939,7 @@
 				)
 			)
 		)
-		(property "Value" "dt sck gnd vcc Load cell chip 2"
+		(property "Value" "dt sck gnd vcc Load cell chip 2 J28"
 			(at 528.066 305.816 90)
 			(effects
 				(font
@@ -20779,7 +20779,7 @@
 				)
 			)
 		)
-		(property "Value" "dt sck gnd vcc Load cell chip 2"
+		(property "Value" "dt sck gnd vcc Load cell chip 2J14"
 			(at 271.526 305.816 90)
 			(effects
 				(font
@@ -21342,7 +21342,7 @@
 				)
 			)
 		)
-		(property "Value" "dt sck gnd vcc Load cell chip 2"
+		(property "Value" "dt sck gnd vcc Load cell chip 2J3"
 			(at 354.076 304.546 90)
 			(effects
 				(font
@@ -23352,7 +23352,7 @@
 				)
 			)
 		)
-		(property "Value" "dt sck gnd vcc Load cell chip 2"
+		(property "Value" "dt sck gnd vcc Load cell chip 2 J39"
 			(at 812.546 304.546 90)
 			(effects
 				(font
@@ -24026,7 +24026,7 @@
 				)
 			)
 		)
-		(property "Value" "dt sck gnd vcc Load cell chip 2"
+		(property "Value" "dt sck gnd vcc Load cell chip 2 J25"
 			(at 445.516 303.276 90)
 			(effects
 				(font

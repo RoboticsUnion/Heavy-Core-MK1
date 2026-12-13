@@ -11,25 +11,24 @@ class UserManager {
 
         std::string time();
 
-        std::vector<std::string> loaded_preset = {};
+        std::vector<std::string> loaded_preset = {}; // loaded preset values reading
 
         PresetLoader presetLoader;
 
-        std::string loaded_user = "";
-        std::string loaded_password = "";
-        
+        std::string loaded_user;
+        std::string loaded_password;
+
     private:
     
         std::string db_file = "Terminal/Login-Register-Presetloading/preset-user.json";
 
 
         const std::string robotics_union = R"(
-           ___       __        __  _           __  __     _         
-          / _ \___  / /  ___  / /_(_)______   / / / /__  (_)__  ___ 
-         / , _/ _ \/ _ \/ _ \/ __/ / __(_-<  / /_/ / _ \/ / _ \/ _ \
-        /_/|_|\___/_.__/\___/\__/_/\__/___/  \____/_//_/_/\___/_//_/
-        ------------------------------------------------------------
-        V.0.1.0 alpha                                           
+   ___       __        __  _           __  __     _         
+  / _ \___  / /  ___  / /_(_)______   / / / /__  (_)__  ___ 
+ / , _/ _ \/ _ \/ _ \/ __/ / __(_-<  / /_/ / _ \/ / _ \/ _ \
+/_/|_|\___/_.__/\___/\__/_/\__/___/  \____/_//_/_/\___/_//_/
+                                                            
 )";
 
 };

@@ -14,11 +14,6 @@
 #include <variant>
 #include <type_traits>
 
-void IK_prep::load_block(const std::vector<DeCode::CommandResult>& parsed) {
-    commands = parsed;
-    current_idx = 0;
-    waiting_for_ok = false;
-}
 
 void IK_prep::on_serial_ok() {
     if (waiting_for_ok) {
@@ -33,10 +28,6 @@ bool IK_prep::is_finished() const {
 
 void IK_prep::update() {
     if (waiting_for_ok || current_idx >= commands.size()) {
-        return;
-    }
-
-    std::visit([this](const auto& cmd) {
         using T = std::decay_t<decltype(cmd)>;
 
         if constexpr (std::is_same_v<T, DeCode::MOVE>) {

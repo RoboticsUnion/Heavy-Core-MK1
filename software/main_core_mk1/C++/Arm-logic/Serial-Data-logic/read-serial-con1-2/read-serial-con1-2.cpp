@@ -78,10 +78,6 @@ namespace  {
         string line;
         do {
 
-            if (extract_line(data_rd_b.current_line, line)) {
-                break;
-            }
-
             BOOL success = ReadFile(
                 serial_con1_2,
                 buffer,
@@ -95,8 +91,8 @@ namespace  {
             );
 
             if (!success) {
-                return "";
                 print_error("!READING_CON1_2_HANDLE");
+                return "";
             }
         } while (line.empty());
 
