@@ -95,8 +95,8 @@ namespace  {
             );
 
             if (!success) {
-                return "";
                 print_error("!READING_CON1_2_HANDLE");
+                return "";
             }
         } while (line.empty());
 
