@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Author" content="Robotics Union Software ©">
+    <title>Robotics Union Control Software (based on HTML5)</title>
+
+    <!-- Styling preset-->
+    <link rel="stylesheet" href="style.css">
+    <script src="/serial_bridge.js"></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+    <a class="brand-mark" href="Main_page.html" aria-label="Robotics Union Startseite"><img src="/logo.jpg" alt="Robotics Union — Beyond Innovation"></a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="text-editor.html">Text-Editor</a><a href="controls.html">Controls</a><a href="settings.html">Settings</a><a href="rsd.html">RSD</a><a href="chamber.html">Chamber</a><a href="Main_page.html">Main Page</a>
+    </nav>
+</header>
+<h1 class="titels">Heavy Core Program Editor</h1>
+<p class="under_main_titels">Plain text command editor with line numbers. Commands remain editable text.</p>
+<section class="editor-shell" aria-label="Robot command editor">
+  <div class="editor-tabs" role="tablist" aria-label="Editor views">
+    <button type="button" role="tab" id="editor-tab" aria-controls="editor-panel" aria-selected="true">Program</button>
+    <button type="button" role="tab" id="help-tab" aria-controls="help-panel" aria-selected="false">Command help</button>
+  </div>
+  <div id="editor-panel" role="tabpanel" aria-labelledby="editor-tab">
+    <div class="editor-toolbar">
+      <button id="send-gcode" class="main-options" type="button">Send program</button>
+      <button id="save-gcode" class="main-options" type="button">Save .gcode</button>
+      <input id="gcode-name" type="text" maxlength="60" placeholder="Program name" aria-label="Program name">
+      <button id="clear-gcode" class="main-options" type="button">Clear</button>
+      <span class="editor-hint">Plain text · one command per line</span>
+    </div>
+    <div class="code-editor">
+      <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+      <textarea id="gcode-input" aria-label="Program text" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+    <p id="response" class="normal_text" role="status" aria-live="polite" style="padding:0 12px;">Status: Not Connected</p>
+  </div>
+  <div id="help-panel" class="command-help" role="tabpanel" aria-labelledby="help-tab" hidden>
+    <h2>Command help</h2>
+    <p>These examples follow the command guide shipped with this GUI. Insert or edit them as plain text in the Program tab. Check the robot parser before running motion commands.</p>
+    <input class="command-filter" id="command-filter" type="search" placeholder="Filter commands…" aria-label="Filter commands">
+    <div class="command-list" id="command-list">
+      <article class="command-card"><h3>Emergency stop</h3><code>XSTOPX</code></article>
+      <article class="command-card"><h3>Stop program</h3><code>XENDX</code></article>
+      <article class="command-card"><h3>Motor and controller state</h3><code>ENAM ALL
+DISM 1,2,3
+ENAC 1,2,3
+DISC ALL</code></article>
+      <article class="command-card"><h3>Cartesian move</h3><code>MOVE X Y Z Rx Ry Rz
+Example: MOVE 100 200 300 0 90 0</code></article>
+      <article class="command-card"><h3>Single joint move</h3><code>SJM axis value
+Example: SJM 1 90</code></article>
+      <article class="command-card"><h3>Relative Cartesian move</h3><code>MOVEREL X Y Z Rx Ry Rz
+Example: MOVEREL 10 0 -5 0 0 0</code></article>
+      <article class="command-card"><h3>Repeat move</h3><code>REPEAT X Y Z Rx Ry Rz count dX dY dZ
+Example: REPEAT 100 200 300 0 0 0 5 10 0 2</code></article>
+      <article class="command-card"><h3>Round move</h3><code>ROUND RAD radius + angle
+Example: ROUND RAD 100 + 90</code></article>
+      <article class="command-card"><h3>Delay</h3><code>STAND milliseconds
+Example: STAND 1000</code></article>
+      <article class="command-card"><h3>Motion settings</h3><code>SET SPEED[50]
+SET ACCEL[75]
+SET DECEL[25]</code></article>
+      <article class="command-card"><h3>Homing</h3><code>HOME[3]
+Select an axis value supported by the controller.</code></article>
+      <article class="command-card"><h3>Chamber</h3><code>CHAMBER FAN ON
+CHAMBER FAN OFF
+CHAMBER FAN SPEED+
+CHAMBER FAN SPEED-
+CHAMBER FAN AUTO
+CHAMBER LIGHTS ON
+CHAMBER LIGHTS OFF
+CHAMBER PSU ON
+CHAMBER PSU OFF</code></article>
+      <article class="command-card"><h3>Read chamber sensor</h3><code>CHAMBER READ - HUM
+CHAMBER READ - PRESS
+CHAMBER READ - TEMP
+CHAMBER READ - CONTROLER TEMP</code></article>
+    </div>
+    <p class="normal_text">RSD request, remote SAVE and G-code validation are not defined by the supplied command list.</p>
+  </div>
+</section>
+<!-- JAVASCRIPT -->
+<script>
+
+        let port;
+        let writer;
+        let reader = null;
+        let textEncoder;
+
+
+        /* =====================================================
+           HILFSFUNKTION: PORT ÖFFNEN
+        ====================================================== */
+        async function stelleVerbindungHer(status) {
+            if (!port) {
+                status.innerText = "Status: Warte auf Port-Auswahl...";
+                status.style.color = "#f5a524";
+
+                port = await navigator.serial.requestPort();
+                await port.open({ baudRate: 115200 });
+
+                // Direkter und stabiler Aufbau des Writers ohne Streams-Pipe
+                textEncoder = new TextEncoder();
+                writer = port.writable.getWriter();
+                startSerialReader(status);
+            }
+        }
+
+
+
+        // Receive newline-delimited status and telemetry lines from the PC.
+        async function startSerialReader(status) {
+            if (!port || !port.readable || reader) return;
+
+            const decoder = new TextDecoderStream();
+            const pipeClosed = port.readable.pipeTo(decoder.writable);
+            pipeClosed.catch(error => console.error("Serial receive stream:", error));
+            reader = decoder.readable.getReader();
+            let buffer = "";
+
+            try {
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    if (!value) continue;
+
+                    buffer += value;
+                    const lines = buffer.split("\n");
+                    buffer = lines.pop();
+
+                    for (const rawLine of lines) {
+                        const line = rawLine.trim();
+                        if (!line) continue;
+
+                        console.log("ROBOT -> WEB:", line);
+                        status.innerText = "Robot: " + line;
+                        status.style.color =
+                            line.startsWith("ERR:") || line.startsWith("UNKNOWN:") ? "red" : "green";
+                    }
+                }
+            } catch (error) {
+                console.error("Serial receive error:", error);
+                status.innerText = "Receive Error: " + error.message;
+                status.style.color = "#ff6b6b";
+            } finally {
+                if (reader) {
+                    reader.releaseLock();
+                    reader = null;
+                }
+            }
+        }
+
+        /* =====================================================
+           SEND G-CODE
+        ====================================================== */
+
+        document
+            .getElementById('send-gcode')
+            .addEventListener('click', async () => {
+
+                const status =
+                    document.getElementById('response');
+
+                const gcodeText =
+                    document.getElementById('gcode-input').value;
+
+
+                try {
+
+                    // Nutzt die zentrale Verbindungsfunktion
+                    await stelleVerbindungHer(status);
+
+
+                    status.innerText =
+                        "Status: Sende G-Code...";
+
+                    status.style.color =
+                        "#f5a524";
+
+
+                    // Text in Byte-Array umwandeln und senden
+                    const normalizedProgram = gcodeText.replace(/\r\n?/g, "\n").replace(/\n+$/, "");
+                    const daten = textEncoder.encode(`BEGINN\n${normalizedProgram}\nEND\n`);
+                    await writer.write(daten);
+
+
+                    status.innerText =
+                        "Status: G-Code erfolgreich gesendet!";
+
+                    status.style.color =
+                        "#3ecf8e";
+
+                }
+
+
+                catch (error) {
+
+                    status.innerText =
+                        "Status Fehler: "
+                        + error.message;
+
+                    status.style.color =
+                        "#ff6b6b";
+
+                }
+
+            });
+
+
+
+        /* =====================================================
+           SAVE G-CODE (Lokal auf PC herunterladen)
+        ====================================================== */
+
+        document
+            .getElementById('save-gcode')
+            .addEventListener('click', () => {
+
+                const gcodeText =
+                    document.getElementById('gcode-input').value;
+
+
+                const fileNameInput =
+                    document.getElementById('gcode-name');
+
+
+                let fileName =
+                    fileNameInput.value.trim();
+
+
+                /* ---------------------------------------------
+                   Prüfen ob ein Dateiname vorhanden ist
+                --------------------------------------------- */
+
+                if (fileName === "") {
+
+                    fileName = "G-Code";
+
+                }
+
+
+                /* ---------------------------------------------
+                   .gcode automatisch hinzufügen
+                --------------------------------------------- */
+
+                if (
+                    !fileName.toLowerCase().endsWith(".gcode")
+                ) {
+
+                    fileName += ".gcode";
+
+                }
+
+
+                /* ---------------------------------------------
+                   Datei erstellen
+                --------------------------------------------- */
+
+                const blob =
+                    new Blob(
+                        [gcodeText],
+                        {
+                            type: "text/plain"
+                        }
+                    );
+
+
+                const downloadURL =
+                    URL.createObjectURL(blob);
+
+
+                /* ---------------------------------------------
+                   Download-Link erstellen
+                --------------------------------------------- */
+
+                const downloadLink =
+                    document.createElement("a");
+
+
+                downloadLink.href =
+                    downloadURL;
+
+
+                downloadLink.download =
+                    fileName;
+
+
+                document.body.appendChild(
+                    downloadLink
+                );
+
+
+                downloadLink.click();
+
+
+                document.body.removeChild(
+                    downloadLink
+                );
+
+
+                URL.revokeObjectURL(
+                    downloadURL
+                );
+
+
+                /* ---------------------------------------------
+                   Status aktualisieren
+                --------------------------------------------- */
+
+                const status =
+                    document.getElementById('response');
+
+
+                status.innerText =
+                    'Status: "' + fileName + '" gespeichert.';
+
+
+                status.style.color =
+                    "#3ecf8e";
+
+            });
+
+
+
+        // Remote SAVE is intentionally not sent: SAVE is not part of the supplied COMMAND_GRAMMAR.
+
+
+        // Keep the text area plain text; the gutter is a separate, read-only line counter.
+        const codeInput = document.getElementById('gcode-input');
+        const lineNumbers = document.getElementById('line-numbers');
+        const syncLineNumbers = () => {
+            const count = codeInput.value.split('\n').length;
+            lineNumbers.textContent = Array.from({ length: count }, (_, i) => i + 1).join('\n');
+            lineNumbers.scrollTop = codeInput.scrollTop;
+        };
+        codeInput.addEventListener('input', syncLineNumbers);
+        codeInput.addEventListener('scroll', () => { lineNumbers.scrollTop = codeInput.scrollTop; });
+        codeInput.addEventListener('keydown', event => {
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                const start = codeInput.selectionStart, end = codeInput.selectionEnd;
+                codeInput.setRangeText('    ', start, end, 'end');
+                syncLineNumbers();
+            }
+        });
+
+        const editorTab = document.getElementById('editor-tab');
+        const helpTab = document.getElementById('help-tab');
+        const editorPanel = document.getElementById('editor-panel');
+        const helpPanel = document.getElementById('help-panel');
+        const selectEditorTab = showHelp => {
+            editorPanel.hidden = showHelp;
+            helpPanel.hidden = !showHelp;
+            editorTab.setAttribute('aria-selected', String(!showHelp));
+            helpTab.setAttribute('aria-selected', String(showHelp));
+        };
+        editorTab.addEventListener('click', () => selectEditorTab(false));
+        helpTab.addEventListener('click', () => selectEditorTab(true));
+        document.getElementById('command-filter').addEventListener('input', event => {
+            const query = event.target.value.trim().toLowerCase();
+            document.querySelectorAll('.command-card').forEach(card => {
+                card.hidden = !card.textContent.toLowerCase().includes(query);
+            });
+        });
+        syncLineNumbers();</script>
+
+
+
+<footer class="site-footer">
+    <div class="footer-brand">Robotics Union <span>Heavy Core MK1</span></div>
+    <div class="footer-meta"><span id="html-version">Html webseite version 1.0</span><span id="robot-version">Robot firmware version —</span><time id="site-clock" aria-label="Datum und Uhrzeit"></time></div>
+</footer>
+<script>
+(() => {
+  const clock = document.getElementById('site-clock');
+  const updateClock = () => { if (clock) clock.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date()); };
+  updateClock(); setInterval(updateClock, 1000);
+  window.addEventListener('robot-serial-line', event => {
+    const line = String(event.detail || '').trim();
+    let match = line.match(/^versionHTML\s+(.+)$/i);
+    if (match) document.getElementById('html-version').textContent = `Html webseite version ${match[1].trim()}`;
+    match = line.match(/^versionRobotcode\s+(.+)$/i);
+    if (match) document.getElementById('robot-version').textContent = `Robot firmware version ${match[1].trim()}`;
+  });
+})();
+</script>
+</body>
+</html>
+
