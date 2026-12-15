@@ -9,12 +9,12 @@
 
 #include "../../../Terminal/Login-Register-Presetloading/preset-manager/preset-manager.hpp"
 
-#include "../Arm-logic/DialogiXMove_dekodierer/DialogiXMove_dekodierer.hpp"
-
-#include "../Arm-logic/Serial-Data-logic/read-serial-con1-2/read-serial-con1-2.hpp"
-#include "../Arm-logic/Serial-Data-logic/Data-send-back/Data-send-back.hpp"
+#include "../read-serial-con1-2/read-serial-con1-2.hpp"
+#include "../Data-send-back/Data-send-back.hpp"
 
 DataReciveAsk data_recive_ask;
+
+data_send_back data_send;
 
 using namespace std;
 
