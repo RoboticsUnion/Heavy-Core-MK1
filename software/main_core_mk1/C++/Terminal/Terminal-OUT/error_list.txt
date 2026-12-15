@@ -91,3 +91,6 @@ DataReciveAsk_Invalid_response_format_from_sensor - The format was not right it 
 DataReciveAsk_Unexpected_sensor_ID_in_response - This is a deeper problem please report sensor id and asked id are not the same!
 
 DataReciveAsk_Invalid_temperature_value_from_sensor - The tempretur reading can not be correct ! (info: flooting point values)
+
+DataReciveAsk_Failed_to_send_request_to_sensor - error from send data back 2!
+

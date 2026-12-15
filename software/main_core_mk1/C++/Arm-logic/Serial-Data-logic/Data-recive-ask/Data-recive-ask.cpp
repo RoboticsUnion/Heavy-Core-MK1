@@ -43,12 +43,20 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
     const std::string request = "data_get " + std::to_string(sensor_id);
 
     if (sensor_id <= 7) {
-        data_send.send_data_back_CON1(request);
+        if (!data_send.send_data_back_CON1(request)) {
+            print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
+            logger.log_to("[ERROR] DataReciveAsk: Failed to send request to sensor " + std::to_string(sensor_id));
+            return false;
+        }
         terminal_out.terminal_custom_output("Requesting data from sensor " + std::to_string(sensor_id) + " via CON1.", ansi_color_chart::white);
         logger.log_to("Requesting data from sensor " + std::to_string(sensor_id) + " via CON1.");
 
     } else {
-        data_send.send_data_back_CON2(request);
+        if (!data_send.send_data_back_CON2(request)) {
+            print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
+            logger.log_to("[ERROR] DataReciveAsk: Failed to send request to sensor " + std::to_string(sensor_id));
+            return false;
+        }
         terminal_out.terminal_custom_output("Requesting data from sensor " + std::to_string(sensor_id) + " via CON2.", ansi_color_chart::white);
         logger.log_to("Requesting data from sensor " + std::to_string(sensor_id) + " via CON2.");
     }
@@ -128,4 +136,34 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
             continue;
         }
     }
+}
+
+bool DataReciveAsk::read_all_sensor_data() {
+    terminal_out.terminal_custom_output("reading sensor data...", ansi_color_chart::white);
+    const std::string request = "data_get_all";
+    if (!data_send.send_data_back_CON1(request)) {
+        print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
+        logger.log_to("[ERROR] DataReciveAsk: Failed to send request to sensor 1");
+        return false;
+    }
+    vector<string> vector_data_Con1 = data_rd_b.read_data_back_blk_CON1();
+    if (!data_send.send_data_back_CON2(request)) {
+        print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
+        logger.log_to("[ERROR] DataReciveAsk: Failed to send request to sensor 2");
+        return false;
+    }
+    vector<string> vector_data_CON2 = data_rd_b.read_data_back_blk_CON2();
+
+    motor1_temp_value_a1 = stod(vector_data_Con1[0]);
+    motor1_temp_value_a2 = stod(vector_data_Con1[1]);
+    motor2_temp_value_a2 = stod(vector_data_Con1[2]);
+    motor1_temp_value_a3 = stod(vector_data_Con1[3]);
+    motor1_temp_value_a4 = stod(vector_data_Con1[4]);
+    motor1_temp_value_a5 = stod(vector_data_Con1[5]);
+    motor1_temp_value_a6 = stod(vector_data_Con1[6]);
+    chamber_temp1 = stod(vector_data_CON2[0]);
+    chamber_temp2 = stod(vector_data_CON2[1]);
+    chamber_temp3 = stod(vector_data_CON2[2]);
+
+    return true;
 }
