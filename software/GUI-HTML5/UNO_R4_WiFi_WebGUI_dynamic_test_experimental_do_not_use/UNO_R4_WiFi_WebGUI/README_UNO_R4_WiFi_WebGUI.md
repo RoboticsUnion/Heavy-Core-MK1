@@ -19,15 +19,15 @@ The command strings below use the syntax described by the supplied `COMMAND_GRAM
 
 | GUI / feature | Full command sent over USB | Parameters / notes |
 |---|---|---|
-| Emergency stop | `XSTOPX` | Optional argument in grammar: `#`, `1` or `DUMMY`; GUI sends no argument. Use only as the actual emergency-stop path. |
-| Program termination | `XENDX` | Optional argument in grammar: `#`, `1` or `DUMMY`; GUI sends no argument. |
+| Emergency stop | `XSTOPX` | No parameters are accepted by the current parser. Use only as the actual emergency-stop path. |
+| Program termination | `XENDX` | No parameters are accepted by the current parser. |
 | Enable motors | `ENAM ALL` or `ENAM 1,2,3` | `ALL` or selected axes 1–6, comma- or space-separated. |
 | Disable motors | `DISM ALL` or `DISM 2,4,6` | Same axis selection syntax. |
 | Enable axis controllers | `ENAC ALL` or `ENAC 1,3,5` | Same axis selection syntax. |
 | Disable axis controllers | `DISC ALL` or `DISC 1,2` | Same axis selection syntax. |
 | Cartesian movement | `MOVE 100 200 300 0 90 0` | Exactly six numeric values: X, Y, Z, Rx, Ry, Rz. Decimal and negative values are accepted by the shown regex. |
-| Single-joint movement | `SINGLE JOINT MOVE 1 90` | Joint index 1–7 and one signed numeric value. |
-| Repeated movement | `REPEAT 100 200 300 0 0 0 5 10 0 2` | Ten integer parameters: initial X/Y/Z/Rx/Ry/Rz, repeat count (positive), ΔX, ΔY, ΔZ. |
+| Single-joint movement | `SJM 1 90` | Joint index 1–7 and one signed numeric value. |
+| Repeated movement | `REPEAT 100 200 300 0 0 0 5 10 0 2` | Ten parameters: numeric initial coordinates/rotations, positive integer repeat count, then numeric ΔX/ΔY/ΔZ. |
 | Motion speed | `SET SPEED[50]` | Intended value range 1–100. |
 | Acceleration | `SET ACCEL[75]` | Intended value range 1–100. |
 | Deceleration | `SET DECEL[25]` | Intended value range 1–100. |
@@ -36,7 +36,7 @@ The command strings below use the syntax described by the supplied `COMMAND_GRAM
 | Chamber lights | `CHAMBER LIGHTS ON` / `CHAMBER LIGHTS OFF` | Exact form required by grammar. |
 | Chamber PSU | `CHAMBER PSU ON` / `CHAMBER PSU OFF` | Exact form required by grammar. |
 | Read chamber sensor | `CHAMBER READ - HUM` | Use `HUM`, `PRESS`, `TEMP` or `CONTROLER TEMP`. |
-| Text editor | User-entered command text, newline-delimited | The editor sends text as entered. Each command must match the C++ parser grammar. Local file download is separate. |
+| Text editor | User-entered command block | The editor sends `BEGINN`, each plain-text command line, then `END`, matching the PC application block reader. Each command must match the C++ parser grammar. Local file download is separate. |
 
 ### Commands not sent by the current GUI
 
@@ -64,11 +64,11 @@ The UNO bridge transports received bytes without interpreting them. The page Jav
 
 Every response must end with `\n`. Do not add labels, spaces, or additional columns to the `AXIS:` CSV records beyond the field order shown above unless you also update `rsd.html`'s parser.
 
-## Important regex note
+## Parser alignment
 
-The `SET` and `HOME` regexes in the snippet appear to escape square brackets around fixed text such as `1-100` and `0-6`. As written literally, patterns like `SPEED\[1-100\]` match the text `SPEED[1-100]`, not every numeric value from 1 to 100. The UI emits the examples documented in the project guide (such as `SET SPEED[50]` and `HOME[3]`), but the C++ regex should be checked so its actual accepted range matches the intended numeric range.
+The GUI sends the documented command names used by `GUI-data-prep.hpp`; single-joint movement uses `SJM <axis> <value>`. The PC application code-block reader requires `BEGINN` and `END` markers, which the editor adds around the plain-text lines it sends. The browser bridge forwards these lines without changing their contents.
 
-Similarly, `HOME` appears both as a `SET` subcommand and as its own grammar key. Confirm in the command parser whether the accepted complete line is `HOME[3]` or a prefixed form before relying on that control.
+The command validator and the DialogiXMove decoder are separate checks. Their supported commands should stay aligned as the firmware evolves. The currently supplied `SJM`, `HOME[n]`, `SET`, `MOVE`, `REPEAT` and chamber examples match the parser and decoder forms inspected for this GUI. The Heavy-Core app does not currently emit version lines; the footer updates when it receives `versionHTML <version>` or `versionRobotcode <version>`.
 
 ## Project files
 

@@ -110,6 +110,9 @@ static void serveSerialReceive(WiFiClient &client) {
 }
 
 static void servePage(WiFiClient &client, const char *path) {
+  if (strcmp(path, "/logo.jpg") == 0) {
+    sendResponse(client, 200, "OK", "image/jpeg", PAGE_LOGO_JPG, sizeof(PAGE_LOGO_JPG));
+  } else
   if (strcmp(path, "/") == 0 || strcmp(path, "/Main_page.html") == 0) {
     serveContent(client, "text/html; charset=utf-8", PAGE_MAIN, sizeof(PAGE_MAIN) - 1);
   } else if (strcmp(path, "/controls.html") == 0) {

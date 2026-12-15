@@ -11,6 +11,20 @@ const char PAGE_BRIDGE_JS[] PROGMEM = R"GUIBRIDGE((() => {
     let receivePolling = false;
     let receivePollActive = false;
     let portIsOpen = false;
+    const versionDecoder = new TextDecoder();
+    let observedLineBuffer = "";
+
+    function observeIncomingVersionLines(bytes) {
+        observedLineBuffer += versionDecoder.decode(bytes, { stream: true });
+        const lines = observedLineBuffer.split("\n");
+        observedLineBuffer = lines.pop();
+        for (const rawLine of lines) {
+            const line = rawLine.replace(/\r$/, "");
+            if (/^version(?:HTML|Robotcode)\s+/i.test(line)) {
+                window.dispatchEvent(new CustomEvent("robot-serial-line", { detail: line }));
+            }
+        }
+    }
 
     async function sendChunk(chunk) {
         let payload;
@@ -59,6 +73,7 @@ const char PAGE_BRIDGE_JS[] PROGMEM = R"GUIBRIDGE((() => {
             }
 
             const bytes = new Uint8Array(await response.arrayBuffer());
+            if (bytes.length > 0) observeIncomingVersionLines(bytes);
             if (bytes.length > 0 && readController && receivePollActive) {
                 readController.enqueue(bytes);
             }
