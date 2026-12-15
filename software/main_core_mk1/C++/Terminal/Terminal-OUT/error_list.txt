@@ -80,4 +80,17 @@ READING_CON1_2_HANDLE - Failed to read incoming data because one or both control
 
 DECODE_ER_holds_alternative - Decoder validation failed while selecting a command type. This may indicate an internal decoder error.
 
-!log_open_del - The log file could not be cleared because it is open elsewhere. If this warning appears often, the file may become extremely large.
+!log_open_del - Log file tryed to clean itself but could not becouse its open somewere else. Warning if this failure pops up often the file size can get extreamly big!
+
+DataReciveAsk_Invalid_sensor_ID - sensor is not registert
+
+DataReciveAsk_Failed_to_read_data_from_sensor - Failed to read data (info: data is empty!)
+
+DataReciveAsk_Invalid_response_format_from_sensor - The format was not right it could be an crossing with more commands or a doual question ! If this happens in manuel mode pleas shot the robot down for your safety
+
+DataReciveAsk_Unexpected_sensor_ID_in_response - This is a deeper problem please report sensor id and asked id are not the same!
+
+DataReciveAsk_Invalid_temperature_value_from_sensor - The tempretur reading can not be correct ! (info: flooting point values)
+
+DataReciveAsk_Failed_to_send_request_to_sensor - error from send data back 2!
+

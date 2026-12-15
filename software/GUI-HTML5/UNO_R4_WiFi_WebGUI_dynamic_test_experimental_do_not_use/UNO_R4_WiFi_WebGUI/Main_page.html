@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Author" content="Robotics Union Software ©">
+    <title>Robotics Union Control Software (based on HTML5)</title>
+
+    <!-- Styling preset-->
+    <link rel="stylesheet" href="style.css">
+
+    <script src="/serial_bridge.js"></script>
+</head>
+<body>
+
+    <header class="site-header">
+    <a class="brand-mark" href="Main_page.html" aria-label="Robotics Union Startseite"><img src="/logo.jpg" alt="Robotics Union — Beyond Innovation"></a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="text-editor.html">Text-Editor</a><a href="controls.html">Controls</a><a href="settings.html">Settings</a><a href="rsd.html">RSD</a><a href="chamber.html">Chamber</a><a href="Main_page.html">Main Page</a>
+    </nav>
+</header>
+
+    <section class="hero-card">
+<h1 class="titels" style="text-align:left">Heavy Core MK1</h1>
+<p>A modular robotic arm platform with its own control software. Hardware and software are engineered together to create a scalable, affordable robotics ecosystem. Axes 1 and 2 are designed, printed, assembled and tested.</p>
+<div class="stat-row"><div class="stat"><strong>6 DOF</strong><span>Target</span></div><div class="stat"><strong>2 DOF</strong><span>Functional today</span></div><div class="stat"><strong>Stepper</strong><span>Actuators</span></div><div class="stat"><strong>Arduino + ESP32</strong><span>Control system</span></div></div>
+</section>
+
+<nav class="feature-grid" aria-label="Quick links">
+<a class="feature-link" href="controls.html"><strong>Controls</strong><span>Jog, move, home and configure the robot</span></a>
+<a class="feature-link" href="text-editor.html"><strong>Text editor</strong><span>Write and send command programs</span></a>
+<a class="feature-link" href="rsd.html"><strong>RSD</strong><span>Live telemetry per axis</span></a>
+<a class="feature-link" href="chamber.html"><strong>Chamber</strong><span>Fan, lights, power and sensors</span></a>
+</nav>
+
+<div class="panel-grid">
+<section class="panel"><h2>Our vision</h2><p class="panel-note">A 6 DOF robotic arm that:</p>
+<ul class="check-list "><li>is upgradeable with interchangeable end-effectors</li><li>is structurally optimized for strength-to-weight</li><li>includes custom-developed control software</li><li>allows future automation features</li><li>serves as a platform for robotics development</li></ul></section>
+<section class="panel"><h2>Control software</h2><p class="panel-note">More than plain position control:</p>
+<ul class="check-list "><li>real-time position feedback</li><li>inverse kinematics</li><li>intuitive controls</li><li>arm simulation to prevent collisions and overload</li><li>expandable architecture</li></ul></section>
+<section class="panel"><h2>Development status</h2><p class="panel-note"><span class="tag ok">Completed</span></p>
+<ul class="check-list "><li>Torque calculations</li><li>CAD design of axes 1 and 2</li><li>Stepper motor integration</li><li>First tests of custom gearboxes</li><li>Functional test of both axes</li></ul>
+<p class="panel-note"><span class="tag warn">In progress</span></p>
+<ul class="check-list todo"><li>Remaining axes</li><li>Gearbox optimization</li><li>Software development</li><li>Control hardware integration</li></ul></section>
+<section class="panel"><h2>Technical specifications</h2><dl class="spec-list">
+<dt>Target DOF</dt><dd>6</dd><dt>Functional now</dt><dd>2 DOF</dd><dt>Actuators</dt><dd>Stepper motors</dd><dt>Structure</dt><dd>Aluminum &amp; PLA (stronger 3D-printed material planned)</dd><dt>Control</dt><dd>Arduino &amp; ESP32</dd><dt>Software</dt><dd>Custom standalone desktop or mobile application</dd></dl></section>
+</div>
+
+<section class="panel" style="margin-top:16px"><h2>Development roadmap</h2><div class="table-wrap"><table class="roadmap-table"><thead><tr><th>Phase</th><th>Description</th><th>Target</th></tr></thead><tbody>
+<tr><td>MK1 Alpha</td><td>2 DOF mechanical validation, first project showcase</td><td><span class="tag ok">Completed</span></td></tr>
+<tr><td>MK1 Beta</td><td>4–6 DOF mechanical prototype</td><td>Q3 2026 (estimated)</td></tr>
+<tr><td>MK1 Software Alpha</td><td>Basic motion control &amp; UI</td><td>Q3 2026</td></tr>
+<tr><td>MK1 Integrated Demo</td><td>Hardware + software functional for demonstration</td><td>Q1 2027 (January, HTL Open house)</td></tr>
+<tr><td>MK1 Full Prototype</td><td>Fully functional 6 DOF with software improvements</td><td>After the Open House</td></tr></tbody></table></div></section>
+
+<h2 class="undertitle_text" style="margin-top:30px">Command reference</h2>
+<p class="panel-note">The control software is command based. Each command has a fixed syntax and must match it exactly to be accepted.</p>
+<details class="cmd-group" open><summary>Safety &amp; program</summary><div class="cmd-body"><p class="panel-note">XSTOPX cuts power in an emergency and must be backed by an independent hardware safety system. XENDX ends the running program normally.</p><div class="table-wrap"><table class="cmd-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>XSTOPX</code></td><td>Emergency stop</td></tr><tr><td><code>XENDX</code></td><td>Controlled program shutdown</td></tr></tbody></table></div></div></details><details class="cmd-group"><summary>Axis &amp; motor</summary><div class="cmd-body"><p class="panel-note">Accepts <code>ALL</code> or axes 1–6, separated by commas or spaces.</p><div class="table-wrap"><table class="cmd-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>ENAM ALL</code> / <code>ENAM 1,2,3</code></td><td>Enable axis motors</td></tr><tr><td><code>DISM ALL</code> / <code>DISM 2,4,6</code></td><td>Disable axis motors</td></tr><tr><td><code>ENAC ALL</code> / <code>ENAC 1,3,5</code></td><td>Enable axis controller cards</td></tr><tr><td><code>DISC ALL</code> / <code>DISC 1,2</code></td><td>Disable axis controller cards</td></tr></tbody></table></div></div></details><details class="cmd-group"><summary>Motion</summary><div class="cmd-body"><p class="panel-note">Numeric values may be negative; MOVE accepts decimals.</p><div class="table-wrap"><table class="cmd-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>MOVE X Y Z Rx Ry Rz</code><br>e.g. <code>MOVE 100 200 300 0 90 0</code></td><td>Cartesian move to a target position and orientation</td></tr><tr><td><code>SJM axis value</code><br>e.g. <code>SJM 1 90</code></td><td>Move a single joint (1–7)</td></tr><tr><td><code>REPEAT X Y Z Rx Ry Rz n dX dY dZ</code><br>e.g. <code>REPEAT 100 200 300 0 0 0 5 10 0 2</code></td><td>Repeat a move n times, changing X, Y, Z by the given increments each time (example: 5 repetitions, +10 X, +2 Z)</td></tr></tbody></table></div></div></details><details class="cmd-group"><summary>Settings &amp; homing</summary><div class="cmd-body"><p class="panel-note">Values go inside square brackets.</p><div class="table-wrap"><table class="cmd-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>SET SPEED[1-100]</code></td><td>Motion speed, e.g. <code>SET SPEED[50]</code></td></tr><tr><td><code>SET ACCEL[1-100]</code></td><td>Acceleration, e.g. <code>SET ACCEL[75]</code></td></tr><tr><td><code>SET DECEL[1-100]</code></td><td>Deceleration, e.g. <code>SET DECEL[25]</code></td></tr><tr><td><code>HOME[0-6]</code></td><td>Homing; 0 can mean all axes, depending on the controller</td></tr></tbody></table></div></div></details><details class="cmd-group"><summary>Chamber</summary><div class="cmd-body"><p class="panel-note">Fan, lights, power supply and sensor readings.</p><div class="table-wrap"><table class="cmd-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>CHAMBER FAN ON</code> / <code>OFF</code> / <code>AUTO</code></td><td>Fan on, off or automatic</td></tr><tr><td><code>CHAMBER FAN SPEED+</code> / <code>SPEED-</code></td><td>Increase or decrease fan speed</td></tr><tr><td><code>CHAMBER LIGHTS ON</code> / <code>OFF</code></td><td>Chamber lights</td></tr><tr><td><code>CHAMBER PSU ON</code> / <code>OFF</code></td><td>Power supply</td></tr><tr><td><code>CHAMBER READ - HUM</code> / <code>PRESS</code> / <code>TEMP</code> / <code>CONTROLER TEMP</code></td><td>Read humidity, pressure, temperature or controller temperature</td></tr></tbody></table></div></div></details><details class="cmd-group"><summary>Syntax rules</summary><div class="cmd-body"><p class="panel-note">All commands are validated with regular expressions; invalid commands are rejected.</p><div class="table-wrap"><table class="cmd-table"><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td>Order</td><td>Parameters must follow the defined order</td></tr><tr><td>Case</td><td>Commands are case-sensitive unless handled otherwise</td></tr><tr><td>Axis lists</td><td>Separate several axes with commas or spaces</td></tr><tr><td>Numbers</td><td>Movement values may be positive or negative; MOVE accepts decimals</td></tr></tbody></table></div></div></details>
+<footer class="site-footer">
+    <div class="footer-brand">Robotics Union <span>Heavy Core MK1</span></div>
+    <div class="footer-meta"><span id="html-version">Html webseite version 1.0</span><span id="robot-version">Robot firmware version —</span><time id="site-clock" aria-label="Datum und Uhrzeit"></time></div>
+</footer>
+<script>
+(() => {
+  const clock = document.getElementById('site-clock');
+  const updateClock = () => { if (clock) clock.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date()); };
+  updateClock(); setInterval(updateClock, 1000);
+  window.addEventListener('robot-serial-line', event => {
+    const line = String(event.detail || '').trim();
+    let match = line.match(/^versionHTML\s+(.+)$/i);
+    if (match) document.getElementById('html-version').textContent = `Html webseite version ${match[1].trim()}`;
+    match = line.match(/^versionRobotcode\s+(.+)$/i);
+    if (match) document.getElementById('robot-version').textContent = `Robot firmware version ${match[1].trim()}`;
+  });
+})();
+</script>
+</body>
+</html>

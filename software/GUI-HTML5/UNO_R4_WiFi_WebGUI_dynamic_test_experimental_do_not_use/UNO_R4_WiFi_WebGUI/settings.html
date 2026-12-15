@@ -7,38 +7,18 @@
     <title>Robotics Union - Settings</title>
 
     <link rel="stylesheet" href="style.css">
+    <script src="/serial_bridge.js"></script>
 </head>
 
 <body>
 
 <!-- Navigation -->
-<div class="button-row">
-
-    <a href="text-editor.html" class="main-options">
-        Text-Editor
-    </a>
-
-    <a href="controls.html" class="main-options">
-        Controls
-    </a>
-
-    <a href="settings.html" class="main-options">
-        Settings
-    </a>
-
-    <a href="rsd.html" class="main-options">
-        RSD
-    </a>
-
-    <a href="chamber.html" class="main-options">
-        Chamber
-    </a>
-
-    <a href="Main_page.html" class="main-options">
-        Main Page
-    </a>
-
-</div>
+<header class="site-header">
+    <a class="brand-mark" href="Main_page.html" aria-label="Robotics Union Startseite"><img src="/logo.jpg" alt="Robotics Union — Beyond Innovation"></a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="text-editor.html">Text-Editor</a><a href="controls.html">Controls</a><a href="settings.html">Settings</a><a href="rsd.html">RSD</a><a href="chamber.html">Chamber</a><a href="Main_page.html">Main Page</a>
+    </nav>
+</header>
 
 
 <!-- Title -->
@@ -528,5 +508,23 @@ loadSettings();
 
 </script>
 
+<footer class="site-footer">
+    <div class="footer-brand">Robotics Union <span>Heavy Core MK1</span></div>
+    <div class="footer-meta"><span id="html-version">Html webseite version 1.0</span><span id="robot-version">Robot firmware version —</span><time id="site-clock" aria-label="Datum und Uhrzeit"></time></div>
+</footer>
+<script>
+(() => {
+  const clock = document.getElementById('site-clock');
+  const updateClock = () => { if (clock) clock.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date()); };
+  updateClock(); setInterval(updateClock, 1000);
+  window.addEventListener('robot-serial-line', event => {
+    const line = String(event.detail || '').trim();
+    let match = line.match(/^versionHTML\s+(.+)$/i);
+    if (match) document.getElementById('html-version').textContent = `Html webseite version ${match[1].trim()}`;
+    match = line.match(/^versionRobotcode\s+(.+)$/i);
+    if (match) document.getElementById('robot-version').textContent = `Robot firmware version ${match[1].trim()}`;
+  });
+})();
+</script>
 </body>
 </html>

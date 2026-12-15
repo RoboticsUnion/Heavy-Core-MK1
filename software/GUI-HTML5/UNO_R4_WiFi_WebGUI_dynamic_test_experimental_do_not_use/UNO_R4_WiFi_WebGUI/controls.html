@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Author" content="Robotics Union Software ©">
+    <title>Robotics Union Control Software (based on HTML5)</title>
+
+    <!-- Styling preset-->
+    <link rel="stylesheet" href="style.css">
+
+    <script src="/serial_bridge.js"></script>
+</head>
+<body>
+
+    <header class="site-header">
+    <a class="brand-mark" href="Main_page.html" aria-label="Robotics Union Startseite"><img src="/logo.jpg" alt="Robotics Union — Beyond Innovation"></a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="text-editor.html">Text-Editor</a><a href="controls.html">Controls</a><a href="settings.html">Settings</a><a href="rsd.html">RSD</a><a href="chamber.html">Chamber</a><a href="Main_page.html">Main Page</a>
+    </nav>
+</header>
+
+    <div class="page-intro"><h1 class="titels">Manual Robot Control</h1><p class="under_main_titels">Jog, move and configure the robot</p></div>
+<div class="control-container">
+<section class="panel"><h2>Program &amp; safety</h2><div class="control-group">
+<button class="cmd-btn_send-command danger" data-cmd="XSTOPX">EMERGENCY STOP</button>
+<button class="cmd-btn_send-command" data-cmd="XENDX">End program</button></div></section>
+
+<section class="panel"><h2>Jog</h2>
+<p class="panel-note">Each click sends one relative step of the selected size (mm for X/Y/Z, ° for rotations) using <code>MOVEREL</code>.</p>
+<div class="jog-layout">
+<div class="jog-box"><span class="jog-title">X / Y</span><div class="jog-pad xy">
+<span></span><button class="jog-btn" data-jog="Y+" aria-label="Y+">▲<small>Y+</small></button><span></span>
+<button class="jog-btn" data-jog="X-" aria-label="X-">◀<small>X−</small></button><span class="jog-center">XY</span><button class="jog-btn" data-jog="X+" aria-label="X+">▶<small>X+</small></button>
+<span></span><button class="jog-btn" data-jog="Y-" aria-label="Y-">▼<small>Y−</small></button><span></span></div></div>
+<div class="jog-box"><span class="jog-title">Z</span><div class="jog-pad z"><button class="jog-btn" data-jog="Z+" aria-label="Z+">▲<small>Z+</small></button><span class="jog-center">Z</span><button class="jog-btn" data-jog="Z-" aria-label="Z-">▼<small>Z−</small></button></div></div>
+<div class="jog-box"><span class="jog-title">Rotation</span><div class="jog-rot"><button class="jog-btn" data-jog="Rx-" aria-label="Rx-">−<small></small></button><span class="jog-label">Rx</span><button class="jog-btn" data-jog="Rx+" aria-label="Rx+">+<small></small></button><button class="jog-btn" data-jog="Ry-" aria-label="Ry-">−<small></small></button><span class="jog-label">Ry</span><button class="jog-btn" data-jog="Ry+" aria-label="Ry+">+<small></small></button><button class="jog-btn" data-jog="Rz-" aria-label="Rz-">−<small></small></button><span class="jog-label">Rz</span><button class="jog-btn" data-jog="Rz+" aria-label="Rz+">+<small></small></button></div></div>
+<div class="jog-box"><span class="jog-title">Step size</span>
+<div class="step-readout"><b id="step-value">5</b><span id="step-unit">mm / °</span></div>
+<div class="step-size" role="group" aria-label="Step size">
+<button type="button" data-step="1" aria-pressed="false">1</button><button type="button" data-step="5" aria-pressed="true">5</button><button type="button" data-step="10" aria-pressed="false">10</button></div>
+<input id="step-slider" type="range" min="0.1" max="50" step="0.1" value="5" aria-label="Step size slider"></div>
+</div></section>
+
+<div class="panel-grid">
+<section class="panel"><h2>Axis &amp; motor control</h2>
+<div class="control-group"><label class="field-label" for="axis-target">Target axes</label>
+<select id="axis-target" class="main-options"><option value="ALL">ALL</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="1,2">1,2</option><option value="1,2,3">1,2,3</option><option value="4,5,6">4,5,6</option></select></div>
+<div class="control-group">
+<button class="main-options axis-command" data-axis-command="ENAM">Enable motors</button>
+<button class="main-options axis-command" data-axis-command="DISM">Disable motors</button>
+<button class="main-options axis-command" data-axis-command="ENAC">Enable controllers</button>
+<button class="main-options axis-command" data-axis-command="DISC">Disable controllers</button></div></section>
+
+<section class="panel"><h2>Homing</h2>
+<div class="control-group"><label class="field-label" for="home-target">Axis</label>
+<select id="home-target" class="main-options"><option value="0">0 (all, if supported)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+<button id="send-home" class="main-options primary">Send HOME</button></div>
+<h2 style="margin-top:20px">Motion settings</h2>
+<div class="control-group"><select id="setting-name" class="main-options"><option value="SPEED">SPEED</option><option value="ACCEL">ACCEL</option><option value="DECEL">DECEL</option></select>
+<input id="setting-value" type="number" min="1" max="100" step="1" value="50" style="width:90px">
+<button id="send-setting" class="main-options primary">Send SET</button></div></section></div>
+
+<section class="panel"><h2>Move to position</h2><p class="panel-note">MOVE requires six numeric values in the order X Y Z Rx Ry Rz.</p>
+<div class="field-row"><label class="field">X<input id="move-x" type="number" step="any" style="width:92px"></label><label class="field">Y<input id="move-y" type="number" step="any" style="width:92px"></label><label class="field">Z<input id="move-z" type="number" step="any" style="width:92px"></label><label class="field">Rx<input id="move-rx" type="number" step="any" style="width:92px"></label><label class="field">Ry<input id="move-ry" type="number" step="any" style="width:92px"></label><label class="field">Rz<input id="move-rz" type="number" step="any" style="width:92px"></label>
+<button id="send-move" class="main-options primary">Send MOVE</button></div></section>
+
+<div class="panel-grid">
+<section class="panel"><h2>Single joint movement</h2>
+<div class="field-row"><label class="field">Joint<select id="joint-target" class="main-options" style="width:90px"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<label class="field">Target value<input id="joint-value" type="number" step="any" style="width:120px"></label>
+<button id="send-single-joint" class="main-options primary">Send joint move</button></div></section>
+
+<section class="panel"><h2>Repeat movement</h2><p class="panel-note">Six start values, repeat count, then change in X, Y and Z (integers).</p>
+<div class="field-row"><label class="field">X<input id="repeat-x" type="number" step="1" style="width:72px"></label><label class="field">Y<input id="repeat-y" type="number" step="1" style="width:72px"></label><label class="field">Z<input id="repeat-z" type="number" step="1" style="width:72px"></label><label class="field">Rx<input id="repeat-rx" type="number" step="1" style="width:72px"></label><label class="field">Ry<input id="repeat-ry" type="number" step="1" style="width:72px"></label><label class="field">Rz<input id="repeat-rz" type="number" step="1" style="width:72px"></label>
+<label class="field">Count<input id="repeat-count" type="number" min="1" step="1" style="width:72px"></label><label class="field">ΔX<input id="repeat-dx" type="number" step="1" style="width:72px"></label><label class="field">ΔY<input id="repeat-dy" type="number" step="1" style="width:72px"></label><label class="field">ΔZ<input id="repeat-dz" type="number" step="1" style="width:72px"></label>
+<button id="send-repeat" class="main-options primary">Send REPEAT</button></div></section></div>
+<p class="panel-note">Check the target values and keep the robot's movement area clear before sending motion commands.</p>
+</div>
+<!-- Statusanzeige für die USB-Verbindung -->
+    <p id="response" class="normal_text status-line">Status: Not ConnectedStatus: Not Connected</p>
+
+    <!-- JavaScript für die serielle USB-Übertragung -->
+    <script>
+
+let port = null;
+let writer = null;
+let reader = null;
+
+
+// ============================================================
+// SERIAL VERBINDUNG
+// ============================================================
+
+async function connectSerial() {
+
+    const statusText = document.getElementById('response');
+
+    if (!("serial" in navigator)) {
+        statusText.innerText = "Status: Web Serial is not supported!";
+        statusText.style.color = "#ff6b6b";
+        return false;
+    }
+
+    if (port) {
+        return true;
+    }
+
+    try {
+
+        statusText.innerText = "Status: Please select your COM-Port...";
+        statusText.style.color = "#f5a524";
+
+        port = await navigator.serial.requestPort();
+
+        await port.open({
+            baudRate: 115200
+        });
+
+        const textEncoder = new TextEncoderStream();
+
+        textEncoder.readable.pipeTo(port.writable);
+
+        writer = textEncoder.writable.getWriter();
+
+
+        // ----------------------------------------------------
+        // READER STARTEN
+        // ----------------------------------------------------
+
+        startSerialReader();
+
+
+        statusText.innerText = "Status: Connected to Robot!";
+        statusText.style.color = "#3ecf8e";
+
+        return true;
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+        port = null;
+        writer = null;
+
+        statusText.innerText =
+            "Connection Error: " + error.message;
+
+        statusText.style.color = "#ff6b6b";
+
+        return false;
+    }
+}
+
+
+// ============================================================
+// SERIAL READER
+// ============================================================
+
+async function startSerialReader() {
+
+    if (!port || !port.readable) {
+        return;
+    }
+
+    const decoder = new TextDecoderStream();
+
+    port.readable.pipeTo(decoder.writable);
+
+    reader = decoder.readable.getReader();
+
+
+    let buffer = "";
+
+
+    try {
+
+        while (true) {
+
+            const { value, done } = await reader.read();
+
+            if (done) {
+                break;
+            }
+
+            if (value) {
+
+                buffer += value;
+
+                let lines = buffer.split("\n");
+
+                buffer = lines.pop();
+
+
+                for (let line of lines) {
+
+                    line = line.trim();
+
+                    if (line.length > 0) {
+
+                        console.log("ARDUINO -> WEB:", line);
+
+                        handleArduinoResponse(line);
+                    }
+                }
+            }
+        }
+
+    }
+    catch (error) {
+
+        console.error(
+            "Serial reader error:",
+            error
+        );
+    }
+}
+
+
+// ============================================================
+// ARDUINO ANTWORT VERARBEITEN
+// ============================================================
+
+function handleArduinoResponse(response) {
+
+    const statusText =
+        document.getElementById('response');
+
+
+    // --------------------------------------------------------
+    // NORMALE OK ANTWORT
+    // --------------------------------------------------------
+
+    if (response.startsWith("OK:")) {
+
+        statusText.innerText =
+            "Robot: " + response;
+
+        statusText.style.color = "#3ecf8e";
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // SENSOR DATEN
+    // --------------------------------------------------------
+
+    if (response.startsWith("AXIS:")) {
+
+        console.log(
+            "Sensor data received:",
+            response
+        );
+
+        statusText.innerText =
+            "Sensor: " + response;
+
+        statusText.style.color = "#3ecf8e";
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // CHAMBER TEMPERATUR
+    // --------------------------------------------------------
+
+    if (response.startsWith("CHAMBER TEMP:")) {
+
+        statusText.innerText =
+            "Chamber Temperature: " +
+            response.substring(14);
+
+        statusText.style.color = "#3ecf8e";
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // CHAMBER HUMIDITY
+    // --------------------------------------------------------
+
+    if (response.startsWith("CHAMBER HUM:")) {
+
+        statusText.innerText =
+            "Chamber Humidity: " +
+            response.substring(12);
+
+        statusText.style.color = "#3ecf8e";
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // CHAMBER PRESSURE
+    // --------------------------------------------------------
+
+    if (response.startsWith("CHAMBER PRESS:")) {
+
+        statusText.innerText =
+            "Chamber Pressure: " +
+            response.substring(14);
+
+        statusText.style.color = "#3ecf8e";
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // CONTROLLER TEMPERATURE
+    // --------------------------------------------------------
+
+    if (response.startsWith("CHAMBER CONTROLER TEMP:")) {
+
+        statusText.innerText =
+            "Controller Temperature: " +
+            response.substring(23);
+
+        statusText.style.color = "#3ecf8e";
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // UNKNOWN
+    // --------------------------------------------------------
+
+    if (response.startsWith("UNKNOWN:")) {
+
+        statusText.innerText =
+            "Robot: Unknown command";
+
+        statusText.style.color = "#ff6b6b";
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // SONSTIGE ANTWORT
+    // --------------------------------------------------------
+
+    statusText.innerText =
+        "Robot: " + response;
+}
+
+
+// ============================================================
+// BEFEHL SENDEN
+// ============================================================
+
+async function sendCommand(command) {
+
+    const statusText =
+        document.getElementById('response');
+
+
+    const connected =
+        await connectSerial();
+
+    if (!connected) {
+        return;
+    }
+
+
+    if (!writer) {
+
+        statusText.innerText =
+            "Transmission Error: Serial writer unavailable";
+
+        statusText.style.color = "#ff6b6b";
+
+        return;
+    }
+
+
+    try {
+
+        console.log(
+            "WEB -> ARDUINO:",
+            command
+        );
+
+
+        await writer.write(
+            command + "\n"
+        );
+
+
+        statusText.innerText =
+            `Status: Sent "${command}"`;
+
+        statusText.style.color =
+            "#3ecf8e";
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+        statusText.innerText =
+            "Transmission Error: " +
+            error.message;
+
+        statusText.style.color =
+            "#ff6b6b";
+    }
+}
+
+
+// ============================================================
+// ALLE COMMAND-BUTTONS
+// ============================================================
+//
+// WICHTIG:
+// Wir nehmen jetzt BEIDE Klassen.
+//
+// .send-command
+// .cmd-btn_send-command
+//
+// Dadurch funktionieren auch die System Commands.
+// ============================================================
+
+const commandButtons =
+    document.querySelectorAll(
+        '.send-command, .cmd-btn_send-command'
+    );
+
+
+commandButtons.forEach(button => {
+
+    button.addEventListener(
+        'click',
+        async () => {
+
+            const command =
+                button.getAttribute('data-cmd');
+
+            if (!command) {
+
+                console.error(
+                    "Button has no data-cmd!"
+                );
+
+                return;
+            }
+
+            await sendCommand(command);
+        }
+    );
+
+});
+
+
+
+
+
+
+
+
+// Build command arguments exactly as defined by the C++ command grammar.
+document.querySelectorAll('.axis-command').forEach(button => {
+    button.addEventListener('click', () => {
+        const target = document.getElementById('axis-target').value;
+        sendCommand(`${button.dataset.axisCommand} ${target}`);
+    });
+});
+
+document.getElementById('send-home').addEventListener('click', () => {
+    const target = document.getElementById('home-target').value;
+    sendCommand(`HOME[${target}]`);
+});
+
+document.getElementById('send-move').addEventListener('click', () => {
+    const ids = ['move-x', 'move-y', 'move-z', 'move-rx', 'move-ry', 'move-rz'];
+    const values = ids.map(id => document.getElementById(id).value.trim());
+    if (values.some(value => value === '' || !Number.isFinite(Number(value)))) {
+        document.getElementById('response').innerText = 'Enter all six numeric MOVE values.';
+        document.getElementById('response').style.color = "#ff6b6b";
+        return;
+    }
+    sendCommand(`MOVE ${values.join(' ')}`);
+});
+
+document.getElementById('send-single-joint').addEventListener('click', () => {
+    const axis = document.getElementById('joint-target').value;
+    const value = document.getElementById('joint-value').value.trim();
+    if (value === '' || !Number.isFinite(Number(value))) {
+        document.getElementById('response').innerText = 'Enter a numeric joint target value.';
+        document.getElementById('response').style.color = "#ff6b6b";
+        return;
+    }
+    sendCommand(`SJM ${axis} ${value}`);
+});
+
+document.getElementById('send-repeat').addEventListener('click', () => {
+    const ids = ['repeat-x', 'repeat-y', 'repeat-z', 'repeat-rx', 'repeat-ry', 'repeat-rz', 'repeat-count', 'repeat-dx', 'repeat-dy', 'repeat-dz'];
+    const values = ids.map(id => document.getElementById(id).value.trim());
+    const numbers = values.map(Number);
+    if (values.some(value => value === '' || !Number.isFinite(Number(value)) || !Number.isInteger(Number(value)))) {
+        document.getElementById('response').innerText = 'Enter all ten REPEAT values as integers.';
+        document.getElementById('response').style.color = "#ff6b6b";
+        return;
+    }
+    if (numbers[6] < 1) {
+        document.getElementById('response').innerText = 'REPEAT count must be at least 1.';
+        document.getElementById('response').style.color = "#ff6b6b";
+        return;
+    }
+    sendCommand(`REPEAT ${values.join(' ')}`);
+});
+
+document.getElementById('send-setting').addEventListener('click', () => {
+    const setting = document.getElementById('setting-name').value;
+    const valueText = document.getElementById('setting-value').value.trim();
+    const value = Number(valueText);
+    if (valueText === '' || !Number.isInteger(value) || value < 1 || value > 100) {
+        document.getElementById('response').innerText = 'SET value must be an integer from 1 to 100.';
+        document.getElementById('response').style.color = "#ff6b6b";
+        return;
+    }
+    sendCommand(`SET ${setting}[${value}]`);
+});
+
+// ---- JOG (relative steps) ----
+const JOG_COMMAND = 'MOVEREL'; // Format: MOVEREL X Y Z Rx Ry Rz
+const stepSlider = document.getElementById('step-slider');
+const stepValue = document.getElementById('step-value');
+const stepButtons = document.querySelectorAll('[data-step]');
+function setStep(v) {
+    v = Math.min(50, Math.max(0.1, Math.round(Number(v) * 10) / 10));
+    stepSlider.value = v; stepValue.textContent = v;
+    stepButtons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.step) === v)));
+}
+stepSlider.addEventListener('input', () => setStep(stepSlider.value));
+stepButtons.forEach(b => b.addEventListener('click', () => setStep(b.dataset.step)));
+document.querySelectorAll('[data-jog]').forEach(button => {
+    button.addEventListener('click', () => {
+        const key = button.dataset.jog, sign = key.endsWith('-') ? -1 : 1, axis = key.slice(0, -1);
+        const order = ['X', 'Y', 'Z', 'Rx', 'Ry', 'Rz'];
+        const step = Number(stepSlider.value);
+        const values = order.map(n => n === axis ? Math.round(sign * step * 10) / 10 : 0);
+        sendCommand(`${JOG_COMMAND} ${values.join(' ')}`);
+    });
+});
+setStep(5);
+
+</script>
+
+<footer class="site-footer">
+    <div class="footer-brand">Robotics Union <span>Heavy Core MK1</span></div>
+    <div class="footer-meta"><span id="html-version">Html webseite version 1.0</span><span id="robot-version">Robot firmware version —</span><time id="site-clock" aria-label="Datum und Uhrzeit"></time></div>
+</footer>
+<script>
+(() => {
+  const clock = document.getElementById('site-clock');
+  const updateClock = () => { if (clock) clock.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date()); };
+  updateClock(); setInterval(updateClock, 1000);
+  window.addEventListener('robot-serial-line', event => {
+    const line = String(event.detail || '').trim();
+    let match = line.match(/^versionHTML\s+(.+)$/i);
+    if (match) document.getElementById('html-version').textContent = `Html webseite version ${match[1].trim()}`;
+    match = line.match(/^versionRobotcode\s+(.+)$/i);
+    if (match) document.getElementById('robot-version').textContent = `Robot firmware version ${match[1].trim()}`;
+  });
+})();
+</script>
+</body>
+</html>

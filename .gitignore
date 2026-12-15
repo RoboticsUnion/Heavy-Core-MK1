@@ -91,9 +91,6 @@ htmlcov/
 *.lib
 *.a
 
-# Executables
-*.exe
-
 # Linker / Build-Dateien
 *.exp
 *.idb

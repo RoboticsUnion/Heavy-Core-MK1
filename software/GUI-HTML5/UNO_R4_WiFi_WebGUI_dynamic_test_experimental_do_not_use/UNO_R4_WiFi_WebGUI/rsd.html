@@ -5,174 +5,35 @@
     <meta charset="UTF-8">
     <meta name="Author" content="Robotics Union Software ©">
     <title>Robotics Union Control Software (based on HTML5)</title>
-
-    <style>
-        /* --- BASIS LAYOUT --- */
-        body {
-            border: 2px solid #111111;
-            border-radius: 6px;
-            padding: 35px;
-            margin: 20px;
-            background-color: #fafafa;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #1e1e1e;
-        }
-
-        /* --- NAVIGATION & BUTTONS --- */
-        .button-row {
-            display: flex;
-            justify-content: flex-start;
-            gap: 15px;
-            margin-bottom: 40px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .main-options {
-            height: 40px;
-            min-width: 140px;
-            padding: 0 20px;
-            color: #ffffff;
-            background-color: #4a4a4a;
-            border: 2px solid #111111;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-            text-align: center;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-sizing: border-box;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .main-options:hover {
-            background-color: #222222;
-            color: #ffffff;
-        }
-
-        .titels {
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            text-align: center;
-            letter-spacing: 0.5px;
-        }
-
-        /* --- COMMAND BUTTONS & PANEL --- */
-        .cmd-btn_send-command {
-            height: 40px;
-            min-width: 160px;
-            padding: 0 25px;
-            color: #ffffff;
-            background-color: #2b2b2b;
-            border: 2px solid #111111;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            text-align: center;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-sizing: border-box;
-            transition: background-color 0.2s ease;
-        }
-
-        .cmd-btn_send-command:hover {
-            background-color: #555555;
-        }
-
-        .control-panel {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 35px;
-            background: #f0f0f0;
-            padding: 15px 20px;
-            border: 2px solid #111111;
-            border-radius: 4px;
-        }
-
-        .control-panel label {
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        select.main-options {
-            width: auto;
-            padding: 0 10px;
-            background-color: #ffffff;
-            color: #111111;
-        }
-
-        /* --- SENSOR GRID & CARDS --- */
-        .axis-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .axis-card {
-            border: 2px solid #111111;
-            border-radius: 4px;
-            padding: 20px;
-            background: #ffffff;
-        }
-
-        .axis-card h3 {
-            margin-top: 0;
-            font-size: 18px;
-            border-bottom: 2px solid #111111;
-            padding-bottom: 6px;
-            margin-bottom: 15px;
-        }
-
-        .data-field {
-            margin: 8px 0;
-            font-size: 14px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            color: #444444;
-        }
-
-        .data-field span {
-            font-weight: 600;
-            color: #111111;
-        }
-    </style>
-    <script src="/serial_bridge.js"></script>
+    <link rel="stylesheet" href="style.css">
+<script src="/serial_bridge.js"></script>
 </head>
 
 <body>
 
     <!-- NAVIGATION -->
-    <div class="button-row">
-        <a href="text-editor.html" class="main-options">Text-Editor</a>
-        <a href="controls.html" class="main-options">Controls</a>
-        <a href="settings.html" class="main-options">Settings</a>
-        <a href="rsd.html" class="main-options">RSD</a>
-        <a href="chamber.html" class="main-options">Chamber</a>
-        <a href="Main_page.html" class="main-options">Main Page</a>
-    </div>
+    <header class="site-header">
+    <a class="brand-mark" href="Main_page.html" aria-label="Robotics Union Startseite"><img src="/logo.jpg" alt="Robotics Union — Beyond Innovation"></a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="text-editor.html">Text-Editor</a><a href="controls.html">Controls</a><a href="settings.html">Settings</a><a href="rsd.html">RSD</a><a href="chamber.html">Chamber</a><a href="Main_page.html">Main Page</a>
+    </nav>
+</header>
 
     <!-- TITLE -->
-    <div class="titels">
-        Raw Sensor Data (RSD)
-    </div>
+    <div class="page-intro"><h1 class="titels">Live sensor data</h1><p class="under_main_titels">Robot telemetry by axis</p></div>
 
     <!-- CONTROL PANEL -->
-    <div class="control-panel">
+    <div class="panel telemetry-top">
 
         <button
             id="connectBtn"
             class="cmd-btn_send-command"
-            style="background-color: #2e7d32;">
-            Connect Serial
+            >
+            Connect to robot
         </button>
 
-        <p class="normal_text" style="margin-left:auto; max-width:520px;">
-            Live telemetry is displayed when the PC application sends AXIS data lines.
+        <p class="normal_text">
+            Live telemetry appears when the PC application sends AXIS data lines.
             There is currently no RSD request command in the supplied COMMAND_GRAMMAR.
         </p>
     </div>
@@ -181,7 +42,7 @@
     <div class="axis-grid">
 
         <!-- Achse 1 -->
-        <div class="axis-card">
+        <div class="axis-card telemetry-card">
             <h3>Achse 1</h3>
 
             <div class="data-field">
@@ -206,7 +67,7 @@
         </div>
 
         <!-- Achse 2 -->
-        <div class="axis-card">
+        <div class="axis-card telemetry-card">
             <h3>Achse 2</h3>
 
             <div class="data-field">
@@ -236,7 +97,7 @@
         </div>
 
         <!-- Achse 3 -->
-        <div class="axis-card">
+        <div class="axis-card telemetry-card">
             <h3>Achse 3</h3>
 
             <div class="data-field">
@@ -256,7 +117,7 @@
         </div>
 
         <!-- Achse 4 -->
-        <div class="axis-card">
+        <div class="axis-card telemetry-card">
             <h3>Achse 4</h3>
 
             <div class="data-field">
@@ -281,7 +142,7 @@
         </div>
 
         <!-- Achse 5 -->
-        <div class="axis-card">
+        <div class="axis-card telemetry-card">
             <h3>Achse 5</h3>
 
             <div class="data-field">
@@ -301,7 +162,7 @@
         </div>
 
         <!-- Achse 6 -->
-        <div class="axis-card">
+        <div class="axis-card telemetry-card">
             <h3>Achse 6</h3>
 
             <div class="data-field">
@@ -706,6 +567,24 @@
 
     </script>
 
+<footer class="site-footer">
+    <div class="footer-brand">Robotics Union <span>Heavy Core MK1</span></div>
+    <div class="footer-meta"><span id="html-version">Html webseite version 1.0</span><span id="robot-version">Robot firmware version —</span><time id="site-clock" aria-label="Datum und Uhrzeit"></time></div>
+</footer>
+<script>
+(() => {
+  const clock = document.getElementById('site-clock');
+  const updateClock = () => { if (clock) clock.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date()); };
+  updateClock(); setInterval(updateClock, 1000);
+  window.addEventListener('robot-serial-line', event => {
+    const line = String(event.detail || '').trim();
+    let match = line.match(/^versionHTML\s+(.+)$/i);
+    if (match) document.getElementById('html-version').textContent = `Html webseite version ${match[1].trim()}`;
+    match = line.match(/^versionRobotcode\s+(.+)$/i);
+    if (match) document.getElementById('robot-version').textContent = `Robot firmware version ${match[1].trim()}`;
+  });
+})();
+</script>
 </body>
 
 </html>
