@@ -120,8 +120,8 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
                 case 6: motor1_temp_value_a5 = value; break;
                 case 7: motor1_temp_value_a6 = value; break;
                 case 8: chamber_temp1 = value; break;
-                case 9: chamber_temp2 = value; break;
-                case 10: chamber_temp3 = value; break;
+                case 9: chamber_pres = value; break;
+                case 10: chamber_humid = value; break;
 
                 // Store sensor IDs above 7 in the map.
                 default:
@@ -162,8 +162,8 @@ bool DataReciveAsk::read_all_sensor_data() {
     motor1_temp_value_a5 = stod(vector_data_Con1[5]);
     motor1_temp_value_a6 = stod(vector_data_Con1[6]);
     chamber_temp1 = stod(vector_data_CON2[0]);
-    chamber_temp2 = stod(vector_data_CON2[1]);
-    chamber_temp3 = stod(vector_data_CON2[2]);
+    chamber_pres = stod(vector_data_CON2[1]);
+    chamber_humid = stod(vector_data_CON2[2]);
 
     return true;
 }
