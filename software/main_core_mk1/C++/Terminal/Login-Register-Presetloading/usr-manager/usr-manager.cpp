@@ -460,6 +460,12 @@ bool UserManager::delete_user(string user_name, string password) {
         return false;
     }
 
+    //Clear and log out current user after deletion
+    string loaded_user = "";
+    string loaded_password = "";
+    loaded_preset.clear();
+    
+
     logger.log_to("[INFO] Usr del function");
     return true;
 }
