@@ -19,8 +19,8 @@ class DataReciveAsk {
         double motor1_temp_value_a6 = -273.15;
 
         double chamber_temp1 = -273.15;
-        double chamber_temp2 = -273.15;
-        double chamber_temp3 = -273.15;
+        double chamber_pres = -273.15;
+        double chamber_humid = -273.15;
 };
 
 
