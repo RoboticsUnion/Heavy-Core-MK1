@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 
-class DataReceiveAsk {
+class boot_up_axis1_6 {
 private:
     int discovered_axis;
 
@@ -17,4 +17,4 @@ public:
     std::string hw_info_axis6;
 };
 
-extern DataReceiveAsk data_receive_ask;
+extern boot_up_axis1_6 bua1_6;

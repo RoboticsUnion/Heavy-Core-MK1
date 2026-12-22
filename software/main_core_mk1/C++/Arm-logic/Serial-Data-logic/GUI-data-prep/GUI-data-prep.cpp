@@ -154,7 +154,7 @@ vector<string> DataPrep::read_serial_GUI_code_block() {
     string line;
 
     terminal_out.terminal_custom_output(
-        "Waiting for Serial BEGINN",
+        "Waiting for Serial BEGIN",
         ansi_color_chart::white
     );
     logger.log_to("Waiting for Serial BEGINN");
@@ -184,10 +184,10 @@ vector<string> DataPrep::read_serial_GUI_code_block() {
         if (line.empty()) {
             Sleep(1);
         }
-    } while (line != "BEGINN");
+    } while (line != "BEGIN");
 
-    terminal_out.terminal_custom_output("Serial BEGINN", ansi_color_chart::green);
-    logger.log_to("Serial BEGINN");
+    terminal_out.terminal_custom_output("Serial BEGIN", ansi_color_chart::green);
+    logger.log_to("Serial BEGIN");
 
     vector<string> code_block;
 

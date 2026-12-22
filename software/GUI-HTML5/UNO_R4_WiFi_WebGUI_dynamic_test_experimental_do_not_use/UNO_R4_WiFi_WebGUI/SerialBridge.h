@@ -11,20 +11,74 @@ const char PAGE_BRIDGE_JS[] PROGMEM = R"GUIBRIDGE((() => {
     let receivePolling = false;
     let receivePollActive = false;
     let portIsOpen = false;
-    const versionDecoder = new TextDecoder();
-    let observedLineBuffer = "";
+    // Versions and sensor values are stored in the browser, so they survive page changes.
+    const STORE_PREFIX = "ru_value_";
+    const AXIS_FIELDS = {
+        1: ["pos", "temp", "load", "mpu"],
+        2: ["pos1", "pos2", "temp1", "temp2", "load"],
+        3: ["pos", "temp", "load"],
+        4: ["pos", "temp", "load", "mpu"],
+        5: ["pos", "temp", "load"],
+        6: ["pos", "temp", "load", "mpu"]
+    };
+    const CHAMBER = {
+        "CHAMBER TEMP:": ["chamber-temp", " °C"],
+        "CHAMBER HUM:": ["chamber-hum", " %"],
+        "CHAMBER PRESS:": ["chamber-press", " hPa"],
+        "CHAMBER CONTROLER TEMP:": ["chamber-controller-temp", " °C"]
+    };
+    const lineDecoder = new TextDecoder();
+    let lineBuffer = "";
 
-    function observeIncomingVersionLines(bytes) {
-        observedLineBuffer += versionDecoder.decode(bytes, { stream: true });
-        const lines = observedLineBuffer.split("\n");
-        observedLineBuffer = lines.pop();
-        for (const rawLine of lines) {
-            const line = rawLine.replace(/\r$/, "");
-            if (/^version(?:HTML|Robotcode)\s+/i.test(line)) {
-                window.dispatchEvent(new CustomEvent("robot-serial-line", { detail: line }));
+    function show(id, text) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = text;
+    }
+
+    function save(id, text) {
+        try { localStorage.setItem(STORE_PREFIX + id, text); } catch (error) { console.warn(error); }
+        show(id, text);
+    }
+
+    function restoreAll() {
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith(STORE_PREFIX)) show(key.slice(STORE_PREFIX.length), localStorage.getItem(key));
+            }
+        } catch (error) { console.warn(error); }
+    }
+
+    function handleLine(line) {
+        let match = line.match(/^version(HTML|Robotcode)\s+(.+)$/i);
+        if (match) {
+            if (match[1].toLowerCase() === "html") save("html-version", `Html webseite version ${match[2]}`);
+            else save("robot-version", `Robot firmware version ${match[2]}`);
+            return;
+        }
+        for (const [prefix, [id, unit]] of Object.entries(CHAMBER)) {
+            if (line.startsWith(prefix)) {
+                save(id, line.slice(prefix.length).trim() + unit);
+                return;
             }
         }
+        if (line.startsWith("AXIS:")) {
+            const parts = line.slice(5).split(",").map(part => part.trim());
+            const fields = AXIS_FIELDS[parts[0]];
+            if (fields) fields.forEach((field, i) => save(`a${parts[0]}-${field}`, parts[i + 1] || "-"));
+        }
     }
+
+    function processIncoming(bytes) {
+        lineBuffer += lineDecoder.decode(bytes, { stream: true });
+        const lines = lineBuffer.split("\n");
+        lineBuffer = lines.pop();
+        lines.forEach(line => handleLine(line.trim()));
+    }
+
+    document.addEventListener("DOMContentLoaded", restoreAll);
+    window.addEventListener("pageshow", restoreAll);
+    window.addEventListener("storage", restoreAll); // other open tabs
 
     async function sendChunk(chunk) {
         let payload;
@@ -73,8 +127,8 @@ const char PAGE_BRIDGE_JS[] PROGMEM = R"GUIBRIDGE((() => {
             }
 
             const bytes = new Uint8Array(await response.arrayBuffer());
-            if (bytes.length > 0) observeIncomingVersionLines(bytes);
-            if (bytes.length > 0 && readController && receivePollActive) {
+            if (bytes.length > 0) processIncoming(bytes);
+            if (bytes.length > 0 && readController && portIsOpen) {
                 readController.enqueue(bytes);
             }
         } catch (error) {
@@ -94,7 +148,6 @@ const char PAGE_BRIDGE_JS[] PROGMEM = R"GUIBRIDGE((() => {
             readController = controller;
         },
         cancel() {
-            receivePollActive = false;
             readController = null;
         }
     });
@@ -109,12 +162,9 @@ const char PAGE_BRIDGE_JS[] PROGMEM = R"GUIBRIDGE((() => {
         async open() {
             if (portIsOpen) return;
             portIsOpen = true;
-            receivePollActive = true;
-            pollReceive();
         },
         async close() {
             portIsOpen = false;
-            receivePollActive = false;
         }
     };
 
@@ -134,5 +184,9 @@ const char PAGE_BRIDGE_JS[] PROGMEM = R"GUIBRIDGE((() => {
     }
 
     window.serialBridgeSend = sendChunk;
+
+    // Receive passively on every page, without a Connect click.
+    receivePollActive = true;
+    pollReceive();
 })();
 )GUIBRIDGE";
