@@ -54,13 +54,13 @@ wrong_pas - Authentication failed because the provided password does not match t
 
 !write_log - Failed to write data to the log file. The file may be locked, read-only, or inaccessible. Verify file permissions, check the available storage space, and ensure that the logging directory exists.
 
-!CMND_EX - Command execution failed because the specified command is unknown or unsupported. Verify the command name, check its syntax, and ensure that it follows the Heavy Core mk1 command guidelines.
+!CMND_EX - Command execution failed because the specified command is unknown or unsupported. Verify the command name, check its syntax, and ensure that it follows the Heavy Core MK1 command guidelines.
 
 SYNTER_ARGS - Command syntax error. The supplied arguments do not match the expected command structure. Verify the number, order, data types, and permitted values of all arguments.
 
 DiXM_ER_!cm - DialogiXMove decoder error. The specified command could not be recognized or does not exist. This may indicate an invalid command name, an empty input line, or an unsupported instruction. Verify the command syntax and check the decoder input.
 
-!comm_exist_ln - Unknown command detected in the supplied instruction line. Verify the command name and ensure that the instruction follows the Heavy Core mk1 command guidelines.
+!comm_exist_ln - Unknown command detected in the supplied instruction line. Verify the command name and ensure that the instruction follows the Heavy Core MK1 command guidelines.
 
 INVALID_GUI_HANDLE - Invalid or unavailable serial handle for the GUI interface. The communication handle may not have been initialized correctly or the connection may have been terminated. Verify the serial connection and check the connection initialization procedure.
 
@@ -76,21 +76,75 @@ INVALID_CON2_HANDLE - Invalid or unavailable serial handle for Controller 2 (CON
 
 !READING_CON1_2 - Failed to retrieve incoming data from the controllers. One or both serial connections may be inactive, or no valid data may have been received. Verify the controller connections, check the communication settings, and ensure that the devices are transmitting data.
 
-READING_CON1_2_HANDLE - Failed to read incoming data because one or both controller communication handles are invalid or unavailable. Verify that the serial connections were initialized successfully and that the handles remain valid before attempting another read operation.
+!READING_CON1_2_HANDLE - Failed to read incoming data because one or both controller communication handles are invalid or unavailable. Verify that the serial connections were initialized successfully and that the handles remain valid before attempting another read operation.
 
 DECODE_ER_holds_alternative - Decoder validation failed while selecting a command type. This may indicate an internal decoder error.
 
-!log_open_del - Log file tryed to clean itself but could not becouse its open somewere else. Warning if this failure pops up often the file size can get extreamly big!
+!log_open_del - Log file tried to clear itself but could not because it is open somewhere else. Warning: if this error appears often, the file can get extremely big!
 
-DataReciveAsk_Invalid_sensor_ID - sensor is not registert
+DataReciveAsk_Invalid_sensor_ID - Sensor is not registered.
 
-DataReciveAsk_Failed_to_read_data_from_sensor - Failed to read data (info: data is empty!)
+DataReciveAsk_Failed_to_read_data_from_sensor - Failed to read data (info: the data is empty!).
 
-DataReciveAsk_Invalid_response_format_from_sensor - The format was not right it could be an crossing with more commands or a doual question ! If this happens in manuel mode pleas shot the robot down for your safety
+DataReciveAsk_Invalid_response_format_from_sensor - The format was not correct. Several commands or a duplicate request may have collided. If this happens in manual mode, please shut down the robot for your safety.
 
-DataReciveAsk_Unexpected_sensor_ID_in_response - This is a deeper problem please report sensor id and asked id are not the same!
+DataReciveAsk_Unexpected_sensor_ID_in_response - This is a deeper problem, please report it: the received sensor ID and the requested ID are not the same!
 
-DataReciveAsk_Invalid_temperature_value_from_sensor - The tempretur reading can not be correct ! (info: flooting point values)
+DataReciveAsk_Invalid_temperature_value_from_sensor - The temperature reading cannot be correct! (info: floating point values)
 
-DataReciveAsk_Failed_to_send_request_to_sensor - error from send data back 2!
+DataReciveAsk_Failed_to_send_request_to_sensor - Error while sending data to CON2.
+
+tk_empty - The input line is empty. There is no command to decode.
+
+err_reading_json_preset - Failed to read the preset database. Check that preset-user.json exists and contains valid JSON.
+
+err_writing_json_preset - Failed to save the preset database. Check the file permissions and whether the file is open in another program.
+
+GUI_BOOT_ERR - The GUI boot sequence failed. Check the GUI connection and the log file.
+
+CHAMBER_BOOT_ERR - The chamber controller boot sequence failed.
+
+CHAMBER_BOOT_NOT_IMPLEMENTED - The chamber boot sequence is not implemented yet.
+
+AXIS_BOOT_ERR - The axis boot sequence failed.
+
+CCS_CHECK_FAILED - The controller status check failed.
+
+CCS_CHECK_FAILED_UNKNOWN - The controller sent an unknown response to the status check.
+
+HW_CHECK_FAILED - The hardware check request could not be sent.
+
+HW_CHECK_FAILED_AXIS_COUNT - The controller reported the wrong number of axes.
+
+HW_CHECK_FAILED_CRITICAL - At least one critical hardware part is not OK. The boot sequence was stopped.
+
+HW_BAD_LINE - The hardware check line has the wrong format.
+
+HW_PART_INVALID - A hardware value is missing or invalid.
+
+HW_PART_NOT_OK - A critical hardware part is not OK.
+
+SERIAL_PORTS_DISCONNECTED - Some serial ports are disconnected.
+
+SERIAL_CONNECT_FAILED - The serial connection failed.
+
+NO_SERIAL_PORTS - No serial ports found.
+
+INVALID_COM_PORT - Invalid COM port.
+
+INVALID_BAUDRATE - Invalid baud rate.
+
+EMPTY_CODE_BLOCK - The received code block is empty.
+
+DECODER_EXCEPTION - The decoder stopped with an error.
+
+NO_MOVE_COMMANDS - No MOVE commands were found in the parsed data.
+
+CONFIG_CHANGE_FAILED - The configuration could not be changed.
+
+INVALID_MENU_OPTION - Invalid menu option.
+
+SAVE_SLOTS_FULL - All save slots are full. Clear them manually or restart.
+
+CODE_BLOCK_ERRORS - The code block contains errors. Please correct them.
 

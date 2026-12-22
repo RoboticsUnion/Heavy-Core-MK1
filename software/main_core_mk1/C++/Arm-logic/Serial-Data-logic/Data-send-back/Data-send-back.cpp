@@ -18,25 +18,31 @@
 #include <unordered_map>
 #include <limits>
 
+namespace {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(key) + extra,
+            ansi_color_chart::red
+        );
+        logger.log_to("[ERROR] " + key + extra);
+    }
+}
+
 using namespace std;
 namespace {
 bool send_serial_data(HANDLE handle, const string& contents, const string& invalid_handle_key, const string& write_error_key)
 {
     if (handle == INVALID_HANDLE_VALUE || handle == nullptr)
     {
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(invalid_handle_key),
-            ansi_color_chart::red
-        );
+        print_error(invalid_handle_key);
         return false;
     }
 
     if (contents.size() > (numeric_limits<DWORD>::max)())
     {
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(write_error_key),
-            ansi_color_chart::red
-        );
+        print_error(write_error_key);
         return false;
     }
 
@@ -52,10 +58,7 @@ bool send_serial_data(HANDLE handle, const string& contents, const string& inval
 
     if (!success || bytes_written != bytes_to_write)
     {
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(write_error_key),
-            ansi_color_chart::red
-        );
+        print_error(write_error_key);
         return false;
     }
 

@@ -11,12 +11,13 @@ Logging logger;
 using namespace std;
 
 namespace{
-    void print_error(const std::string& key) {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
         terminal_out.terminal_custom_output(
-        terminal_out.terminal_error_output(key),
-        ansi_color_chart::red
+            terminal_out.terminal_error_output(key) + extra,
+            ansi_color_chart::red
         );
-        logger.log_to("[INFO] error output");
     }
 }
 

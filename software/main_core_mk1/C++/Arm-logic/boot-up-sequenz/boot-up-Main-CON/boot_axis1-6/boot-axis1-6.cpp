@@ -23,12 +23,14 @@ boot_up_axis1_6 bua1_6;
 using namespace std;
 
 namespace {
-    void print_error(const std::string& key) {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
         terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key),
+            terminal_out.terminal_error_output(key) + extra,
             ansi_color_chart::red
         );
-        logger.log_to("[INFO] error output");
+        logger.log_to("[ERROR] " + key + extra);
     }
 
     // - New function: checks ONE line, for example
@@ -43,7 +45,7 @@ namespace {
         // - 1. Does the line start with the correct axis number?
         if (line.find(axis + ":") != 0) {
             logger.log_to("[ERROR] " + axis + ": wrong line: " + line);
-            terminal_out.terminal_custom_output(axis + ": wrong line: " + line, ansi_color_chart::red);
+            print_error("HW_BAD_LINE", axis + ": " + line);
             return false;
         }
 
@@ -60,18 +62,19 @@ namespace {
 
             if (!nc && !err) {
                 logger.log_to("[ERROR] " + axis + ": " + name + " is missing or invalid");
-                terminal_out.terminal_custom_output(axis + ": " + name + " is missing or invalid", ansi_color_chart::red);
+                print_error("HW_PART_INVALID", axis + " " + name);
                 ok = false;
                 continue;
             }
 
             // - 4. NC or ERR: how important is the part?
             logger.log_to("[WARNING] " + axis + ": " + name + " is not OK");
-            terminal_out.terminal_custom_output(axis + ": " + name + " is not OK", ansi_color_chart::yellow);
 
             if (name != "Temp" && name != "Load") {
-                terminal_out.terminal_custom_output(axis + ": " + name + " is not OK", ansi_color_chart::red);
+                print_error("HW_PART_NOT_OK", axis + " " + name);
                 ok = false;   // - important part, so this is an error
+            } else {
+                terminal_out.terminal_custom_output(axis + ": " + name + " is not OK", ansi_color_chart::yellow);
             }
         }
 
@@ -120,9 +123,7 @@ bool boot_up_axis1_6::boot_axis() {
 
     // - The switch was replaced: there must be exactly 6 lines
     if (hw_data.size() != 6) {
-        print_error("HW_CHECK_FAILED_AXIS_COUNT");
-        logger.log_to("[ERROR] Hardware Check: expected 6 axes, got " + to_string(hw_data.size()));
-        terminal_out.terminal_custom_output("[ERROR] Hardware Check: expected 6 axes, got " + to_string(hw_data.size()), ansi_color_chart::red);
+        print_error("HW_CHECK_FAILED_AXIS_COUNT", "expected 6 axes, got " + to_string(hw_data.size()));
         return false;
     }
 

@@ -17,6 +17,18 @@
 #include <algorithm>
 #include <cctype>
 
+namespace {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(key) + extra,
+            ansi_color_chart::red
+        );
+        logger.log_to("[ERROR] " + key + extra);
+    }
+}
+
 using namespace std;
 
 DataPrep data_prep;
@@ -99,10 +111,7 @@ namespace {
         }
         else {
             logger.log_to("[ERROR] All save slots are full");
-            terminal_out.terminal_custom_output(
-                "All slots full! Clear them manually or restart.",
-                ansi_color_chart::red
-            );
+            print_error("SAVE_SLOTS_FULL");
         }
     }
 }
@@ -137,10 +146,7 @@ string DataPrep::read_serial_GUI_per_line() {
     logger.log_to("[DEBUG] Received line: " + line);
 
     if (!check_incoming_data_validate(line)) {
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output("!comm_exist_ln"),
-            ansi_color_chart::red
-        );
+        print_error("!comm_exist_ln");
         logger.log_to("[ERROR] Line command does not exist or is invalid");
         return "";
     }
@@ -249,10 +255,7 @@ vector<string> DataPrep::read_serial_GUI_code_block() {
             );
         }
         else {
-            terminal_out.terminal_custom_output(
-                "Errors found! Please correct them.",
-                ansi_color_chart::red
-            );
+            print_error("CODE_BLOCK_ERRORS");
             return code_block;
         }
 
@@ -346,7 +349,7 @@ bool DataPrep::check_incoming_data_validate(const string& raw_incoming_data_per_
     if (it == COMMAND_GRAMMAR.end()) {
         error_buffer = "Unknown command name: " + keyword;
 
-        terminal_out.terminal_custom_output(error_buffer, ansi_color_chart::red);
+        print_error("!comm_exist_ln", keyword);
         logger.log_to(error_buffer);
 
         ++error_count;
@@ -359,7 +362,7 @@ bool DataPrep::check_incoming_data_validate(const string& raw_incoming_data_per_
     if (!regex_match(args, it->second)) {
         error_buffer = "Syntax constraints broken for command: " + keyword;
 
-        terminal_out.terminal_custom_output(error_buffer, ansi_color_chart::yellow);
+        print_error("SYNTER_ARGS", keyword);
         logger.log_to(error_buffer);
 
         ++error_count;

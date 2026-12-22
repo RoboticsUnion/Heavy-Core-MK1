@@ -21,6 +21,18 @@
 #include <iterator>
 #include <variant>
 
+namespace {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(key) + extra,
+            ansi_color_chart::red
+        );
+        logger.log_to("[ERROR] " + key + extra);
+    }
+}
+
 
 using namespace std;
 
@@ -36,7 +48,7 @@ namespace{
     return result;
 }
 
-    vector<string> split(string line){ // splits the input for handeling
+    vector<string> split(string line){ // splits the input for handling
         istringstream iss(line);
         vector<string> split((istream_iterator<string>(iss)), istream_iterator<string>());
         logger.log_to("[DEBUG] split function");
@@ -49,10 +61,7 @@ namespace{
         vector<string> tokens = split(line);
 
         if (tokens.empty()) {
-            terminal_out.terminal_custom_output(
-                terminal_out.terminal_error_output("tk_empty"),
-                ansi_color_chart::red
-            );
+            print_error("tk_empty");
             return monostate{};
         }
 
@@ -223,10 +232,7 @@ namespace{
             // Unknown command or incorrect argument count
             logger.log_to("[DialogiXMOVE] Invalid command or argument count");
 
-            terminal_out.terminal_custom_output(
-                terminal_out.terminal_error_output("DiXM_ER_!cm"),
-                ansi_color_chart::red
-            );
+            print_error("DiXM_ER_!cm");
 
             return monostate{};
 
@@ -234,20 +240,14 @@ namespace{
         catch (const invalid_argument& error) {
             logger.log_to(string("[DialogiXMOVE] Invalid argument: ") + error.what());
 
-            terminal_out.terminal_custom_output(
-                terminal_out.terminal_error_output("DiXM_ER_!cm"),
-                ansi_color_chart::red
-            );
+            print_error("DiXM_ER_!cm");
 
             return monostate{};
         }
         catch (const out_of_range& error) {
             logger.log_to(string("[DialogiXMOVE] Value out of range: ") + error.what());
 
-            terminal_out.terminal_custom_output(
-                terminal_out.terminal_error_output("DiXM_ER_!cm"),
-                ansi_color_chart::red
-            );
+            print_error("DiXM_ER_!cm");
 
             return monostate{};
         }
@@ -255,12 +255,12 @@ namespace{
 
 }
 
-vector<DeCode::CommandResult> DeCode::DeCode_code_line(string code_line) { // functions for a  single line reused in code blk
+vector<DeCode::CommandResult> DeCode::DeCode_code_line(string code_line) { // functions for a single line, reused for code blocks
     CommandResult result = parser(code_line);
 
     vector<CommandResult> single_line_vec;
 
-    if(!holds_alternative<monostate>(result)) { // Checks which command was in line and loads values in
+    if(!holds_alternative<monostate>(result)) { // Checks which command was in line and loads the values
         single_line_vec.push_back(result);
 
         if (holds_alternative<DeCode::MOVE>(result)) active_functions.moves.push_back(get<DeCode::MOVE>(result));
@@ -289,7 +289,7 @@ vector<DeCode::CommandResult> DeCode::DeCode_code_line(string code_line) { // fu
         else if (holds_alternative<DeCode::ROUND>(result))
             active_functions.rnd.push_back(get<DeCode::ROUND>(result));
         else{
-            terminal_out.terminal_custom_output(terminal_out.terminal_error_output("DECODE_ER_holds_alternative"), ansi_color_chart::red);
+            print_error("DECODE_ER_holds_alternative");
         }
 
     }
@@ -298,10 +298,10 @@ vector<DeCode::CommandResult> DeCode::DeCode_code_line(string code_line) { // fu
       
 }
 
-vector<DeCode::CommandResult> DeCode::DeCode_code_blk(vector<string> code_blk) { // reuse code from single line
+vector<DeCode::CommandResult> DeCode::DeCode_code_blk(vector<string> code_blk) { // reuse the code for a single line
     vector<CommandResult> parsed_block;
 
-    for(const auto& line : code_blk){ // saves in the vector
+    for(const auto& line : code_blk){ // save into the vector
         auto line_vec = DeCode_code_line(line);
         if(!line_vec.empty()){
             parsed_block.push_back(line_vec[0]);

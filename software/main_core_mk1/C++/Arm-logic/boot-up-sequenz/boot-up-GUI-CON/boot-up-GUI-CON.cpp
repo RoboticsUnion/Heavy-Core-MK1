@@ -11,20 +11,22 @@ using namespace std;
 boot_up_GUI buG;
 
 namespace{
-    void print_error(const std::string& key) {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
         terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key),
+            terminal_out.terminal_error_output(key) + extra,
             ansi_color_chart::red
         );
-        logger.log_to("[INFO] error output");
+        logger.log_to("[ERROR] " + key + extra);
     }
 }
 
-// Boot upd the GUI and Arduino, gives null values
+// Boot up the GUI and Arduino, sends zero values
 
 bool boot_up_GUI::boot_GUI() {
     logger.log_to("[DEBUG] GUI Booting ...");
-    terminal_out.terminal_custom_output("Booting GUI pleas wait...", ansi_color_chart::white);
+    terminal_out.terminal_custom_output("Booting GUI, please wait...", ansi_color_chart::white);
 
     if (!data_send.send_data_back_GUI(version_GUI)) {
         print_error("GUI_BOOT_ERR");
@@ -38,7 +40,7 @@ bool boot_up_GUI::boot_GUI() {
         return false;
     }
 
-    // dumy data 
+    // dummy data 
     const char* dummy_data[] = {
         "CHAMBER TEMP:0\n",
         "CHAMBER HUM:0\n",

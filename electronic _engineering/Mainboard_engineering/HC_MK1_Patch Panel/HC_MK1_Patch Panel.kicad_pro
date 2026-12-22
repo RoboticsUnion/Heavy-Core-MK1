@@ -469,10 +469,28 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.28,
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "clearance": 0.3,
+        "name": "High_Current",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 2.8,
+        "via_diameter": 0.8
+      },
+      {
+        "clearance": 0.2,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "via_diameter": 0.8
       }
     ],
     "meta": {
@@ -480,7 +498,32 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "/GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VCC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(*U*)"
+      },
+      {
+        "netclass": "High_Current",
+        "pattern": "*J10*"
+      },
+      {
+        "netclass": "High_Current",
+        "pattern": "*J18*"
+      },
+      {
+        "netclass": "High_Current",
+        "pattern": "*J17*"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

@@ -1,4 +1,4 @@
-// qick function for conecting the serial porst GUI, CON1 (MAIN), CON2 (CHAMBER)
+// quick functions for connecting the serial ports GUI, CON1 (MAIN), CON2 (CHAMBER)
 
 #include "quick_functions.hpp"
 #include "../Arm-logic/boot-up-sequenz/boot-up-Chamber-CON/boot-up-Chamber-CON.hpp"
@@ -14,6 +14,18 @@
 #include <string>
 #include <vector>
 
+namespace {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(key) + extra,
+            ansi_color_chart::red
+        );
+        logger.log_to("[ERROR] " + key + extra);
+    }
+}
+
 quick_functions qf;
 
 using namespace std;
@@ -23,7 +35,7 @@ bool quick_functions::fast_boot() {
 
     if (!buG.boot_GUI()) {
         logger.log_to("[ERROR] GUI Boot: FAILED");
-        terminal_out.terminal_custom_output("[ERROR] GUI Boot: FAILED", ansi_color_chart::red);
+        print_error("GUI_BOOT_ERR");
         return false;
     }
 
@@ -33,7 +45,7 @@ bool quick_functions::fast_boot() {
 
     if (!buC.boot_Chamber_CON()) {
         logger.log_to("[ERROR] Chamber CON Boot: FAILED");
-        terminal_out.terminal_custom_output("[ERROR] Chamber CON Boot: FAILED", ansi_color_chart::red);
+        print_error("CHAMBER_BOOT_ERR");
         return false;
     }
 
@@ -43,7 +55,7 @@ bool quick_functions::fast_boot() {
 
     if (!bua1_6.boot_axis()) {
         logger.log_to("[ERROR] Axis Boot: FAILED");
-        terminal_out.terminal_custom_output("[ERROR] Axis Boot: FAILED", ansi_color_chart::red);
+        print_error("AXIS_BOOT_ERR");
         return false;
     }
 
@@ -70,21 +82,21 @@ bool quick_functions::fast_conection() {
 
     terminal_out.terminal_custom_output("Enter GUI COM port:", ansi_color_chart::white);
     string GUI_port = terminal_in.terminal_read_line();
-    terminal_out.terminal_custom_output("Enter GUI BAUDRATE:", ansi_color_chart::white);
+    terminal_out.terminal_custom_output("Enter GUI baud rate:", ansi_color_chart::white);
     string GUI_baudrate = terminal_in.terminal_read_line();
 
     logger.log_to("[DEBUG] GUI Port: " + GUI_port + ", Baudrate: " + GUI_baudrate);
 
     terminal_out.terminal_custom_output("Enter CON1(MAIN) COM port:", ansi_color_chart::white);
     string CON1_port = terminal_in.terminal_read_line();
-    terminal_out.terminal_custom_output("Enter CON1(MAIN) BAUDRATE:", ansi_color_chart::white);
+    terminal_out.terminal_custom_output("Enter CON1(MAIN) baud rate:", ansi_color_chart::white);
     string CON1_baudrate = terminal_in.terminal_read_line();
 
     logger.log_to("[DEBUG] CON1 Port: " + CON1_port + ", Baudrate: " + CON1_baudrate);
 
     terminal_out.terminal_custom_output("Enter CON2(CHAMBER) COM port:", ansi_color_chart::white);
     string CON2_port = terminal_in.terminal_read_line();
-    terminal_out.terminal_custom_output("Enter CON2(CHAMBER) BAUDRATE:", ansi_color_chart::white);
+    terminal_out.terminal_custom_output("Enter CON2(CHAMBER) baud rate:", ansi_color_chart::white);
     string CON2_baudrate = terminal_in.terminal_read_line();
 
     logger.log_to("[DEBUG] CON2 Port: " + CON2_port + ", Baudrate: " + CON2_baudrate);
@@ -93,7 +105,7 @@ bool quick_functions::fast_conection() {
         terminal_out.terminal_custom_output("GUI connection successful!", ansi_color_chart::green);
         logger.log_to("[DEBUG] GUI connection successful!");
     } else {
-        terminal_out.terminal_custom_output("GUI connection failed!", ansi_color_chart::red);
+        print_error("SERIAL_CONNECT_FAILED", "GUI");
         logger.log_to("[DEBUG] GUI connection failed!");
         return false;
     }
@@ -101,7 +113,7 @@ bool quick_functions::fast_conection() {
         terminal_out.terminal_custom_output("CON1 connection successful!", ansi_color_chart::green);
         logger.log_to("[DEBUG] CON1 connection successful!");
     } else {
-        terminal_out.terminal_custom_output("CON1 connection failed!", ansi_color_chart::red);
+        print_error("SERIAL_CONNECT_FAILED", "CON1");
         logger.log_to("[DEBUG] CON1 connection failed!");
         return false;
     }
@@ -109,7 +121,7 @@ bool quick_functions::fast_conection() {
         terminal_out.terminal_custom_output("CON2 connection successful!", ansi_color_chart::green);
         logger.log_to("[DEBUG] CON2 connection successful!");
     } else {
-        terminal_out.terminal_custom_output("CON2 connection failed!", ansi_color_chart::red);
+        print_error("SERIAL_CONNECT_FAILED", "CON2");
         logger.log_to("[DEBUG] CON2 connection failed!");
         return false;
     }

@@ -37,16 +37,18 @@ namespace {
         if (project_root_marker.is_open()) {
             return preferred_path;
         }
-        logger.log_to("[INFO] Database path resolve");
+        logger.log_to("[INFO] Database path resolved");
         return "../Terminal/Login-Register-Presetloading/preset-user.json";
     }
 
-    void print_error(const std::string& key) {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
         terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key),
+            terminal_out.terminal_error_output(key) + extra,
             ansi_color_chart::red
         );
-        logger.log_to("[INFO] error output");
+        logger.log_to("[ERROR] " + key + extra);
     }
 
     std::string to_lower(std::string text) {

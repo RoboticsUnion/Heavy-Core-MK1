@@ -28,7 +28,7 @@ std::string formater(std::string input)
     arguments.clear();
     if (input.empty())
     {
-        return "NIX"; // SCHLECHT!!!! MUSS AUSBESSERN!!!
+        return "NIX"; // SCHLECHT!!!! MUSS AUSGEBESSERT WERDEN!!!
     }
 
     while (!input.empty() && input.front() == ' ')
