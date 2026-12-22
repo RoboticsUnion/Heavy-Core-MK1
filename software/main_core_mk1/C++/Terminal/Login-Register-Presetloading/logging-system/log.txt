@@ -1,1 +1,3 @@
-[22-12-2026 22:16:17] [INFO] Startup terminal function
+[22-12-2026 23:13:43] [INFO] Startup terminal function
+[22-12-2026 23:13:51] [ERROR] UNKNOWN_SHELL_COMMAND (usage: clock)
+[22-12-2026 23:14:25] [ERROR] SUDO_WRONG_PASSWORD

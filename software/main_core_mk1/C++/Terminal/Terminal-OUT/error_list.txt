@@ -148,3 +148,11 @@ SAVE_SLOTS_FULL - All save slots are full. Clear them manually or restart.
 
 CODE_BLOCK_ERRORS - The code block contains errors. Please correct them.
 
+UNKNOWN_SHELL_COMMAND - Unknown command.
+
+SUDO_REQUIRED - This command needs sudo.
+
+SUDO_NOT_LOGGED_IN - Log in before using sudo.
+
+SUDO_WRONG_PASSWORD - Wrong sudo password.
+

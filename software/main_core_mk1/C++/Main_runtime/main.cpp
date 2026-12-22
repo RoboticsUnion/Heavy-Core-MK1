@@ -15,6 +15,8 @@
 #include "../Arm-logic/Serial-Data-logic/read-serial-con1-2/read-serial-con1-2.hpp"
 #include "../Terminal/Login-Register-Presetloading/preset-manager/preset-manager.hpp"
 
+#include "../Terminal/Terminal-Interpreter/Terminal-Interpreter.hpp"
+
 #include <windows.h>
 
 #pragma comment(lib, "OneCore.lib")
@@ -50,7 +52,7 @@ int main()
     {
         usr_manager.startup_terminal("Not logged in!");
         terminal_out.terminal_custom_output(
-            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data",
+            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data\n7. Command line",
             ansi_color_chart::white
         );
     }
@@ -58,7 +60,7 @@ int main()
     {
         usr_manager.startup_terminal(usr_manager.loaded_user);
         terminal_out.terminal_custom_output(
-            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data",
+            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data\n7. Command line",
             ansi_color_chart::white
         );
     }
@@ -460,6 +462,17 @@ else if (num == 5)
 
 }
 
+    else if (num == 7)
+    {
+        terminal_out.terminal_custom_output("Command line. Type exit to go back.", ansi_color_chart::white);
+        while (true)
+        {
+            terminal_out.terminal_standard_output();
+            const string line = terminal_in.terminal_read_line();
+            if (line == "exit" || !cin) break;
+            terminal_interpret.interpret(line);
+        }
+    }
     else
     {
         print_error("INVALID_MENU_OPTION");
