@@ -41,12 +41,14 @@ namespace {
         return "../Terminal/Login-Register-Presetloading/preset-user.json";
     }
 
-    void print_error(const std::string& key) {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
         terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key),
+            terminal_out.terminal_error_output(key) + extra,
             ansi_color_chart::red
         );
-        logger.log_to("[INFO] error output");
+        logger.log_to("[ERROR] " + key + extra);
     }
 
     std::string to_lower(std::string text) {
@@ -82,12 +84,7 @@ namespace {
                     db = nlohmann::json::parse(contents);
                 }
                 catch (const nlohmann::json::parse_error& e) {
-                    print_error("err_reading_json_login");
-                    terminal_out.terminal_custom_output(
-                        std::string("JSON parse details: ") + e.what(),
-                        ansi_color_chart::red
-                    );
-                    terminal_out.terminal_custom_output("Database path: " + database_path, ansi_color_chart::red);
+                    print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
                     return false;
                 }
             }
@@ -99,16 +96,14 @@ namespace {
         logger.log_to("[DEBUG] Contains david: " + db["users"].contains("david"));
 
         if (!db.is_object()) {
-            print_error("err_invalid_json_structure_login");
-            terminal_out.terminal_custom_output("Database path: " + database_path, ansi_color_chart::red);
+            print_error("err_invalid_json_structure_login", "database path: " + database_path);
             return false;
         }
         if (!db.contains("users")) {
             db["users"] = nlohmann::json::object();
         }
         if (!db["users"].is_object()) {
-            print_error("err_invalid_json_structure_login");
-            terminal_out.terminal_custom_output("Database path: " + database_path, ansi_color_chart::red);
+            print_error("err_invalid_json_structure_login", "database path: " + database_path);
             return false;
         }
 
@@ -140,7 +135,7 @@ namespace {
 
 void UserManager::startup_terminal(string user_name) {
     terminal_out.terminal_custom_output(UserManager::robotics_union, ansi_color_chart::blue);
-    string output = "Loged user: " + user_name;
+    string output = "Logged-in user: " + user_name;
     terminal_out.terminal_custom_output(output, ansi_color_chart::white);
     logger.log_to("[INFO] Startup terminal function");
 }
@@ -167,7 +162,7 @@ bool UserManager::register_user(string user_name, string password) {
         return false;
     }
 
-    string user_name_lower = to_lower(user_name); // fixed so every user name is written small
+    string user_name_lower = to_lower(user_name); // fixed: every user name is stored in lower case
 
     const string database_path = resolve_database_path(db_file);
     json db = {{"users", json::object()}};
@@ -183,31 +178,24 @@ bool UserManager::register_user(string user_name, string password) {
                 db = json::parse(contents);
             }
             catch (const json::parse_error& e) {
-                print_error("err_reading_json_login");
-                terminal_out.terminal_custom_output(
-                    string("JSON parse details: ") + e.what(),
-                    ansi_color_chart::red
-                );
-                terminal_out.terminal_custom_output("Database path: " + database_path, ansi_color_chart::red);
+                print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
                 return false;
             }
         }
     }
 
     if (!db.is_object()) {
-        print_error("err_invalid_json_structure_login");
-        terminal_out.terminal_custom_output("Database path: " + database_path, ansi_color_chart::red);
+        print_error("err_invalid_json_structure_login", "database path: " + database_path);
         return false;
     }
     if (!db.contains("users")) {
         db["users"] = json::object();
     }
     if (!db["users"].is_object()) {
-        print_error("err_invalid_json_structure_login");
-        terminal_out.terminal_custom_output("Database path: " + database_path, ansi_color_chart::red);
+        print_error("err_invalid_json_structure_login", "database path: " + database_path);
         return false;
     }
-    if (db["users"].contains(user_name_lower)) { // fixed overwriting users
+    if (db["users"].contains(user_name_lower)) { // fixed: existing users are not overwritten
         print_error("usr_exist");
         return false;
     }
@@ -288,15 +276,80 @@ bool UserManager::register_user(string user_name, string password) {
             {"axis_3_z_ofset", 0},
             {"axis_4_z_ofset", 0},
             {"axis_5_z_ofset", 0},
-            {"axis_6_z_ofset", 0}
+            {"axis_6_z_ofset", 0},
+            {"axis_1_endstop_min_angle", -180},
+            {"axis_2_endstop_min_angle", -180},
+            {"axis_3_endstop_min_angle", -180},
+            {"axis_4_endstop_min_angle", -180},
+            {"axis_5_endstop_min_angle", -180},
+            {"axis_6_endstop_min_angle", -180},
+            {"axis_1_endstop_max_angle", 180},
+            {"axis_2_endstop_max_angle", 180},
+            {"axis_3_endstop_max_angle", 180},
+            {"axis_4_endstop_max_angle", 180},
+            {"axis_5_endstop_max_angle", 180},
+            {"axis_6_endstop_max_angle", 180},
+            {"axis_1_homing_speed", 10.0},
+            {"axis_2_homing_speed", 10.0},
+            {"axis_3_homing_speed", 10.0},
+            {"axis_4_homing_speed", 10.0},
+            {"axis_5_homing_speed", 10.0},
+            {"axis_6_homing_speed", 10.0},
+            {"axis_1_homing_direction", -1},
+            {"axis_2_homing_direction", -1},
+            {"axis_3_homing_direction", -1},
+            {"axis_4_homing_direction", -1},
+            {"axis_5_homing_direction", -1},
+            {"axis_6_homing_direction", -1},
+            {"axis_1_homing_offset", 0.0},
+            {"axis_2_homing_offset", 0.0},
+            {"axis_3_homing_offset", 0.0},
+            {"axis_4_homing_offset", 0.0},
+            {"axis_5_homing_offset", 0.0},
+            {"axis_6_homing_offset", 0.0},
+            {"axis_1_steps_per_rev", 200},
+            {"axis_2_steps_per_rev", 200},
+            {"axis_3_steps_per_rev", 200},
+            {"axis_4_steps_per_rev", 200},
+            {"axis_5_steps_per_rev", 200},
+            {"axis_6_steps_per_rev", 200},
+            {"axis_1_microsteps", 16},
+            {"axis_2_microsteps", 16},
+            {"axis_3_microsteps", 16},
+            {"axis_4_microsteps", 16},
+            {"axis_5_microsteps", 16},
+            {"axis_6_microsteps", 16},
+            {"axis_1_gear_ratio", 1.0},
+            {"axis_2_gear_ratio", 1.0},
+            {"axis_3_gear_ratio", 1.0},
+            {"axis_4_gear_ratio", 1.0},
+            {"axis_5_gear_ratio", 1.0},
+            {"axis_6_gear_ratio", 1.0},
+            {"axis_1_max_current", 1.0},
+            {"axis_2_max_current", 1.0},
+            {"axis_3_max_current", 1.0},
+            {"axis_4_max_current", 1.0},
+            {"axis_5_max_current", 1.0},
+            {"axis_6_max_current", 1.0},
+            {"axis_1_max_motor_temp", 60.0},
+            {"axis_2_max_motor_temp", 60.0},
+            {"axis_3_max_motor_temp", 60.0},
+            {"axis_4_max_motor_temp", 60.0},
+            {"axis_5_max_motor_temp", 60.0},
+            {"axis_6_max_motor_temp", 60.0},
+            {"axis_1_max_load", 100.0},
+            {"axis_2_max_load", 100.0},
+            {"axis_3_max_load", 100.0},
+            {"axis_4_max_load", 100.0},
+            {"axis_5_max_load", 100.0},
+            {"axis_6_max_load", 100.0}
 
         }}
     };
 
     ofstream out(database_path, ios::out | ios::trunc);
     if (!out.is_open()) {
-        print_error("err_writing_json_login");
-        terminal_out.terminal_custom_output("Could not open database path: " + database_path, ansi_color_chart::red);
+        print_error("err_writing_json_login", "database path: " + database_path);
         return false;
     }
 
@@ -306,13 +359,12 @@ bool UserManager::register_user(string user_name, string password) {
     out.close();
 
     if (!write_succeeded || out.fail()) {
-        print_error("err_writing_json_login");
-        terminal_out.terminal_custom_output("Writing failed for database path: " + database_path, ansi_color_chart::red);
+        print_error("err_writing_json_login", "database path: " + database_path);
         return false;
     }
 
-    logger.log_to("[INFO] login register");
-    loaded_user = to_lower(user_name); // saves loaded user and password for later use
+    logger.log_to("[INFO] User registration");
+    loaded_user = to_lower(user_name); // save the loaded user and password for later use
     loaded_password = password;
     return true;
 }
@@ -417,7 +469,75 @@ bool UserManager::login_user(string user_name, string password) {
         presetLoader.load_user_preset(to_lower(user_name), "axis_3_z_ofset"),
         presetLoader.load_user_preset(to_lower(user_name), "axis_4_z_ofset"),
         presetLoader.load_user_preset(to_lower(user_name), "axis_5_z_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_z_ofset")
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_z_ofset"),
+
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_endstop_min_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_endstop_min_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_endstop_min_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_endstop_min_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_endstop_min_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_endstop_min_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_endstop_max_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_endstop_max_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_endstop_max_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_endstop_max_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_endstop_max_angle"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_endstop_max_angle"),
+
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_speed"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_speed"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_speed"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_speed"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_speed"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_speed"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_direction"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_direction"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_direction"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_direction"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_direction"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_direction"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_offset"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_offset"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_offset"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_offset"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_offset"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_offset"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_steps_per_rev"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_steps_per_rev"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_steps_per_rev"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_steps_per_rev"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_steps_per_rev"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_steps_per_rev"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_microsteps"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_microsteps"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_microsteps"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_microsteps"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_microsteps"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_microsteps"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_gear_ratio"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_gear_ratio"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_gear_ratio"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_gear_ratio"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_gear_ratio"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_gear_ratio"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_current"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_current"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_current"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_current"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_current"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_current"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_motor_temp"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_motor_temp"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_motor_temp"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_motor_temp"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_motor_temp"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_motor_temp"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_load"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_load"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_load"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_load"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_load"),
+        presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_load")
     };
 
     return true;
@@ -436,7 +556,7 @@ bool UserManager::delete_user(string user_name, string password) {
     const string database_path = resolve_database_path(db_file);
 
     if (db["users"].erase(user_name_lower) == 0) {
-        logger.log_to("[ERROR] delete usr");
+        logger.log_to("[ERROR] delete user");
         return false;
     }
 
@@ -466,6 +586,6 @@ bool UserManager::delete_user(string user_name, string password) {
     loaded_preset.clear();
     
 
-    logger.log_to("[INFO] Usr del function");
+    logger.log_to("[INFO] User delete function");
     return true;
 }

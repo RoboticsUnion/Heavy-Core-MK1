@@ -11,17 +11,17 @@ class DataPrep {
 
         std::vector<std::string> read_serial_GUI_code_block(); // reads line from serial port complete code block in vector line to line
 
-        bool check_incoming_data_validate(const std::string& raw_incoming_data_per_line); // returns the proofed data input is raw data line
+        bool check_incoming_data_validate(const std::string& raw_incoming_data_per_line); // returns the checked data; the input is a raw data line
 
-        std::vector<std::string> code_save_slot_1; // save slot 1 for a code block only variable should been loaded when you login out of json
+        std::vector<std::string> code_save_slot_1; // save slot 1 for a code block variable only; it should be loaded from JSON when you log in
 
-        std::vector<std::string> code_save_slot_2; // save slot 2 for a code block only variable should been loaded when you login out of json
+        std::vector<std::string> code_save_slot_2; // save slot 2 for a code block variable only; it should be loaded from JSON when you log in
 
-        std::vector<std::string> code_save_slot_3; // save slot 3 for a code block only variable should been loaded when you login out of json
+        std::vector<std::string> code_save_slot_3; // save slot 3 for a code block variable only; it should be loaded from JSON when you log in
 
-        std::vector<std::string> error_return_code_blk; // return variable for existing errors in the code blk
+        std::vector<std::string> error_return_code_blk; // return variable for the errors in the code blk
 
-        int error_count = 0; // variable for the errors that are in the code blk
+        int error_count = 0; // counter for the errors in the code block
 
         std::string error_buffer;
 

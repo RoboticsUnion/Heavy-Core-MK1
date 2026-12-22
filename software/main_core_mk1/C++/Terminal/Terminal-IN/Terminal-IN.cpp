@@ -8,6 +8,19 @@
 #include <string>
 #include <stdexcept>
 #include <windows.h>
+#include "../../Terminal/Login-Register-Presetloading/logging-system/logging-system.hpp"
+
+namespace {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(key) + extra,
+            ansi_color_chart::red
+        );
+        logger.log_to("[ERROR] " + key + extra);
+    }
+}
 
 using namespace std;
 
@@ -35,22 +48,13 @@ int TerminalIN::terminal_read_line_int() {
                 return value;
             }
 
-            terminal.terminal_custom_output(
-                terminal.terminal_error_output("error_only_int"),
-                ansi_color_chart::yellow
-            );
+            print_error("error_only_int");
         }
         catch (const invalid_argument&) {
-            terminal.terminal_custom_output(
-                terminal.terminal_error_output("error_only_int"),
-                ansi_color_chart::yellow
-            );
+            print_error("error_only_int");
         }
         catch (const out_of_range&) {
-            terminal.terminal_custom_output(
-                terminal.terminal_error_output("out_of_range"),
-                ansi_color_chart::yellow
-            );
+            print_error("out_of_range");
         }
 
         terminal.terminal_standard_output();

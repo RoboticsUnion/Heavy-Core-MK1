@@ -8,7 +8,7 @@ class TerminalInterpreter
 {
 private:
     void output(std::string output);
-    //void test(std::list<std::string> arguments); only test sketch
+    //void test(std::list<std::string> arguments); only a test sketch
 public:
     void interpret(std::string input);
 };

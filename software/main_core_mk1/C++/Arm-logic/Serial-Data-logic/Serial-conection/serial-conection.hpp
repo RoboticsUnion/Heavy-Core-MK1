@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include <windows.h> // windows API
+#include <windows.h> // Windows API
 
 class Serial {
     public:
@@ -22,9 +22,9 @@ class Serial {
         
     private:
     
-        static constexpr int standard_baudrate_GUI = 9600; //default baudrate for serial connection
-        static constexpr int standard_baudrate_CON1 = 9600; //default baudrate for serial connection
-        static constexpr int standard_baudrate_CON2 = 9600;//default baudrate for serial connection
+        static constexpr int standard_baudrate_GUI = 9600; //default baud rate for serial connection
+        static constexpr int standard_baudrate_CON1 = 9600; //default baud rate for serial connection
+        static constexpr int standard_baudrate_CON2 = 9600;//default baud rate for serial connection
 
         const std::string standard_PORT_GUI = "COM6"; //default port for serial connection
         const std::string standard_PORT_CON1 = "COM3"; //default port for serial connection

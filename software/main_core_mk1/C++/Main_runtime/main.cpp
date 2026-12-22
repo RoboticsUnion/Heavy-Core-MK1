@@ -15,9 +15,23 @@
 #include "../Arm-logic/Serial-Data-logic/read-serial-con1-2/read-serial-con1-2.hpp"
 #include "../Terminal/Login-Register-Presetloading/preset-manager/preset-manager.hpp"
 
+#include "../Terminal/Terminal-Interpreter/Terminal-Interpreter.hpp"
+
 #include <windows.h>
 
 #pragma comment(lib, "OneCore.lib")
+
+namespace {
+    // Prints the message for an error key from error_list.txt and logs it.
+    void print_error(const std::string& key, const std::string& detail = "") {
+        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
+        terminal_out.terminal_custom_output(
+            terminal_out.terminal_error_output(key) + extra,
+            ansi_color_chart::red
+        );
+        logger.log_to("[ERROR] " + key + extra);
+    }
+}
 
 using namespace std;
 
@@ -38,7 +52,7 @@ int main()
     {
         usr_manager.startup_terminal("Not logged in!");
         terminal_out.terminal_custom_output(
-            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data",
+            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data\n7. Command line",
             ansi_color_chart::white
         );
     }
@@ -46,7 +60,7 @@ int main()
     {
         usr_manager.startup_terminal(usr_manager.loaded_user);
         terminal_out.terminal_custom_output(
-            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data",
+            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data\n7. Command line",
             ansi_color_chart::white
         );
     }
@@ -131,10 +145,7 @@ int main()
 
         if (serial_ports.empty())
         {
-            terminal_out.terminal_custom_output(
-                "No serial ports found.",
-                ansi_color_chart::red
-            );
+            print_error("NO_SERIAL_PORTS");
             continue;
         }
 
@@ -207,10 +218,7 @@ else if (num == 5)
 
     if (serial_ports.empty())
     {
-        terminal_out.terminal_custom_output(
-            "No serial ports found.",
-            ansi_color_chart::red
-        );
+        print_error("NO_SERIAL_PORTS");
 
         continue;
     }
@@ -253,10 +261,7 @@ else if (num == 5)
 
     if (first == string::npos)
     {
-        terminal_out.terminal_custom_output(
-            "Invalid COM port.",
-            ansi_color_chart::red
-        );
+        print_error("INVALID_COM_PORT");
 
         continue;
     }
@@ -268,10 +273,7 @@ else if (num == 5)
 
     if (com.rfind("COM", 0) != 0)
     {
-        terminal_out.terminal_custom_output(
-            "Invalid COM port name. Example: COM3",
-            ansi_color_chart::red
-        );
+        print_error("INVALID_COM_PORT", "Example: COM3");
 
         continue;
     }
@@ -290,10 +292,7 @@ else if (num == 5)
 
     if (baud <= 0)
     {
-        terminal_out.terminal_custom_output(
-            "Invalid baudrate.",
-            ansi_color_chart::red
-        );
+        print_error("INVALID_BAUDRATE");
 
         continue;
     }
@@ -314,10 +313,7 @@ else if (num == 5)
 
     if (status != "Connection was successful!")
     {
-        terminal_out.terminal_custom_output(
-            "Serial connection failed: " + status,
-            ansi_color_chart::red
-        );
+        print_error("SERIAL_CONNECT_FAILED", status);
 
         continue;
     }
@@ -347,10 +343,7 @@ else if (num == 5)
 
     if (code_block.empty())
     {
-        terminal_out.terminal_custom_output(
-            "Received code block is empty!",
-            ansi_color_chart::red
-        );
+        print_error("EMPTY_CODE_BLOCK");
 
         serial.disconnect_serial_GUI();
 
@@ -392,10 +385,7 @@ else if (num == 5)
             string("[ERROR] Decoder exception: ") + error.what()
         );
 
-        terminal_out.terminal_custom_output(
-            "Decoder error: " + string(error.what()),
-            ansi_color_chart::red
-        );
+        print_error("DECODER_EXCEPTION", error.what());
 
         serial.disconnect_serial_GUI();
 
@@ -437,10 +427,7 @@ else if (num == 5)
 
     if (!move_found)
     {
-        terminal_out.terminal_custom_output(
-            "No MOVE commands found in parsed data!",
-            ansi_color_chart::red
-        );
+        print_error("NO_MOVE_COMMANDS");
     }
 
 
@@ -466,7 +453,7 @@ else if (num == 5)
             terminal_out.terminal_custom_output("config changed", ansi_color_chart::green);
             
         } else{
-            terminal_out.terminal_custom_output("err changing config", ansi_color_chart::red);
+            print_error("CONFIG_CHANGE_FAILED");
         }
 
         
@@ -475,12 +462,20 @@ else if (num == 5)
 
 }
 
+    else if (num == 7)
+    {
+        terminal_out.terminal_custom_output("Command line. Type exit to go back.", ansi_color_chart::white);
+        while (true)
+        {
+            terminal_out.terminal_standard_output();
+            const string line = terminal_in.terminal_read_line();
+            if (line == "exit" || !cin) break;
+            terminal_interpret.interpret(line);
+        }
+    }
     else
     {
-        terminal_out.terminal_custom_output(
-            "Invalid menu option.",
-            ansi_color_chart::red
-        );
+        print_error("INVALID_MENU_OPTION");
     }
 
     continue;
