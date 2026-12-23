@@ -41,16 +41,6 @@ namespace {
         return "../Terminal/Login-Register-Presetloading/preset-user.json";
     }
 
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-
     std::string to_lower(std::string text) {
         std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) {
             return std::tolower(c);
@@ -61,11 +51,11 @@ namespace {
  
     bool check_database(const string& user_name, const string& password, const string& db_file, nlohmann::json& db) {
         if (user_name.empty()) {
-            print_error("error_empty_username");
+            terminal_out.print_error("error_empty_username");
             return false;
         }
         if (password.empty()) {
-            print_error("error_empty_password");
+            terminal_out.print_error("error_empty_password");
             return false;
         }
 
@@ -84,7 +74,7 @@ namespace {
                     db = nlohmann::json::parse(contents);
                 }
                 catch (const nlohmann::json::parse_error& e) {
-                    print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
+                    terminal_out.print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
                     return false;
                 }
             }
@@ -96,19 +86,19 @@ namespace {
         logger.log_to("[DEBUG] Contains david: " + db["users"].contains("david"));
 
         if (!db.is_object()) {
-            print_error("err_invalid_json_structure_login", "database path: " + database_path);
+            terminal_out.print_error("err_invalid_json_structure_login", "database path: " + database_path);
             return false;
         }
         if (!db.contains("users")) {
             db["users"] = nlohmann::json::object();
         }
         if (!db["users"].is_object()) {
-            print_error("err_invalid_json_structure_login", "database path: " + database_path);
+            terminal_out.print_error("err_invalid_json_structure_login", "database path: " + database_path);
             return false;
         }
 
         if (!db["users"].contains(user_name_lower)) {
-            print_error("usr_!exist");
+            terminal_out.print_error("usr_!exist");
             return false;
         }
         
@@ -117,14 +107,14 @@ namespace {
         if (!user_data.is_object() ||
             !user_data.contains("password") ||
             !user_data["password"].is_string()) {
-            print_error("err_invalid_json_structure_login");
+            terminal_out.print_error("err_invalid_json_structure_login");
             return false;
         }
 
         std::string password_read = user_data["password"].get<std::string>();
 
         if (password_read != password) {
-            print_error("wrong_pas");
+            terminal_out.print_error("wrong_pas");
             return false;
         }
 
@@ -154,11 +144,11 @@ string UserManager::time() {
 
 bool UserManager::register_user(string user_name, string password) {
     if (user_name.empty()) {
-        print_error("error_empty_username");
+        terminal_out.print_error("error_empty_username");
         return false;
     }
     if (password.empty()) {
-        print_error("error_empty_password");
+        terminal_out.print_error("error_empty_password");
         return false;
     }
 
@@ -178,25 +168,25 @@ bool UserManager::register_user(string user_name, string password) {
                 db = json::parse(contents);
             }
             catch (const json::parse_error& e) {
-                print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
+                terminal_out.print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
                 return false;
             }
         }
     }
 
     if (!db.is_object()) {
-        print_error("err_invalid_json_structure_login", "database path: " + database_path);
+        terminal_out.print_error("err_invalid_json_structure_login", "database path: " + database_path);
         return false;
     }
     if (!db.contains("users")) {
         db["users"] = json::object();
     }
     if (!db["users"].is_object()) {
-        print_error("err_invalid_json_structure_login", "database path: " + database_path);
+        terminal_out.print_error("err_invalid_json_structure_login", "database path: " + database_path);
         return false;
     }
     if (db["users"].contains(user_name_lower)) { // fixed: existing users are not overwritten
-        print_error("usr_exist");
+        terminal_out.print_error("usr_exist");
         return false;
     }
 
@@ -349,7 +339,7 @@ bool UserManager::register_user(string user_name, string password) {
 
     ofstream out(database_path, ios::out | ios::trunc);
     if (!out.is_open()) {
-        print_error("err_writing_json_login", "database path: " + database_path);
+        terminal_out.print_error("err_writing_json_login", "database path: " + database_path);
         return false;
     }
 
@@ -359,13 +349,13 @@ bool UserManager::register_user(string user_name, string password) {
     out.close();
 
     if (!write_succeeded || out.fail()) {
-        print_error("err_writing_json_login", "database path: " + database_path);
+        terminal_out.print_error("err_writing_json_login", "database path: " + database_path);
         return false;
     }
 
     logger.log_to("[INFO] User registration");
-    loaded_user = to_lower(user_name); // save the loaded user and password for later use
-    loaded_password = password;
+
+    usr_manager.login_user(to_lower(user_name), password);
     return true;
 }
 
@@ -381,164 +371,170 @@ bool UserManager::login_user(string user_name, string password) {
 
     logger.log_to("[INFO] Login function");
 
+    config.standard_l1_length = stod(presetLoader.load_user_preset(to_lower(user_name), "standard_l1_lenght"));
+    config.standard_l2_length = stod(presetLoader.load_user_preset(to_lower(user_name), "standard_l2_lenght"));
+    config.standard_l3_length = stod(presetLoader.load_user_preset(to_lower(user_name), "standard_l3_lenght"));
+    config.standard_l4_length = stod(presetLoader.load_user_preset(to_lower(user_name), "standard_l4_lenght"));
+    config.standard_l5_length = stod(presetLoader.load_user_preset(to_lower(user_name), "standard_l5_lenght"));
+    config.standard_l6_length = stod(presetLoader.load_user_preset(to_lower(user_name), "standard_l6_lenght"));
+    config.product = presetLoader.load_user_preset(to_lower(user_name), "product");
+
+    config.axis_1_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_speed"));
+    config.axis_2_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_speed"));
+    config.axis_3_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_speed"));
+    config.axis_4_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_speed"));
+    config.axis_5_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_speed"));
+    config.axis_6_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_speed"));
+
+    config.axis_1_acceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_acceleration"));
+    config.axis_2_acceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_acceleration"));
+    config.axis_3_acceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_acceleration"));
+    config.axis_4_acceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_acceleration"));
+    config.axis_5_acceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_acceleration"));
+    config.axis_6_acceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_acceleration"));
+
+    config.axis_1_deceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_deceleration"));
+    config.axis_2_deceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_deceleration"));
+    config.axis_3_deceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_deceleration"));
+    config.axis_4_deceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_deceleration"));
+    config.axis_5_deceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_deceleration"));
+    config.axis_6_deceleration = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_deceleration"));
+
+    config.axis_1_max_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_speed"));
+    config.axis_2_max_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_speed"));
+    config.axis_3_max_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_speed"));
+    config.axis_4_max_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_speed"));
+    config.axis_5_max_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_speed"));
+    config.axis_6_max_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_speed"));
+
+    config.axis_1_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_min_angle"));
+    config.axis_2_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_min_angle"));
+    config.axis_3_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_min_angle"));
+    config.axis_4_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_min_angle"));
+    config.axis_5_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_min_angle"));
+    config.axis_6_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_min_angle"));
+
+    config.axis_1_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_angle"));
+    config.axis_2_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_angle"));
+    config.axis_3_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_angle"));
+    config.axis_4_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_angle"));
+    config.axis_5_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_angle"));
+    config.axis_6_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_angle"));
+
+    config.axis_1_delta_istr_max = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_ΔISTR_max"));
+    config.axis_2_delta_istr_max = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_ΔISTR_max"));
+    config.axis_3_delta_istr_max = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_ΔISTR_max"));
+    config.axis_4_delta_istr_max = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_ΔISTR_max"));
+    config.axis_5_delta_istr_max = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_ΔISTR_max"));
+    config.axis_6_delta_istr_max = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_ΔISTR_max"));
+
+    config.axis_1_delta_istr_min = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_ΔISTR_min"));
+    config.axis_2_delta_istr_min = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_ΔISTR_min"));
+    config.axis_3_delta_istr_min = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_ΔISTR_min"));
+    config.axis_4_delta_istr_min = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_ΔISTR_min"));
+    config.axis_5_delta_istr_min = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_ΔISTR_min"));
+    config.axis_6_delta_istr_min = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_ΔISTR_min"));
+
+    config.axis_1_x_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_x_ofset"));
+    config.axis_2_x_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_x_ofset"));
+    config.axis_3_x_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_x_ofset"));
+    config.axis_4_x_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_x_ofset"));
+    config.axis_5_x_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_x_ofset"));
+    config.axis_6_x_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_x_ofset"));
+
+    config.axis_1_y_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_y_ofset"));
+    config.axis_2_y_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_y_ofset"));
+    config.axis_3_y_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_y_ofset"));
+    config.axis_4_y_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_y_ofset"));
+    config.axis_5_y_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_y_ofset"));
+    config.axis_6_y_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_y_ofset"));
+
+    config.axis_1_z_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_z_ofset"));
+    config.axis_2_z_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_z_ofset"));
+    config.axis_3_z_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_z_ofset"));
+    config.axis_4_z_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_z_ofset"));
+    config.axis_5_z_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_z_ofset"));
+    config.axis_6_z_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_z_ofset"));
+
+    config.axis_1_endstop_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_endstop_min_angle"));
+    config.axis_2_endstop_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_endstop_min_angle"));
+    config.axis_3_endstop_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_endstop_min_angle"));
+    config.axis_4_endstop_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_endstop_min_angle"));
+    config.axis_5_endstop_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_endstop_min_angle"));
+    config.axis_6_endstop_min_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_endstop_min_angle"));
+
+    config.axis_1_endstop_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_endstop_max_angle"));
+    config.axis_2_endstop_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_endstop_max_angle"));
+    config.axis_3_endstop_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_endstop_max_angle"));
+    config.axis_4_endstop_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_endstop_max_angle"));
+    config.axis_5_endstop_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_endstop_max_angle"));
+    config.axis_6_endstop_max_angle = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_endstop_max_angle"));
+
+    config.axis_1_homing_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_speed"));
+    config.axis_2_homing_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_speed"));
+    config.axis_3_homing_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_speed"));
+    config.axis_4_homing_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_speed"));
+    config.axis_5_homing_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_speed"));
+    config.axis_6_homing_speed = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_speed"));
+
+    config.axis_1_homing_direction = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_direction"));
+    config.axis_2_homing_direction = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_direction"));
+    config.axis_3_homing_direction = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_direction"));
+    config.axis_4_homing_direction = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_direction"));
+    config.axis_5_homing_direction = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_direction"));
+    config.axis_6_homing_direction = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_direction"));
+
+    config.axis_1_homing_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_offset"));
+    config.axis_2_homing_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_offset"));
+    config.axis_3_homing_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_offset"));
+    config.axis_4_homing_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_offset"));
+    config.axis_5_homing_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_offset"));
+    config.axis_6_homing_offset = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_offset"));
+
+    config.axis_1_steps_per_rev = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_steps_per_rev"));
+    config.axis_2_steps_per_rev = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_steps_per_rev"));
+    config.axis_3_steps_per_rev = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_steps_per_rev"));
+    config.axis_4_steps_per_rev = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_steps_per_rev"));
+    config.axis_5_steps_per_rev = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_steps_per_rev"));
+    config.axis_6_steps_per_rev = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_steps_per_rev"));
+
+    config.axis_1_microsteps = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_microsteps"));
+    config.axis_2_microsteps = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_microsteps"));
+    config.axis_3_microsteps = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_microsteps"));
+    config.axis_4_microsteps = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_microsteps"));
+    config.axis_5_microsteps = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_microsteps"));
+    config.axis_6_microsteps = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_microsteps"));
+
+    config.axis_1_gear_ratio = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_gear_ratio"));
+    config.axis_2_gear_ratio = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_gear_ratio"));
+    config.axis_3_gear_ratio = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_gear_ratio"));
+    config.axis_4_gear_ratio = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_gear_ratio"));
+    config.axis_5_gear_ratio = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_gear_ratio"));
+    config.axis_6_gear_ratio = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_gear_ratio"));
+
+    config.axis_1_max_current = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_current"));
+    config.axis_2_max_current = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_current"));
+    config.axis_3_max_current = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_current"));
+    config.axis_4_max_current = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_current"));
+    config.axis_5_max_current = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_current"));
+    config.axis_6_max_current = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_current"));
+
+    config.axis_1_max_motor_temp = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_motor_temp"));
+    config.axis_2_max_motor_temp = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_motor_temp"));
+    config.axis_3_max_motor_temp = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_motor_temp"));
+    config.axis_4_max_motor_temp = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_motor_temp"));
+    config.axis_5_max_motor_temp = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_motor_temp"));
+    config.axis_6_max_motor_temp = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_motor_temp"));
+
+    config.axis_1_max_load = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_load"));
+    config.axis_2_max_load = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_load"));
+    config.axis_3_max_load = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_load"));
+    config.axis_4_max_load = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_load"));
+    config.axis_5_max_load = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_load"));
+    config.axis_6_max_load = stod(presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_load"));
+
     loaded_user = to_lower(user_name);
     loaded_password = password;
-
-
-    loaded_preset = {
-        presetLoader.load_user_preset(to_lower(user_name), "standard_l1_lenght"),
-        presetLoader.load_user_preset(to_lower(user_name), "standard_l2_lenght"),
-        presetLoader.load_user_preset(to_lower(user_name), "standard_l3_lenght"),
-        presetLoader.load_user_preset(to_lower(user_name), "standard_l4_lenght"),
-        presetLoader.load_user_preset(to_lower(user_name), "standard_l5_lenght"),
-        presetLoader.load_user_preset(to_lower(user_name), "standard_l6_lenght"),
-        presetLoader.load_user_preset(to_lower(user_name), "product"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_speed"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_acceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_acceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_acceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_acceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_acceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_acceleration"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_deceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_deceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_deceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_deceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_deceleration"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_deceleration"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_speed"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_min_angle"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_angle"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_ΔISTR_max"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_ΔISTR_max"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_ΔISTR_max"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_ΔISTR_max"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_ΔISTR_max"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_ΔISTR_max"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_ΔISTR_min"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_ΔISTR_min"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_ΔISTR_min"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_ΔISTR_min"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_ΔISTR_min"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_ΔISTR_min"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_x_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_x_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_x_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_x_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_x_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_x_ofset"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_y_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_y_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_y_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_y_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_y_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_y_ofset"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_z_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_z_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_z_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_z_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_z_ofset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_z_ofset"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_endstop_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_endstop_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_endstop_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_endstop_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_endstop_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_endstop_min_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_endstop_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_endstop_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_endstop_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_endstop_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_endstop_max_angle"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_endstop_max_angle"),
-
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_speed"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_direction"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_direction"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_direction"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_direction"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_direction"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_direction"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_homing_offset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_homing_offset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_homing_offset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_homing_offset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_homing_offset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_homing_offset"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_steps_per_rev"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_steps_per_rev"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_steps_per_rev"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_steps_per_rev"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_steps_per_rev"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_steps_per_rev"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_microsteps"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_microsteps"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_microsteps"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_microsteps"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_microsteps"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_microsteps"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_gear_ratio"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_gear_ratio"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_gear_ratio"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_gear_ratio"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_gear_ratio"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_gear_ratio"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_current"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_current"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_current"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_current"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_current"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_current"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_motor_temp"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_motor_temp"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_motor_temp"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_motor_temp"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_motor_temp"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_motor_temp"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_1_max_load"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_2_max_load"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_3_max_load"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_4_max_load"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_5_max_load"),
-        presetLoader.load_user_preset(to_lower(user_name), "axis_6_max_load")
-    };
 
     return true;
 
@@ -563,7 +559,7 @@ bool UserManager::delete_user(string user_name, string password) {
     ofstream file(database_path, ios::binary | ios::trunc);
 
     if (!file.is_open()) {
-        print_error("err_writing_json_login");
+        terminal_out.print_error("err_writing_json_login");
         logger.log_to("[ERROR] err_writing_json_login");
         return false;
     }
@@ -575,15 +571,15 @@ bool UserManager::delete_user(string user_name, string password) {
     file.close();
 
     if (!write_succeeded || file.fail()) {
-        print_error("err_writing_json_login");
+        terminal_out.print_error("err_writing_json_login");
         logger.log_to("[ERROR] err_writing_json_login");
         return false;
     }
 
     //Clear and log out current user after deletion
-    string loaded_user = "";
-    string loaded_password = "";
-    loaded_preset.clear();
+    loaded_user = "";
+    loaded_password = "";
+    config = axis_config{}; // clear config
     
 
     logger.log_to("[INFO] User delete function");

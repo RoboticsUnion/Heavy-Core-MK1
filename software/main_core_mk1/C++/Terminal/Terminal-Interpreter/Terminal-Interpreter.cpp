@@ -21,12 +21,6 @@ TerminalInterpreter terminal_interpret;
 // PART 1: HELPERS (the same for every command)
 // ============================================================
 namespace {
-    void print_error(const string& key, const string& detail = "") {
-        const string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(terminal_out.terminal_error_output(key) + extra, ansi_color_chart::red);
-        logger.log_to("[ERROR] " + key + extra);
-    }
-
     // "sudo serial connect" -> {"sudo", "serial", "connect"}
     vector<string> split_words(const string& input) {
         istringstream stream(input);
@@ -39,12 +33,12 @@ namespace {
     // Asks for the password EVERY time.
     bool check_sudo() {
         if (usr_manager.loaded_user.empty()) {
-            print_error("SUDO_NOT_LOGGED_IN");
+            terminal_out.print_error("SUDO_NOT_LOGGED_IN");
             return false;
         }
         terminal_out.terminal_custom_output("[sudo] password for " + usr_manager.loaded_user + ":", ansi_color_chart::yellow);
         if (terminal_in.terminal_read_password() != usr_manager.loaded_password) {
-            print_error("SUDO_WRONG_PASSWORD");
+            terminal_out.print_error("SUDO_WRONG_PASSWORD");
             return false;
         }
         return true;
@@ -62,7 +56,7 @@ namespace {
         for (char& letter : target) letter = static_cast<char>(toupper(static_cast<unsigned char>(letter)));
 
         if (args.size() > 1 || (target != "" && target != "GUI" && target != "CON1" && target != "CON2")) {
-            print_error("UNKNOWN_SHELL_COMMAND", "usage: sudo serial connect [GUI|CON1|CON2]");
+            terminal_out.print_error("UNKNOWN_SHELL_COMMAND", "usage: sudo serial connect [GUI|CON1|CON2]");
             return;
         }
 
@@ -77,7 +71,7 @@ namespace {
                 if (!qf.fast_conection()) return;
             }
             catch (const exception&) {
-                print_error("INVALID_BAUDRATE");
+                terminal_out.print_error("INVALID_BAUDRATE");
                 return;
             }
         }
@@ -102,7 +96,7 @@ namespace {
 
     void cmd_clock(const vector<string>& args) { // there are no args ?
         if (!args.empty()) {
-            print_error("UNKNOWN_SHELL_COMMAND", "usage: clock");
+            terminal_out.print_error("UNKNOWN_SHELL_COMMAND", "usage: clock");
             return;
         }
         terminal_out.terminal_custom_output(usr_manager.time(), ansi_color_chart::white);
@@ -113,7 +107,7 @@ namespace {
         for (char& letter : target) letter = static_cast<char>(toupper(static_cast<unsigned char>(letter)));
 
         if (args.size() > 1 || (target != "" && target != "GUI" && target != "CON1" && target != "CON2")) {
-            print_error("UNKNOWN_SHELL_COMMAND", "usage: sudo serial connect [GUI|CON1|CON2]");
+            terminal_out.print_error("UNKNOWN_SHELL_COMMAND", "usage: sudo serial connect [GUI|CON1|CON2]");
             return;
         }
 
@@ -181,7 +175,7 @@ void TerminalInterpreter::interpret(string input) {
 
         if (command.needs_sudo) {
             if (!sudo) {
-                print_error("SUDO_REQUIRED");
+                terminal_out.print_error("SUDO_REQUIRED");
                 return;
             }
             if (!check_sudo()) return;
@@ -192,5 +186,5 @@ void TerminalInterpreter::interpret(string input) {
         return;
     }
 
-    print_error("UNKNOWN_SHELL_COMMAND", input);
+    terminal_out.print_error("UNKNOWN_SHELL_COMMAND", input);
 }

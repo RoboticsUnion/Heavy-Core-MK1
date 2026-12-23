@@ -21,18 +21,6 @@
 #include <iterator>
 #include <variant>
 
-namespace {
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-}
-
 
 using namespace std;
 
@@ -61,7 +49,7 @@ namespace{
         vector<string> tokens = split(line);
 
         if (tokens.empty()) {
-            print_error("tk_empty");
+            terminal_out.print_error("tk_empty");
             return monostate{};
         }
 
@@ -232,7 +220,7 @@ namespace{
             // Unknown command or incorrect argument count
             logger.log_to("[DialogiXMOVE] Invalid command or argument count");
 
-            print_error("DiXM_ER_!cm");
+            terminal_out.print_error("DiXM_ER_!cm");
 
             return monostate{};
 
@@ -240,14 +228,14 @@ namespace{
         catch (const invalid_argument& error) {
             logger.log_to(string("[DialogiXMOVE] Invalid argument: ") + error.what());
 
-            print_error("DiXM_ER_!cm");
+            terminal_out.print_error("DiXM_ER_!cm");
 
             return monostate{};
         }
         catch (const out_of_range& error) {
             logger.log_to(string("[DialogiXMOVE] Value out of range: ") + error.what());
 
-            print_error("DiXM_ER_!cm");
+            terminal_out.print_error("DiXM_ER_!cm");
 
             return monostate{};
         }
@@ -289,7 +277,7 @@ vector<DeCode::CommandResult> DeCode::DeCode_code_line(string code_line) { // fu
         else if (holds_alternative<DeCode::ROUND>(result))
             active_functions.rnd.push_back(get<DeCode::ROUND>(result));
         else{
-            print_error("DECODE_ER_holds_alternative");
+            terminal_out.print_error("DECODE_ER_holds_alternative");
         }
 
     }

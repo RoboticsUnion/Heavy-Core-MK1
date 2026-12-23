@@ -41,16 +41,6 @@ namespace {
         return "../Terminal/Login-Register-Presetloading/preset-user.json";
     }
 
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-
     std::string to_lower(std::string text) {
         std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) {
             return std::tolower(c);
@@ -61,7 +51,7 @@ namespace {
 }
 
 string PresetLoader::load_user_preset(std::string user, std::string preset_name) {
-    logger.log_to("[INFO] Load user preset function");
+    logger.log_to("[INFO] Load user preset function load: " + preset_name + " for user: " + user);
     json db;
     const string database_path = resolve_database_path(db_file);
     std::ifstream file(database_path, std::ios::binary);
@@ -72,7 +62,7 @@ string PresetLoader::load_user_preset(std::string user, std::string preset_name)
             db = json::parse(contents);
         }
         catch (const json::parse_error& e) {
-            print_error("err_reading_json_preset");
+            terminal_out.print_error("err_reading_json_preset");
             return "";
         }
     }
@@ -83,7 +73,6 @@ string PresetLoader::load_user_preset(std::string user, std::string preset_name)
 
         if (presets_json.contains(preset_name)) {
             logger.log_to("[INFO] Preset loaded");
-            
             
             if (presets_json[preset_name].is_string()) {
                 return presets_json[preset_name].get<std::string>();
@@ -102,7 +91,7 @@ bool PresetLoader::change_user_preset(std::string user, std::string preset_name,
     const std::string database_path = resolve_database_path(db_file);
     std::ifstream file(database_path, std::ios::binary);
     if (!file.is_open()) {
-        print_error("err_reading_json_preset");
+        terminal_out.print_error("err_reading_json_preset");
         logger.log_to("[INFO] Failed to open database file");
         return false;
     }
@@ -113,7 +102,7 @@ bool PresetLoader::change_user_preset(std::string user, std::string preset_name,
         db = json::parse(contents);
     }
     catch (const json::parse_error& e) {
-        print_error("err_reading_json_preset");
+        terminal_out.print_error("err_reading_json_preset");
         logger.log_to("[INFO] Failed to parse JSON");
         return false;
     }
@@ -136,7 +125,7 @@ bool PresetLoader::change_user_preset(std::string user, std::string preset_name,
 
         std::ofstream out(database_path, std::ios::out | std::ios::trunc);
         if (!out.is_open()) {
-            print_error("err_writing_json_preset");
+            terminal_out.print_error("err_writing_json_preset");
             logger.log_to("[INFO] Failed to open database file for writing");
             return false;
         }
@@ -147,7 +136,7 @@ bool PresetLoader::change_user_preset(std::string user, std::string preset_name,
         out.close();
 
         if (!write_succeeded || out.fail()) {
-            print_error("err_writing_json_preset");
+            terminal_out.print_error("err_writing_json_preset");
             logger.log_to("[INFO] Failed to write to database file");
             return false;
         }

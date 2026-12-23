@@ -23,16 +23,6 @@ using namespace std;
 
 namespace  {
 
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-
     // Remove one complete line from the buffered serial data.
     bool extract_line(string& current_line, string& line) {
         
@@ -62,7 +52,7 @@ namespace  {
         if (!success) {
             DWORD error = GetLastError();
             logger.log_to("[ERROR]" + to_string(error));
-            print_error("!READING_CON1_2");
+            terminal_out.print_error("!READING_CON1_2");
             return;
         }
 
@@ -92,7 +82,7 @@ namespace  {
             );
 
             if (!success) {
-                print_error("!READING_CON1_2_HANDLE");
+                terminal_out.print_error("!READING_CON1_2_HANDLE");
                 return "";
             }
         } while (line.empty());
@@ -124,7 +114,7 @@ namespace  {
                 if(!success){
                     DWORD error = GetLastError();
                     logger.log_to("[ERROR] " + to_string(error));
-                    print_error("!READING_CON1_2_HANDLE");
+                    terminal_out.print_error("!READING_CON1_2_HANDLE");
                     return {};
                 }
                 incoming_data_handler(success, bytesRead, buffer, data_rd_b.current_line);
@@ -157,7 +147,7 @@ namespace  {
             if(!success) {
                 DWORD error = GetLastError();
                 logger.log_to("[ERROR] " + to_string(error));
-                print_error("!READING_CON1_2_HANDLE");
+                terminal_out.print_error("!READING_CON1_2_HANDLE");
                 return {};
             }
             incoming_data_handler(success, bytesRead, buffer, data_rd_b.current_line);

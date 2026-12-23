@@ -10,18 +10,6 @@
 #include <windows.h>
 #include "../../Terminal/Login-Register-Presetloading/logging-system/logging-system.hpp"
 
-namespace {
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-}
-
 using namespace std;
 
 string TerminalIN::terminal_read_line() {
@@ -48,13 +36,13 @@ int TerminalIN::terminal_read_line_int() {
                 return value;
             }
 
-            print_error("error_only_int");
+            terminal_out.print_error("error_only_int");
         }
         catch (const invalid_argument&) {
-            print_error("error_only_int");
+            terminal_out.print_error("error_only_int");
         }
         catch (const out_of_range&) {
-            print_error("out_of_range");
+            terminal_out.print_error("out_of_range");
         }
 
         terminal.terminal_standard_output();

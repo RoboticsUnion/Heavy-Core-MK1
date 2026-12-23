@@ -18,21 +18,12 @@
 #include "../../Terminal/Terminal-IN/Terminal-IN.hpp"
 #include "../ansi_color_chart/ansi_color_chart.hpp"
 
+
 boot_up_axis1_6 bua1_6;
 
 using namespace std;
 
 namespace {
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-
     // - New function: checks ONE line, for example
     // - "Axis1:CON:OK,Temp:OK,Load:OK,stepper:OK,encoder:OK,ISC:OK"
     bool check_axis(string line, int number) {
@@ -45,7 +36,7 @@ namespace {
         // - 1. Does the line start with the correct axis number?
         if (line.find(axis + ":") != 0) {
             logger.log_to("[ERROR] " + axis + ": wrong line: " + line);
-            print_error("HW_BAD_LINE", axis + ": " + line);
+            terminal_out.print_error("HW_BAD_LINE", axis + ": " + line);
             return false;
         }
 
@@ -62,7 +53,7 @@ namespace {
 
             if (!nc && !err) {
                 logger.log_to("[ERROR] " + axis + ": " + name + " is missing or invalid");
-                print_error("HW_PART_INVALID", axis + " " + name);
+                terminal_out.print_error("HW_PART_INVALID", axis + " " + name);
                 ok = false;
                 continue;
             }
@@ -71,10 +62,10 @@ namespace {
             logger.log_to("[WARNING] " + axis + ": " + name + " is not OK");
 
             if (name != "Temp" && name != "Load") {
-                print_error("HW_PART_NOT_OK", axis + " " + name);
+                terminal_out.print_error("HW_PART_NOT_OK", axis + " " + name);
                 ok = false;   // - important part, so this is an error
             } else {
-                terminal_out.terminal_custom_output(axis + ": " + name + " is not OK", ansi_color_chart::yellow);
+                terminal_out.print_warning("warning_HW_part_not_ok", axis + " " + name);
             }
         }
 
@@ -86,27 +77,27 @@ bool boot_up_axis1_6::boot_axis() {
     // Discovery phase
     // Send PING command to the axis and wait for response
     if (data_send.send_data_back_CON1("CCS") == false) {   // Check controller status
-        print_error("CCS_CHECK_FAILED");
+        terminal_out.print_error("CCS_CHECK_FAILED");
         return false;
     }
     string response = data_rd_b.read_data_back_line_CON1(); // get response
 
     if (response == "CCS_FAILED") {
-        print_error("CCS_CHECK_FAILED");
+        terminal_out.print_error("CCS_CHECK_FAILED");
         logger.log_to("[ERROR] Controller Status: FAILED");
         return false;
     } else if (response == "CCS_OK") {
         terminal_out.terminal_custom_output("Controller Status: OK", ansi_color_chart::green); // - removed "+ response"
         logger.log_to("Controller Status: OK");
     } else {
-        print_error("CCS_CHECK_FAILED_UNKNOWN");
+        terminal_out.print_error("CCS_CHECK_FAILED_UNKNOWN");
         logger.log_to("[ERROR] Controller Status: UNKNOWN RESPONSE");
         return false;
     }
 
     // Axis discovery and configuration phase
     if (data_send.send_data_back_CON1("HW_CHECK") == false) {   // Check hardware status
-        print_error("HW_CHECK_FAILED");
+        terminal_out.print_error("HW_CHECK_FAILED");
         return false;
     }
 
@@ -123,7 +114,7 @@ bool boot_up_axis1_6::boot_axis() {
 
     // - The switch was replaced: there must be exactly 6 lines
     if (hw_data.size() != 6) {
-        print_error("HW_CHECK_FAILED_AXIS_COUNT", "expected 6 axes, got " + to_string(hw_data.size()));
+        terminal_out.print_error("HW_CHECK_FAILED_AXIS_COUNT", "expected 6 axes, got " + to_string(hw_data.size()));
         return false;
     }
 
@@ -143,7 +134,7 @@ bool boot_up_axis1_6::boot_axis() {
     }
 
     if (!all_ok) {
-        print_error("HW_CHECK_FAILED_CRITICAL");
+        terminal_out.print_error("HW_CHECK_FAILED_CRITICAL");
         return false;
     }
 

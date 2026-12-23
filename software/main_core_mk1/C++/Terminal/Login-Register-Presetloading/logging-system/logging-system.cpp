@@ -10,17 +10,6 @@ Logging logger;
 
 using namespace std;
 
-namespace{
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-    }
-}
-
 
 string Logging::log_to(string contents)
 {
@@ -29,7 +18,7 @@ string Logging::log_to(string contents)
     ofstream output_file(log_txt_path, ios::app);
 
     if (!output_file.is_open()) {
-        print_error("!log_open");
+        terminal_out.print_error("!log_open", "", false);
         return "ERROR: Could not open log file.";
     }
 
@@ -40,7 +29,7 @@ string Logging::log_to(string contents)
     output_file << log_final << '\n';
 
     if (!output_file.good()) {
-        print_error("!write_log");
+        terminal_out.print_error("!write_log", "", false);
         return "ERROR: Could not write to log file.";
     }
 
@@ -50,7 +39,7 @@ string Logging::log_to(string contents)
 bool Logging::clear_log() {
     std::ofstream file(log_txt_path, std::ios::out | std::ios::trunc);
     if (!file.is_open()) {
-        print_error("!log_open_del");
+        terminal_out.print_error("!log_open_del", "", false);
         return false;
     }
     file.close();
