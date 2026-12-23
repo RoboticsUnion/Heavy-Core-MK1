@@ -18,6 +18,7 @@
 #include "../../Terminal/Terminal-IN/Terminal-IN.hpp"
 #include "../ansi_color_chart/ansi_color_chart.hpp"
 
+
 boot_up_axis1_6 bua1_6;
 
 using namespace std;

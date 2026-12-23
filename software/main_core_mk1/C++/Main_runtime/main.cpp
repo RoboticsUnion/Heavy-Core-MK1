@@ -429,26 +429,7 @@ else if (num == 5)
         "Serial connection closed.",
         ansi_color_chart::green
     );
-} else if (num == 6){
-    terminal_out.terminal_custom_output(usr_manager.time(), ansi_color_chart::white);
-    if(usr_manager.login_user(usr_manager.loaded_user, usr_manager.loaded_password) == true){
-        
-        for (const auto& item : usr_manager.loaded_preset) {
-            terminal_out.terminal_custom_output(item, ansi_color_chart::green);
-        }
-
-        if(prset_loader.change_user_preset("rbu-main", "product", "HC-MK1") == true){
-            terminal_out.terminal_custom_output("config changed", ansi_color_chart::green);
-            
-        } else{
-            terminal_out.print_error("CONFIG_CHANGE_FAILED");
-        }
-
-        
-    }
-    terminal_out.terminal_custom_output(usr_manager.time(), ansi_color_chart::green);
-
-}
+} 
 
     else if (num == 7)
     {

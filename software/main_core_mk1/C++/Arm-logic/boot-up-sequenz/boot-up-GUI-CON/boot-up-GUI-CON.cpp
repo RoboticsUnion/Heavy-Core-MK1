@@ -18,7 +18,7 @@ bool boot_up_GUI::boot_GUI() {
     terminal_out.terminal_custom_output("Booting GUI, please wait...", ansi_color_chart::white);
 
     if(serial.check_serial_GUI() == false){
-        // only a warning should be printed
+        terminal_out.print_warning("warning_GUI_ser_disc");
         return false;
     }
 

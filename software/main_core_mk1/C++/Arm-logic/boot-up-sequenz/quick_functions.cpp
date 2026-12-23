@@ -21,6 +21,12 @@ using namespace std;
 bool quick_functions::fast_boot() {
     terminal_out.terminal_custom_output("Starting fast boot sequence...", ansi_color_chart::white);
 
+    if(serial.check_serial_available() != vector<string>{"GUI-OK", "CON1-OK", "CON2-OK"}) {
+        terminal_out.print_error("SERIAL_PORTS_DISCONNECTED");
+        logger.log_to("[ERROR] Fast boot: FAILED - Not all serial ports are connected");
+        return false;
+    }
+
     if (!buG.boot_GUI()) {
         logger.log_to("[ERROR] GUI Boot: FAILED");
         terminal_out.print_error("GUI_BOOT_ERR");

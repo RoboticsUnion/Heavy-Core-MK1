@@ -16,7 +16,7 @@ class Serial {
         bool check_serial_CON1();
         bool check_serial_CON2();
         
-        vector<string> check_serial_available();
+        std::vector<std::string> check_serial_available();
         
         std::vector<std::string> search_for_serial_ports(); // searches for available serial ports on the system and returns a vector of strings containing the names of the available ports
 

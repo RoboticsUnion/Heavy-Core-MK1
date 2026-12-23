@@ -51,7 +51,7 @@ namespace {
 }
 
 string PresetLoader::load_user_preset(std::string user, std::string preset_name) {
-    logger.log_to("[INFO] Load user preset function");
+    logger.log_to("[INFO] Load user preset function load: " + preset_name + " for user: " + user);
     json db;
     const string database_path = resolve_database_path(db_file);
     std::ifstream file(database_path, std::ios::binary);
@@ -73,7 +73,6 @@ string PresetLoader::load_user_preset(std::string user, std::string preset_name)
 
         if (presets_json.contains(preset_name)) {
             logger.log_to("[INFO] Preset loaded");
-            
             
             if (presets_json[preset_name].is_string()) {
                 return presets_json[preset_name].get<std::string>();

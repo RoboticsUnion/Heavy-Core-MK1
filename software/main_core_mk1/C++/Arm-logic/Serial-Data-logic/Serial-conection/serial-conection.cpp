@@ -266,9 +266,9 @@ vector<string> Serial::check_serial_available() {
     terminal_out.terminal_custom_output("Checking connection status for Serial GUI, CON1, and CON2", ansi_color_chart::bright_blue);
 
     // Erst alle einzeln aufrufen, damit wirklich jeder Port geprüft wird
-    bool gui_ok  = check_serial_GUI();
-    bool con1_ok = check_serial_CON1();
-    bool con2_ok = check_serial_CON2();
+    bool gui_ok  = serial.check_serial_GUI();
+    bool con1_ok = serial.check_serial_CON1();
+    bool con2_ok = serial.check_serial_CON2();
 
     if (gui_ok && con1_ok && con2_ok) {
         terminal_out.terminal_custom_output("All serial ports are connected", ansi_color_chart::green);
