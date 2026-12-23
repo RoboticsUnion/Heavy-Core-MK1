@@ -7,7 +7,7 @@ private:
 
 public:
     bool boot_axis();
-    bool homing_axis();
+    bool homing_axis(int axis);
 
     std::string hw_info_axis1;
     std::string hw_info_axis2;
