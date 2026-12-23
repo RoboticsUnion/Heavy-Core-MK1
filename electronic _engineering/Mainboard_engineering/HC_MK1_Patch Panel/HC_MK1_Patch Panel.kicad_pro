@@ -522,6 +522,10 @@
       {
         "netclass": "High_Current",
         "pattern": "*J17*"
+      },
+      {
+        "netclass": "High_Current",
+        "pattern": "*J11*"
       }
     ]
   },
