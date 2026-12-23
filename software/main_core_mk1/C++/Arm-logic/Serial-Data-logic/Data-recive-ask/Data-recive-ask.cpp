@@ -22,21 +22,9 @@ using namespace std;
 #include <regex>
 #include <string>
 
-namespace {
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-}
-
 bool DataReciveAsk::read_sensor_data(int sensor_id) {
     if (sensor_id < 1) {
-        print_error("DataReciveAsk_Invalid_sensor_ID");
+        terminal_out.print_error("DataReciveAsk_Invalid_sensor_ID");
         logger.log_to("[ERROR] DataReciveAsk: Invalid sensor ID.");
         return false;
     }
@@ -45,7 +33,7 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
 
     if (sensor_id <= 7) {
         if (!data_send.send_data_back_CON1(request)) {
-            print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
+            terminal_out.print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
             logger.log_to("[ERROR] DataReciveAsk: Failed to send request to sensor " + std::to_string(sensor_id));
             return false;
         }
@@ -54,7 +42,7 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
 
     } else {
         if (!data_send.send_data_back_CON2(request)) {
-            print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
+            terminal_out.print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
             logger.log_to("[ERROR] DataReciveAsk: Failed to send request to sensor " + std::to_string(sensor_id));
             return false;
         }
@@ -78,7 +66,7 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
 
         // An empty line indicates a read error or a failed read.
         if (line.empty()) {
-            print_error("DataReciveAsk_Failed_to_read_data_from_sensor");
+            terminal_out.print_error("DataReciveAsk_Failed_to_read_data_from_sensor");
             logger.log_to("[ERROR] DataReciveAsk: Failed to read data from sensor " + std::to_string(sensor_id));
             return false;
         }
@@ -87,7 +75,7 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
 
         // Ignore lines that do not match the expected response format.
         if (!std::regex_match(line, match, response_pattern)) {
-            print_error("DataReciveAsk_Invalid_response_format_from_sensor");
+            terminal_out.print_error("DataReciveAsk_Invalid_response_format_from_sensor");
             logger.log_to("[ERROR] DataReciveAsk: Invalid response format from sensor " + std::to_string(sensor_id));
             continue;
         }
@@ -97,7 +85,7 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
 
             // Ignore valid responses belonging to a different sensor.
             if (received_id != sensor_id) {
-                print_error("DataReciveAsk_Unexpected_sensor_ID_in_response");
+                terminal_out.print_error("DataReciveAsk_Unexpected_sensor_ID_in_response");
                 logger.log_to("[ERROR] DataReciveAsk: Unexpected sensor ID in response.");
                 continue;
             }
@@ -106,7 +94,7 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
 
             // Reject invalid floating-point values.
             if (!std::isfinite(value)) {
-                print_error("DataReciveAsk_Invalid_temperature_value_from_sensor");
+                terminal_out.print_error("DataReciveAsk_Invalid_temperature_value_from_sensor");
                 logger.log_to("[ERROR] DataReciveAsk: Invalid temperature value from sensor " + std::to_string(sensor_id));
                 return false;
             }
@@ -121,12 +109,12 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
                 case 6: motor1_temp_value_a5 = value; break;
                 case 7: motor1_temp_value_a6 = value; break;
                 case 8: chamber_temp1 = value; break;
-                case 9: chamber_temp2 = value; break;
-                case 10: chamber_temp3 = value; break;
+                case 9: chamber_pres = value; break;
+                case 10: chamber_humid = value; break;
 
                 // Store sensor IDs above 7 in the map.
                 default:
-                    print_error("DataReciveAsk_Invalid_sensor_ID");
+                    terminal_out.print_error("DataReciveAsk_Invalid_sensor_ID");
                     logger.log_to("[ERROR] DataReciveAsk: Sensor ID " + std::to_string(sensor_id) + " is not supported.");
                     break;
             }
@@ -143,13 +131,13 @@ bool DataReciveAsk::read_all_sensor_data() {
     terminal_out.terminal_custom_output("reading sensor data...", ansi_color_chart::white);
     const std::string request = "data_get_all";
     if (!data_send.send_data_back_CON1(request)) {
-        print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
+        terminal_out.print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
         logger.log_to("[ERROR] DataReciveAsk: Failed to send request to sensor 1");
         return false;
     }
     vector<string> vector_data_Con1 = data_rd_b.read_data_back_blk_CON1();
     if (!data_send.send_data_back_CON2(request)) {
-        print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
+        terminal_out.print_error("DataReciveAsk_Failed_to_send_request_to_sensor");
         logger.log_to("[ERROR] DataReciveAsk: Failed to send request to sensor 2");
         return false;
     }
@@ -163,8 +151,8 @@ bool DataReciveAsk::read_all_sensor_data() {
     motor1_temp_value_a5 = stod(vector_data_Con1[5]);
     motor1_temp_value_a6 = stod(vector_data_Con1[6]);
     chamber_temp1 = stod(vector_data_CON2[0]);
-    chamber_temp2 = stod(vector_data_CON2[1]);
-    chamber_temp3 = stod(vector_data_CON2[2]);
+    chamber_pres = stod(vector_data_CON2[1]);
+    chamber_humid = stod(vector_data_CON2[2]);
 
     return true;
 }

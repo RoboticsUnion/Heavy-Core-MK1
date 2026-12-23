@@ -28,12 +28,6 @@ error_reading_setting_CON2 - Failed to retrieve or read the serial communication
 
 error_set_conection_atributs_CON2 - Failed to configure the serial communication parameters for Controller 2 (CON2). The requested settings may be invalid or unsupported by the connected device. Verify the baud rate, data bits, parity, and stop bits before retrying.
 
-warning_GUI_ser_disc - The serial connection to the GUI interface is currently inactive or has not been established. Check the USB connection, verify the selected COM port, and establish a connection before attempting serial communication.
-
-warning_CON1_ser_disc - The serial connection to Controller 1 (CON1) is currently inactive or has not been established. Controller 1 cannot receive commands or transmit data until communication has been restored. Check the USB connection and verify the selected COM port.
-
-warning_CON2_ser_disc - The serial connection to Controller 2 (CON2) is currently inactive or has not been established. Chamber communication is unavailable until the connection has been restored. Check the USB connection and verify the selected COM port.
-
 err_writing_json_login - Failed to save user data to the JSON database. The file may be inaccessible, locked by another application, or located at an invalid path. Verify the file permissions, check whether the database is open in another program, and ensure that the target directory exists before retrying.
 
 error_empty_username - Username cannot be empty. Please enter a valid username before continuing.

@@ -11,18 +11,6 @@ using namespace std;
 
 boot_up_GUI buG;
 
-namespace{
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-}
-
 // Boot up the GUI and Arduino, sends zero values
 
 bool boot_up_GUI::boot_GUI() {
@@ -35,13 +23,13 @@ bool boot_up_GUI::boot_GUI() {
     }
 
     if (!data_send.send_data_back_GUI(version_GUI)) {
-        print_error("GUI_BOOT_ERR");
+        terminal_out.print_error("GUI_BOOT_ERR");
         logger.log_to("[ERROR] GUI Boot: FAILED - GUI version could not be sent");
         return false;
     }
 
     if (!data_send.send_data_back_GUI(version_robot_firmware)) {
-        print_error("GUI_BOOT_ERR");
+        terminal_out.print_error("GUI_BOOT_ERR");
         logger.log_to("[ERROR] GUI Boot: FAILED - Robot firmware version could not be sent");
         return false;
     }
@@ -62,7 +50,7 @@ bool boot_up_GUI::boot_GUI() {
 
     for (const char* line : dummy_data) {
         if (!data_send.send_data_back_GUI(line)) {
-            print_error("GUI_BOOT_ERR");
+            terminal_out.print_error("GUI_BOOT_ERR");
             // line enthält schon das \n, die Meldung zeigt also genau die fehlgeschlagene Zeile
             logger.log_to(std::string("[ERROR] GUI Boot: FAILED - Dummy data could not be sent: ") + line);
             return false;

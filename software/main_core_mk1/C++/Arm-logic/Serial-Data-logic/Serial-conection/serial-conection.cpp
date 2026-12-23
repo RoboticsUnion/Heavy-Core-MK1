@@ -16,18 +16,6 @@
 #pragma comment(lib, "Advapi32.lib")
 #include "../../../Terminal/Login-Register-Presetloading/logging-system/logging-system.hpp"
 
-namespace {
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-}
-
 using namespace std;
 
 Serial serial;
@@ -53,7 +41,7 @@ string Serial::serial_conect_GUI(string PORT_GUI, int baudrate_GUI) {
     // if the handle value is invalid, the system reports it
     if (hSerial == INVALID_HANDLE_VALUE) {
         
-        print_error("error_opening_port_GUI");
+        terminal_out.print_error("error_opening_port_GUI");
         return "error_opening_port_GUI";
     }
     // create a DCB for configuring the baud rate
@@ -63,7 +51,7 @@ string Serial::serial_conect_GUI(string PORT_GUI, int baudrate_GUI) {
     if (!GetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
-        print_error("error_reading_setting_GUI");
+        terminal_out.print_error("error_reading_setting_GUI");
         return "error_reading_setting_GUI";
     }
     // configure the DCB
@@ -75,7 +63,7 @@ string Serial::serial_conect_GUI(string PORT_GUI, int baudrate_GUI) {
     if (!SetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
-        print_error("error_set_conection_atributs_GUI");
+        terminal_out.print_error("error_set_conection_atributs_GUI");
         return "error_set_conection_atributs_GUI";
     }
     // timeout configuration
@@ -124,7 +112,7 @@ string Serial::serial_conect_CON1(string PORT_CON1, int baudrate_CON1) {
     // if the handle value is invalid, the system reports it
     if (hSerial == INVALID_HANDLE_VALUE) {
         
-        print_error("error_opening_port_CON1");
+        terminal_out.print_error("error_opening_port_CON1");
         return "error_opening_port_CON1";
     }
     // create a DCB for configuring the baud rate
@@ -134,7 +122,7 @@ string Serial::serial_conect_CON1(string PORT_CON1, int baudrate_CON1) {
     if (!GetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
-        print_error("error_reading_setting_CON1");
+        terminal_out.print_error("error_reading_setting_CON1");
         return "error_reading_setting_CON1";
     }
     // configure the DCB
@@ -146,7 +134,7 @@ string Serial::serial_conect_CON1(string PORT_CON1, int baudrate_CON1) {
     if (!SetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
-        print_error("error_set_conection_atributs_CON1");
+        terminal_out.print_error("error_set_conection_atributs_CON1");
         return "error_set_conection_atributs_CON1";
     }
     // timeout configuration
@@ -195,7 +183,7 @@ string Serial::serial_conect_CON2(string PORT_CON2, int baudrate_CON2) {
     // if the handle value is invalid, the system reports it
     if (hSerial == INVALID_HANDLE_VALUE) {
         
-        print_error("error_opening_port_CON2");
+        terminal_out.print_error("error_opening_port_CON2");
         return "error_opening_port_CON2";
     }
     // create a DCB for configuring the baud rate
@@ -205,7 +193,7 @@ string Serial::serial_conect_CON2(string PORT_CON2, int baudrate_CON2) {
     if (!GetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
-        print_error("error_reading_setting_CON2");
+        terminal_out.print_error("error_reading_setting_CON2");
         return "error_reading_setting_CON2";
     }
     // configure the DCB
@@ -217,7 +205,7 @@ string Serial::serial_conect_CON2(string PORT_CON2, int baudrate_CON2) {
     if (!SetCommState(hSerial, &dcbSerialParams)) {
         CloseHandle(hSerial);
         
-        print_error("error_set_conection_atributs_CON2");
+        terminal_out.print_error("error_set_conection_atributs_CON2");
         return "error_set_conection_atributs_CON2";
     }
     // timeout configuration
@@ -258,7 +246,7 @@ bool Serial::check_port(HANDLE& handle, const char* warning) {
         CloseHandle(handle);
         handle = INVALID_HANDLE_VALUE;
     }
-    print_error(warning);
+    terminal_out.print_warning(warning);
     return false;
 }
 
@@ -285,7 +273,7 @@ vector<string> Serial::check_serial_available() {
     if (gui_ok && con1_ok && con2_ok) {
         terminal_out.terminal_custom_output("All serial ports are connected", ansi_color_chart::green);
     } else {
-        print_error("SERIAL_PORTS_DISCONNECTED");
+        terminal_out.print_error("SERIAL_PORTS_DISCONNECTED");
     }
 
     return {

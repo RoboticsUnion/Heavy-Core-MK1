@@ -41,16 +41,6 @@ namespace {
         return "../Terminal/Login-Register-Presetloading/preset-user.json";
     }
 
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-
     std::string to_lower(std::string text) {
         std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) {
             return std::tolower(c);
@@ -61,11 +51,11 @@ namespace {
  
     bool check_database(const string& user_name, const string& password, const string& db_file, nlohmann::json& db) {
         if (user_name.empty()) {
-            print_error("error_empty_username");
+            terminal_out.print_error("error_empty_username");
             return false;
         }
         if (password.empty()) {
-            print_error("error_empty_password");
+            terminal_out.print_error("error_empty_password");
             return false;
         }
 
@@ -84,7 +74,7 @@ namespace {
                     db = nlohmann::json::parse(contents);
                 }
                 catch (const nlohmann::json::parse_error& e) {
-                    print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
+                    terminal_out.print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
                     return false;
                 }
             }
@@ -96,19 +86,19 @@ namespace {
         logger.log_to("[DEBUG] Contains david: " + db["users"].contains("david"));
 
         if (!db.is_object()) {
-            print_error("err_invalid_json_structure_login", "database path: " + database_path);
+            terminal_out.print_error("err_invalid_json_structure_login", "database path: " + database_path);
             return false;
         }
         if (!db.contains("users")) {
             db["users"] = nlohmann::json::object();
         }
         if (!db["users"].is_object()) {
-            print_error("err_invalid_json_structure_login", "database path: " + database_path);
+            terminal_out.print_error("err_invalid_json_structure_login", "database path: " + database_path);
             return false;
         }
 
         if (!db["users"].contains(user_name_lower)) {
-            print_error("usr_!exist");
+            terminal_out.print_error("usr_!exist");
             return false;
         }
         
@@ -117,14 +107,14 @@ namespace {
         if (!user_data.is_object() ||
             !user_data.contains("password") ||
             !user_data["password"].is_string()) {
-            print_error("err_invalid_json_structure_login");
+            terminal_out.print_error("err_invalid_json_structure_login");
             return false;
         }
 
         std::string password_read = user_data["password"].get<std::string>();
 
         if (password_read != password) {
-            print_error("wrong_pas");
+            terminal_out.print_error("wrong_pas");
             return false;
         }
 
@@ -154,11 +144,11 @@ string UserManager::time() {
 
 bool UserManager::register_user(string user_name, string password) {
     if (user_name.empty()) {
-        print_error("error_empty_username");
+        terminal_out.print_error("error_empty_username");
         return false;
     }
     if (password.empty()) {
-        print_error("error_empty_password");
+        terminal_out.print_error("error_empty_password");
         return false;
     }
 
@@ -178,25 +168,25 @@ bool UserManager::register_user(string user_name, string password) {
                 db = json::parse(contents);
             }
             catch (const json::parse_error& e) {
-                print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
+                terminal_out.print_error("err_reading_json_login", std::string(e.what()) + ", database path: " + database_path);
                 return false;
             }
         }
     }
 
     if (!db.is_object()) {
-        print_error("err_invalid_json_structure_login", "database path: " + database_path);
+        terminal_out.print_error("err_invalid_json_structure_login", "database path: " + database_path);
         return false;
     }
     if (!db.contains("users")) {
         db["users"] = json::object();
     }
     if (!db["users"].is_object()) {
-        print_error("err_invalid_json_structure_login", "database path: " + database_path);
+        terminal_out.print_error("err_invalid_json_structure_login", "database path: " + database_path);
         return false;
     }
     if (db["users"].contains(user_name_lower)) { // fixed: existing users are not overwritten
-        print_error("usr_exist");
+        terminal_out.print_error("usr_exist");
         return false;
     }
 
@@ -349,7 +339,7 @@ bool UserManager::register_user(string user_name, string password) {
 
     ofstream out(database_path, ios::out | ios::trunc);
     if (!out.is_open()) {
-        print_error("err_writing_json_login", "database path: " + database_path);
+        terminal_out.print_error("err_writing_json_login", "database path: " + database_path);
         return false;
     }
 
@@ -359,7 +349,7 @@ bool UserManager::register_user(string user_name, string password) {
     out.close();
 
     if (!write_succeeded || out.fail()) {
-        print_error("err_writing_json_login", "database path: " + database_path);
+        terminal_out.print_error("err_writing_json_login", "database path: " + database_path);
         return false;
     }
 
@@ -563,7 +553,7 @@ bool UserManager::delete_user(string user_name, string password) {
     ofstream file(database_path, ios::binary | ios::trunc);
 
     if (!file.is_open()) {
-        print_error("err_writing_json_login");
+        terminal_out.print_error("err_writing_json_login");
         logger.log_to("[ERROR] err_writing_json_login");
         return false;
     }
@@ -575,7 +565,7 @@ bool UserManager::delete_user(string user_name, string password) {
     file.close();
 
     if (!write_succeeded || file.fail()) {
-        print_error("err_writing_json_login");
+        terminal_out.print_error("err_writing_json_login");
         logger.log_to("[ERROR] err_writing_json_login");
         return false;
     }

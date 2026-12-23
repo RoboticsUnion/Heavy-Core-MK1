@@ -21,18 +21,6 @@
 
 #pragma comment(lib, "OneCore.lib")
 
-namespace {
-    // Prints the message for an error key from error_list.txt and logs it.
-    void print_error(const std::string& key, const std::string& detail = "") {
-        const std::string extra = detail.empty() ? "" : " (" + detail + ")";
-        terminal_out.terminal_custom_output(
-            terminal_out.terminal_error_output(key) + extra,
-            ansi_color_chart::red
-        );
-        logger.log_to("[ERROR] " + key + extra);
-    }
-}
-
 using namespace std;
 
 
@@ -145,7 +133,7 @@ int main()
 
         if (serial_ports.empty())
         {
-            print_error("NO_SERIAL_PORTS");
+            terminal_out.print_error("NO_SERIAL_PORTS");
             continue;
         }
 
@@ -218,7 +206,7 @@ else if (num == 5)
 
     if (serial_ports.empty())
     {
-        print_error("NO_SERIAL_PORTS");
+        terminal_out.print_error("NO_SERIAL_PORTS");
 
         continue;
     }
@@ -261,7 +249,7 @@ else if (num == 5)
 
     if (first == string::npos)
     {
-        print_error("INVALID_COM_PORT");
+        terminal_out.print_error("INVALID_COM_PORT");
 
         continue;
     }
@@ -273,7 +261,7 @@ else if (num == 5)
 
     if (com.rfind("COM", 0) != 0)
     {
-        print_error("INVALID_COM_PORT", "Example: COM3");
+        terminal_out.print_error("INVALID_COM_PORT", "Example: COM3");
 
         continue;
     }
@@ -292,7 +280,7 @@ else if (num == 5)
 
     if (baud <= 0)
     {
-        print_error("INVALID_BAUDRATE");
+        terminal_out.print_error("INVALID_BAUDRATE");
 
         continue;
     }
@@ -313,7 +301,7 @@ else if (num == 5)
 
     if (status != "Connection was successful!")
     {
-        print_error("SERIAL_CONNECT_FAILED", status);
+        terminal_out.print_error("SERIAL_CONNECT_FAILED", status);
 
         continue;
     }
@@ -343,7 +331,7 @@ else if (num == 5)
 
     if (code_block.empty())
     {
-        print_error("EMPTY_CODE_BLOCK");
+        terminal_out.print_error("EMPTY_CODE_BLOCK");
 
         serial.disconnect_serial_GUI();
 
@@ -385,7 +373,7 @@ else if (num == 5)
             string("[ERROR] Decoder exception: ") + error.what()
         );
 
-        print_error("DECODER_EXCEPTION", error.what());
+        terminal_out.print_error("DECODER_EXCEPTION", error.what());
 
         serial.disconnect_serial_GUI();
 
@@ -427,7 +415,7 @@ else if (num == 5)
 
     if (!move_found)
     {
-        print_error("NO_MOVE_COMMANDS");
+        terminal_out.print_error("NO_MOVE_COMMANDS");
     }
 
 
@@ -453,7 +441,7 @@ else if (num == 5)
             terminal_out.terminal_custom_output("config changed", ansi_color_chart::green);
             
         } else{
-            print_error("CONFIG_CHANGE_FAILED");
+            terminal_out.print_error("CONFIG_CHANGE_FAILED");
         }
 
         
@@ -475,7 +463,7 @@ else if (num == 5)
     }
     else
     {
-        print_error("INVALID_MENU_OPTION");
+        terminal_out.print_error("INVALID_MENU_OPTION");
     }
 
     continue;
