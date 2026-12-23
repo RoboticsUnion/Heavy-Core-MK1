@@ -5,6 +5,7 @@
 #include "../../Terminal/Terminal-OUT/Terminal-OUT.hpp"
 #include "../../Terminal/Terminal-IN/Terminal-IN.hpp"
 #include "../ansi_color_chart/ansi_color_chart.hpp"
+#include "../Arm-logic/Serial-Data-logic/Serial-conection/serial-conection.hpp"
 
 using namespace std;
 
@@ -27,6 +28,11 @@ namespace{
 bool boot_up_GUI::boot_GUI() {
     logger.log_to("[DEBUG] GUI Booting ...");
     terminal_out.terminal_custom_output("Booting GUI, please wait...", ansi_color_chart::white);
+
+    if(serial.check_serial_GUI() == false){
+        // only a warning should be printed
+        return false;
+    }
 
     if (!data_send.send_data_back_GUI(version_GUI)) {
         print_error("GUI_BOOT_ERR");

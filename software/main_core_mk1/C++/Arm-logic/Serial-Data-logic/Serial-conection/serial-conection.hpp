@@ -11,9 +11,13 @@ class Serial {
         void disconnect_serial_CON1(); // disconnects from the serial CON1 port
         std::string serial_conect_CON2(std::string PORT_CON2, int baudrate_CON2); // connects to the serial CON2 port with the specified baudrate and returns a string indicating the status of the connection
         void disconnect_serial_CON2(); // disconnects from the serial CON2 port
-        
-        std::vector<std::string> check_serial_available(std::string PORT_GUI, int baudrate_GUI, std::string PORT_CON1, int baudrate_CON1, std::string PORT_CON2, int baudrate_CON2); // checks the availability of the serial GUI, CON1, and CON2 ports and returns a vector of strings indicating the status of each port
 
+        bool check_serial_GUI();
+        bool check_serial_CON1();
+        bool check_serial_CON2();
+        
+        vector<string> check_serial_available();
+        
         std::vector<std::string> search_for_serial_ports(); // searches for available serial ports on the system and returns a vector of strings containing the names of the available ports
 
         HANDLE m_hSerialGUI = INVALID_HANDLE_VALUE; // Handle for the serial port connection
@@ -21,6 +25,8 @@ class Serial {
         HANDLE m_hSerialCON2 = INVALID_HANDLE_VALUE; // Handle for the serial port connection
         
     private:
+
+        bool check_port(HANDLE& handle, const char* warning);
     
         static constexpr int standard_baudrate_GUI = 9600; //default baud rate for serial connection
         static constexpr int standard_baudrate_CON1 = 9600; //default baud rate for serial connection
