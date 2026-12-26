@@ -1,1 +1,82 @@
-[23-12-2026 16:29:47] [INFO] Startup terminal function
+[26-12-2026 01:16:45] [INFO] Startup terminal function
+[26-12-2026 01:16:51] [DEBUG] Starting fast connection sequence...
+[26-12-2026 01:16:51] [DEBUG] SERIAL- COM6 | Arduino
+[26-12-2026 01:16:51] [DEBUG] SERIAL- COM3 | Standard COM
+[26-12-2026 01:16:58] [DEBUG] GUI Port: COM3, Baudrate: 115200#
+[26-12-2026 01:17:04] [DEBUG] CON1 Port: C, Baudrate: 
+[26-12-2026 01:17:05] [DEBUG] CON2 Port: , Baudrate: 
+[26-12-2026 01:17:05] [DEBUG] GUI connection successful!
+[26-12-2026 01:17:05] [ERROR] Function menu: invalid stoi argument
+[26-12-2026 01:17:06] [DEBUG] Starting fast disconnection sequence...
+[26-12-2026 01:17:06] [DEBUG] All serial connections disconnected.
+[26-12-2026 01:17:08] [DEBUG] Starting fast connection sequence...
+[26-12-2026 01:17:08] [DEBUG] SERIAL- COM6 | Arduino
+[26-12-2026 01:17:08] [DEBUG] SERIAL- COM3 | Standard COM
+[26-12-2026 01:17:12] [DEBUG] GUI Port: COM3, Baudrate: 115200
+[26-12-2026 01:17:19] [DEBUG] CON1 Port: COM6, Baudrate: 9600
+[26-12-2026 01:17:19] [DEBUG] CON2 Port: , Baudrate: 
+[26-12-2026 01:17:19] [DEBUG] GUI connection successful!
+[26-12-2026 01:17:19] [ERROR] error_opening_port_CON1
+[26-12-2026 01:17:21] [ERROR] SERIAL_CONNECT_FAILED (CON1)
+[26-12-2026 01:17:22] [DEBUG] CON1 connection failed!
+[26-12-2026 01:17:25] Waiting for Serial BEGINN
+[26-12-2026 01:18:24] [DEBUG] Received 75 serial bytes
+[26-12-2026 01:18:24] Serial BEGIN
+[26-12-2026 01:18:24] Reading code block... waiting for END
+[26-12-2026 01:18:24] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[26-12-2026 01:18:24] [DEBUG] Added code-block line: MOVE 40 40 20 0 0 0
+[26-12-2026 01:18:24] [DEBUG] Added code-block line: MOVE 60 60 20 0 0 0
+[26-12-2026 01:18:24] Serial END
+[26-12-2026 01:18:35] Validating: MOVE 20 20 20 0 0 0
+[26-12-2026 01:18:35] Validating: MOVE 40 40 20 0 0 0
+[26-12-2026 01:18:35] Validating: MOVE 60 60 20 0 0 0
+[26-12-2026 01:18:35] Saved code block to slot 1
+[26-12-2026 01:18:35] Parser function
+[26-12-2026 01:18:35] [DEBUG] split function
+[26-12-2026 01:18:35] [DialogiXMOVE] MOVE-Command
+[26-12-2026 01:18:35] Parser function
+[26-12-2026 01:18:35] [DEBUG] split function
+[26-12-2026 01:18:35] [DialogiXMOVE] MOVE-Command
+[26-12-2026 01:18:35] Parser function
+[26-12-2026 01:18:35] [DEBUG] split function
+[26-12-2026 01:18:35] [DialogiXMOVE] MOVE-Command
+[26-12-2026 01:18:35] IK_prep: Loaded command block with 3 commands.
+[26-12-2026 01:18:50] [DEBUG] Starting fast disconnection sequence...
+[26-12-2026 01:18:50] [DEBUG] All serial connections disconnected.
+[26-12-2026 01:18:54] [DEBUG] Starting fast connection sequence...
+[26-12-2026 01:18:54] [DEBUG] SERIAL- COM6 | Arduino
+[26-12-2026 01:18:54] [DEBUG] SERIAL- COM3 | Standard COM
+[26-12-2026 01:19:01] [DEBUG] GUI Port: COM3, Baudrate: 115200
+[26-12-2026 01:19:05] [DEBUG] CON1 Port: COM6, Baudrate: 9600
+[26-12-2026 01:19:07] [DEBUG] CON2 Port: , Baudrate: 
+[26-12-2026 01:19:07] [DEBUG] GUI connection successful!
+[26-12-2026 01:19:07] [DEBUG] CON1 connection successful!
+[26-12-2026 01:19:07] [ERROR] Function menu: invalid stoi argument
+[26-12-2026 01:19:13] Waiting for Serial BEGINN
+[26-12-2026 01:19:19] [DEBUG] Received 75 serial bytes
+[26-12-2026 01:19:19] Serial BEGIN
+[26-12-2026 01:19:19] Reading code block... waiting for END
+[26-12-2026 01:19:19] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[26-12-2026 01:19:19] [DEBUG] Added code-block line: MOVE 40 40 20 0 0 0
+[26-12-2026 01:19:19] [DEBUG] Added code-block line: MOVE 60 60 20 0 0 0
+[26-12-2026 01:19:19] Serial END
+[26-12-2026 01:19:25] Validating: MOVE 20 20 20 0 0 0
+[26-12-2026 01:19:25] Validating: MOVE 40 40 20 0 0 0
+[26-12-2026 01:19:25] Validating: MOVE 60 60 20 0 0 0
+[26-12-2026 01:19:25] Saved code block to slot 2
+[26-12-2026 01:19:25] Parser function
+[26-12-2026 01:19:25] [DEBUG] split function
+[26-12-2026 01:19:25] [DialogiXMOVE] MOVE-Command
+[26-12-2026 01:19:25] Parser function
+[26-12-2026 01:19:25] [DEBUG] split function
+[26-12-2026 01:19:25] [DialogiXMOVE] MOVE-Command
+[26-12-2026 01:19:25] Parser function
+[26-12-2026 01:19:25] [DEBUG] split function
+[26-12-2026 01:19:25] [DialogiXMOVE] MOVE-Command
+[26-12-2026 01:19:25] IK_prep: Loaded command block with 3 commands.
+[26-12-2026 01:19:28] [DEBUG]5
+[26-12-2026 01:19:28] [DEBUG] Controler ERR
+[26-12-2026 01:19:28] [ERROR] ik_calc: Controller meldet ERR bei: MOVE 45.000000 157.080475 30.237479 0.000000 172.682046 -45.000000
+[26-12-2026 01:19:28] IK_prep: Block aborted.
+[26-12-2026 01:20:24] [DEBUG] Starting fast disconnection sequence...
+[26-12-2026 01:20:24] [DEBUG] All serial connections disconnected.

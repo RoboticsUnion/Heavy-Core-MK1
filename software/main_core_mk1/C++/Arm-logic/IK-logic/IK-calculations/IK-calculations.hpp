@@ -1,12 +1,8 @@
 #pragma once
-#include "IK-prep/IK-prep.hpp"
+#include <string>
 
-class IK_calk{
-
-public:
-
-private:
-    
-
-};
-extern IK_calk ik_calk;
+namespace ik_calc {
+    // Sendet eine Zeile an CON1 und wartet auf "OK".
+    // false = Schreibfehler, "ERR" oder keine Antwort.
+    bool send(const std::string& content);
+}

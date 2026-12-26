@@ -12,6 +12,8 @@ class data_read_back {
 
         std::string current_line = ""; //current line of data that is being read from the serial port
 
+        void clear_CON1();
+
 
     private:
         

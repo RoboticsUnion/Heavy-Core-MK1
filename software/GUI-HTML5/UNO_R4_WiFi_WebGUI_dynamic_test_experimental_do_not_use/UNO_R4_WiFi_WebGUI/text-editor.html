@@ -186,7 +186,7 @@ CHAMBER READ - CONTROLER TEMP</code></article>
 
                     // Text in Byte-Array umwandeln und senden
                     const normalizedProgram = gcodeText.replace(/\r\n?/g, "\n").replace(/\n+$/, "");
-                    const daten = textEncoder.encode(`BEGINN\n${normalizedProgram}\nEND\n`);
+                    const daten = textEncoder.encode(`${normalizedProgram}\n`);
                     await writer.write(daten);
 
 

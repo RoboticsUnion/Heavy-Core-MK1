@@ -17,6 +17,12 @@
 
 #include "../Terminal/Terminal-Interpreter/Terminal-Interpreter.hpp"
 
+#include "../Arm-logic/boot-up-sequenz/quick_functions.hpp"
+#include "../Arm-logic/boot-up-sequenz/boot-up-Chamber-CON/boot-up-Chamber-CON.hpp"
+#include "../Arm-logic/boot-up-sequenz/boot-up-GUI-CON/boot-up-GUI-CON.hpp"
+#include "../Arm-logic/boot-up-sequenz/boot-up-Main-CON/boot_axis1-6/boot-axis1-6.hpp"
+#include "../Arm-logic/IK-logic/IK-prep/IK-prep.hpp"
+
 #include <windows.h>
 
 #pragma comment(lib, "OneCore.lib")
@@ -31,6 +37,178 @@ UserManager usr_manager;
 
 bool run = true;
 
+// ============================================================
+// ALL FUNCTIONS MENU (menu option 6)
+// ============================================================
+static void say(const string& text, const string& color = ansi_color_chart::white)
+{
+    terminal_out.terminal_custom_output(text, color);
+}
+
+static string ask(const string& question)
+{
+    say(question);
+    return terminal_in.terminal_read_line();
+}
+
+static void result(bool ok)
+{
+    say(ok ? "Result: OK" : "Result: FAILED", ok ? ansi_color_chart::green : ansi_color_chart::red);
+}
+
+static void show_lines(const vector<string>& lines)
+{
+    if (lines.empty()) say("(empty)", ansi_color_chart::yellow);
+    for (const string& line : lines) say(line);
+}
+
+// Reading from a closed port would only fail, so check first.
+static bool is_open(HANDLE handle, const string& name)
+{
+    if (handle != INVALID_HANDLE_VALUE) return true;
+    say(name + " is not connected. Use option 1 first.", ansi_color_chart::yellow);
+    return false;
+}
+
+static void all_functions_menu()
+{
+    while (true)
+    {
+        say("\nAll functions:\n"
+            " --- Connection ---\n"
+            " 1. Connect all (GUI, CON1, CON2)\n"
+            " 2. Disconnect all\n"
+            " 3. Connection status\n"
+            " --- Boot ---\n"
+            "10. Fast boot\n"
+            "11. Boot GUI\n"
+            "12. Boot chamber controller\n"
+            "13. Boot axis 1-6\n"
+            "14. Homing one axis\n"
+            " --- Serial data ---\n"
+            "20. Send to GUI\n"
+            "21. Send to CON1\n"
+            "22. Send to CON2\n"
+            "23. Read line from CON1\n"
+            "24. Read line from CON2\n"
+            "25. Read block from CON1\n"
+            "26. Read block from CON2\n"
+            "27. Read line from GUI\n"
+            " --- Code ---\n"
+            "30. Validate code line\n"
+            "31. Decode code line\n"
+            "32. IK test run (receive code block from GUI)\n"
+            "33. Show saved code blocks\n"
+            " --- User ---\n"
+            "40. Load preset\n"
+            "41. Change preset\n"
+            "42. Show time\n"
+            " 0. Back");
+
+        say("Function:");
+        const int choice = terminal_in.terminal_read_line_int();
+        if (choice == 0 || !cin) return;
+
+        try
+        {
+            switch (choice)
+            {
+            case 1: result(qf.fast_conection()); break;
+            case 2: result(qf.fast_disconection()); break;
+            case 3:
+                say(string("GUI:  ") + (serial.m_hSerialGUI != INVALID_HANDLE_VALUE ? "open" : "closed"));
+                say(string("CON1: ") + (serial.m_hSerialCON1 != INVALID_HANDLE_VALUE ? "open" : "closed"));
+                say(string("CON2: ") + (serial.m_hSerialCON2 != INVALID_HANDLE_VALUE ? "open" : "closed"));
+                break;
+
+            case 10: result(qf.fast_boot()); break;
+            case 11: result(buG.boot_GUI()); break;
+            case 12: result(buC.boot_Chamber_CON()); break;
+            case 13:
+                if (is_open(serial.m_hSerialCON1, "CON1")) result(bua1_6.boot_axis());
+                break;
+            case 14:
+            {
+                say("Axis (1-6):");
+                const int axis = terminal_in.terminal_read_line_int();
+                if (axis < 1 || axis > 6) say("Invalid axis.", ansi_color_chart::red);
+                else result(bua1_6.homing_axis(axis));
+                break;
+            }
+
+            case 20: result(data_send.send_data_back_GUI(ask("Text:") + "\n")); break;
+            case 21: result(data_send.send_data_back_CON1(ask("Text:") + "\n")); break;
+            case 22: result(data_send.send_data_back_CON2(ask("Text:") + "\n")); break;
+            case 23:
+                if (is_open(serial.m_hSerialCON1, "CON1")) say(data_rd_b.read_data_back_line_CON1());
+                break;
+            case 24:
+                if (is_open(serial.m_hSerialCON2, "CON2")) say(data_rd_b.read_data_back_line_CON2());
+                break;
+            case 25:
+                if (is_open(serial.m_hSerialCON1, "CON1")) show_lines(data_rd_b.read_data_back_blk_CON1());
+                break;
+            case 26:
+                if (is_open(serial.m_hSerialCON2, "CON2")) show_lines(data_rd_b.read_data_back_blk_CON2());
+                break;
+            case 27:
+                if (is_open(serial.m_hSerialGUI, "GUI")) say(data_prep.read_serial_GUI_per_line());
+                break;
+
+            case 30: result(data_prep.check_incoming_data_validate(ask("Code line:"))); break;
+            case 31:
+            {
+                const auto parsed = de_code.DeCode_code_line(ask("Code line:"));
+                say("Parsed commands: " + to_string(parsed.size()), ansi_color_chart::yellow);
+                break;
+            }
+            case 32:
+            {
+                if (!is_open(serial.m_hSerialGUI, "GUI")) break;
+
+                const vector<string> block = data_prep.read_serial_GUI_code_block();
+                IK_prep ik;
+                ik.load_block(de_code.DeCode_code_blk(block));
+
+                if (!is_open(serial.m_hSerialCON1, "CON1")) break;
+                if (ik.run()) say("IK run finished.", ansi_color_chart::green);
+                break;
+            }
+            case 33:
+                say("Slot 1:", ansi_color_chart::yellow); show_lines(data_prep.code_save_slot_1);
+                say("Slot 2:", ansi_color_chart::yellow); show_lines(data_prep.code_save_slot_2);
+                say("Slot 3:", ansi_color_chart::yellow); show_lines(data_prep.code_save_slot_3);
+                break;
+
+            case 40:
+            case 41:
+            {
+                if (usr_manager.loaded_user.empty())
+                {
+                    say("Please login first.", ansi_color_chart::yellow);
+                    break;
+                }
+                const string name = ask("Preset name:");
+                if (choice == 40)
+                    say(usr_manager.presetLoader.load_user_preset(usr_manager.loaded_user, name));
+                else
+                    result(usr_manager.presetLoader.change_user_preset(usr_manager.loaded_user, name, ask("New value:")));
+                break;
+            }
+            case 42: say(usr_manager.time()); break;
+
+            default: terminal_out.print_error("INVALID_MENU_OPTION"); break;
+            }
+        }
+        catch (const exception& error)
+        {
+            // e.g. a baud rate or value that is not a number
+            logger.log_to(string("[ERROR] Function menu: ") + error.what());
+            say(string("Error: ") + error.what(), ansi_color_chart::red);
+        }
+    }
+}
+
 int main()
 {   
    while (true){
@@ -40,7 +218,7 @@ int main()
     {
         usr_manager.startup_terminal("Not logged in!");
         terminal_out.terminal_custom_output(
-            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data\n7. Command line",
+            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data\n6. All functions\n7. Command line",
             ansi_color_chart::white
         );
     }
@@ -48,7 +226,7 @@ int main()
     {
         usr_manager.startup_terminal(usr_manager.loaded_user);
         terminal_out.terminal_custom_output(
-            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data\n7. Command line",
+            "Menu options:\n1. Register\n2. Login\n3. Delete user\n4. Serial connection test\n5. Serial connection test with GUI data\n6. All functions\n7. Command line",
             ansi_color_chart::white
         );
     }
@@ -431,6 +609,10 @@ else if (num == 5)
     );
 } 
 
+    else if (num == 6)
+    {
+        all_functions_menu();
+    }
     else if (num == 7)
     {
         terminal_out.terminal_custom_output("Command line. Type exit to go back.", ansi_color_chart::white);

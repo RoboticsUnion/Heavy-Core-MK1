@@ -6,6 +6,8 @@
 #include "../../Terminal/Terminal-IN/Terminal-IN.hpp"
 #include "../ansi_color_chart/ansi_color_chart.hpp"
 #include "../Arm-logic/Serial-Data-logic/Serial-conection/serial-conection.hpp"
+#include <thread>
+#include <chrono>
 
 using namespace std;
 
@@ -59,5 +61,6 @@ bool boot_up_GUI::boot_GUI() {
 
     logger.log_to("[DEBUG] GUI Boot: OK");
     terminal_out.terminal_custom_output("GUI boot finished, waiting 2 sec ", ansi_color_chart::green);
+    this_thread::sleep_for(std::chrono::milliseconds(2000));
     return true;
 }
