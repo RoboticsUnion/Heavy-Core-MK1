@@ -1,0 +1,3 @@
+*.kicad_pcb binary
+*.kicad_sch binary
+*.kicad_pro binary
