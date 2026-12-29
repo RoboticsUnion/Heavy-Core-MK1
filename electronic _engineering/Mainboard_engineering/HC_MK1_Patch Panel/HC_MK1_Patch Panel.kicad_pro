@@ -52,7 +52,20 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "courtyards_overlap|372015000|153035000|c7a2a783-5a7d-4d9e-ab4b-55ccbfd4a64b|dddde6d8-0b3a-44e8-bde4-e71e154ad3c0",
+          ""
+        ],
+        [
+          "courtyards_overlap|372025000|155889000|1f494bd5-7c35-4524-bbc6-fef19174edba|c7a2a783-5a7d-4d9e-ab4b-55ccbfd4a64b",
+          ""
+        ],
+        [
+          "starved_thermal|370250000|154800000|5bd46989-e379-4f34-87f3-e460d8349ac3|3a595853-02d1-4702-be59-f7e21fdb5ebb|In1.Cu",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -96,7 +109,7 @@
         "shorting_items": "error",
         "silk_edge_clearance": "warning",
         "silk_over_copper": "warning",
-        "silk_overlap": "warning",
+        "silk_overlap": "ignore",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "error",
         "starved_thermal": "error",
