@@ -5,3 +5,5 @@ warning_CON1_ser_disc - Controller 1 (CON1) is not connected, so it cannot recei
 warning_CON2_ser_disc - Controller 2 (CON2) is not connected, so the chamber is unavailable. Check the USB cable, verify the COM port, and reconnect with: sudo serial connect CON2
 
 warning_HW_part_not_ok - A non-critical sensor is not OK and the boot sequence continues. Check the wiring of the sensor on the named axis and watch temperature and load until it is fixed.
+
+SAVE_SLOT_EMPTY - Save slot is empty pleas first send something over with an code blk befor using this

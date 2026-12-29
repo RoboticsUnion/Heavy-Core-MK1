@@ -1,10 +1,10 @@
 #include <EEPROM.h>
 
-const bool SIMULIERE_ERR = false;    // true = JOINT wird mit ERR beantwortet
+const bool SIMULIERE_ERR = false;     // true = MOVE/JOINT wird mit ERR beantwortet
 const unsigned long FAHRZEIT = 2000;  // ms, tut so als wuerde er fahren
-const int START = 2;                 // Byte 0-1 = Laenge des Logs
+const int START = 2;                  // Byte 0-1 = Laenge des Logs
 
-char zeile[48];
+char zeile[128];
 byte pos = 0;
 uint16_t laenge = 0;
 
@@ -31,11 +31,14 @@ void verarbeiten() {
 
   speichern(zeile);
 
-  int achse = 0;
-  if (strncmp(zeile, "JOINT ", 6) == 0) achse = atoi(zeile + 6);
+  bool bekannt = strncmp(zeile, "MOVE ", 5) == 0;
+  if (strncmp(zeile, "JOINT ", 6) == 0) {
+    int achse = atoi(zeile + 6);
+    bekannt = achse >= 1 && achse <= 6;
+  }
 
   delay(FAHRZEIT);
-  if (achse >= 1 && achse <= 6 && !SIMULIERE_ERR) Serial.println(F("OK"));
+  if (bekannt && !SIMULIERE_ERR) Serial.println(F("OK"));
   else Serial.println(F("ERR"));
 }
 

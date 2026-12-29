@@ -1,82 +1,849 @@
-[26-12-2026 01:16:45] [INFO] Startup terminal function
-[26-12-2026 01:16:51] [DEBUG] Starting fast connection sequence...
-[26-12-2026 01:16:51] [DEBUG] SERIAL- COM6 | Arduino
-[26-12-2026 01:16:51] [DEBUG] SERIAL- COM3 | Standard COM
-[26-12-2026 01:16:58] [DEBUG] GUI Port: COM3, Baudrate: 115200#
-[26-12-2026 01:17:04] [DEBUG] CON1 Port: C, Baudrate: 
-[26-12-2026 01:17:05] [DEBUG] CON2 Port: , Baudrate: 
-[26-12-2026 01:17:05] [DEBUG] GUI connection successful!
-[26-12-2026 01:17:05] [ERROR] Function menu: invalid stoi argument
-[26-12-2026 01:17:06] [DEBUG] Starting fast disconnection sequence...
-[26-12-2026 01:17:06] [DEBUG] All serial connections disconnected.
-[26-12-2026 01:17:08] [DEBUG] Starting fast connection sequence...
-[26-12-2026 01:17:08] [DEBUG] SERIAL- COM6 | Arduino
-[26-12-2026 01:17:08] [DEBUG] SERIAL- COM3 | Standard COM
-[26-12-2026 01:17:12] [DEBUG] GUI Port: COM3, Baudrate: 115200
-[26-12-2026 01:17:19] [DEBUG] CON1 Port: COM6, Baudrate: 9600
-[26-12-2026 01:17:19] [DEBUG] CON2 Port: , Baudrate: 
-[26-12-2026 01:17:19] [DEBUG] GUI connection successful!
-[26-12-2026 01:17:19] [ERROR] error_opening_port_CON1
-[26-12-2026 01:17:21] [ERROR] SERIAL_CONNECT_FAILED (CON1)
-[26-12-2026 01:17:22] [DEBUG] CON1 connection failed!
-[26-12-2026 01:17:25] Waiting for Serial BEGINN
-[26-12-2026 01:18:24] [DEBUG] Received 75 serial bytes
-[26-12-2026 01:18:24] Serial BEGIN
-[26-12-2026 01:18:24] Reading code block... waiting for END
-[26-12-2026 01:18:24] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
-[26-12-2026 01:18:24] [DEBUG] Added code-block line: MOVE 40 40 20 0 0 0
-[26-12-2026 01:18:24] [DEBUG] Added code-block line: MOVE 60 60 20 0 0 0
-[26-12-2026 01:18:24] Serial END
-[26-12-2026 01:18:35] Validating: MOVE 20 20 20 0 0 0
-[26-12-2026 01:18:35] Validating: MOVE 40 40 20 0 0 0
-[26-12-2026 01:18:35] Validating: MOVE 60 60 20 0 0 0
-[26-12-2026 01:18:35] Saved code block to slot 1
-[26-12-2026 01:18:35] Parser function
-[26-12-2026 01:18:35] [DEBUG] split function
-[26-12-2026 01:18:35] [DialogiXMOVE] MOVE-Command
-[26-12-2026 01:18:35] Parser function
-[26-12-2026 01:18:35] [DEBUG] split function
-[26-12-2026 01:18:35] [DialogiXMOVE] MOVE-Command
-[26-12-2026 01:18:35] Parser function
-[26-12-2026 01:18:35] [DEBUG] split function
-[26-12-2026 01:18:35] [DialogiXMOVE] MOVE-Command
-[26-12-2026 01:18:35] IK_prep: Loaded command block with 3 commands.
-[26-12-2026 01:18:50] [DEBUG] Starting fast disconnection sequence...
-[26-12-2026 01:18:50] [DEBUG] All serial connections disconnected.
-[26-12-2026 01:18:54] [DEBUG] Starting fast connection sequence...
-[26-12-2026 01:18:54] [DEBUG] SERIAL- COM6 | Arduino
-[26-12-2026 01:18:54] [DEBUG] SERIAL- COM3 | Standard COM
-[26-12-2026 01:19:01] [DEBUG] GUI Port: COM3, Baudrate: 115200
-[26-12-2026 01:19:05] [DEBUG] CON1 Port: COM6, Baudrate: 9600
-[26-12-2026 01:19:07] [DEBUG] CON2 Port: , Baudrate: 
-[26-12-2026 01:19:07] [DEBUG] GUI connection successful!
-[26-12-2026 01:19:07] [DEBUG] CON1 connection successful!
-[26-12-2026 01:19:07] [ERROR] Function menu: invalid stoi argument
-[26-12-2026 01:19:13] Waiting for Serial BEGINN
-[26-12-2026 01:19:19] [DEBUG] Received 75 serial bytes
-[26-12-2026 01:19:19] Serial BEGIN
-[26-12-2026 01:19:19] Reading code block... waiting for END
-[26-12-2026 01:19:19] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
-[26-12-2026 01:19:19] [DEBUG] Added code-block line: MOVE 40 40 20 0 0 0
-[26-12-2026 01:19:19] [DEBUG] Added code-block line: MOVE 60 60 20 0 0 0
-[26-12-2026 01:19:19] Serial END
-[26-12-2026 01:19:25] Validating: MOVE 20 20 20 0 0 0
-[26-12-2026 01:19:25] Validating: MOVE 40 40 20 0 0 0
-[26-12-2026 01:19:25] Validating: MOVE 60 60 20 0 0 0
-[26-12-2026 01:19:25] Saved code block to slot 2
-[26-12-2026 01:19:25] Parser function
-[26-12-2026 01:19:25] [DEBUG] split function
-[26-12-2026 01:19:25] [DialogiXMOVE] MOVE-Command
-[26-12-2026 01:19:25] Parser function
-[26-12-2026 01:19:25] [DEBUG] split function
-[26-12-2026 01:19:25] [DialogiXMOVE] MOVE-Command
-[26-12-2026 01:19:25] Parser function
-[26-12-2026 01:19:25] [DEBUG] split function
-[26-12-2026 01:19:25] [DialogiXMOVE] MOVE-Command
-[26-12-2026 01:19:25] IK_prep: Loaded command block with 3 commands.
-[26-12-2026 01:19:28] [DEBUG]5
-[26-12-2026 01:19:28] [DEBUG] Controler ERR
-[26-12-2026 01:19:28] [ERROR] ik_calc: Controller meldet ERR bei: MOVE 45.000000 157.080475 30.237479 0.000000 172.682046 -45.000000
-[26-12-2026 01:19:28] IK_prep: Block aborted.
-[26-12-2026 01:20:24] [DEBUG] Starting fast disconnection sequence...
-[26-12-2026 01:20:24] [DEBUG] All serial connections disconnected.
+[29-12-2026 23:16:12] [INFO] Startup terminal function
+[29-12-2026 23:16:19] [ERROR] UNKNOWN_SHELL_COMMAND (login)
+[29-12-2026 23:16:31] [ERROR] UNKNOWN_SHELL_COMMAND (usage: user login <name>)
+[29-12-2026 23:16:41] [DEBUG] Database path: ../Terminal/Login-Register-Presetloading/preset-user.json
+[29-12-2026 23:16:41] [DEBUG] Username to find: rbu-main
+[29-12-2026 23:16:41] [DEBUG] Loaded JSON:
+{
+    "users": {
+        "rbu-main": {
+            "created_at": "23-12-2026 16:18:09",
+            "password": "rbu200",
+            "presets": {
+                "axis_1_acceleration": 50,
+                "axis_1_deceleration": 50,
+                "axis_1_endstop_max_angle": 180,
+                "axis_1_endstop_min_angle": -180,
+                "axis_1_gear_ratio": 1.0,
+                "axis_1_homing_direction": -1,
+                "axis_1_homing_offset": 0.0,
+                "axis_1_homing_speed": 10.0,
+                "axis_1_max_angle": 180,
+                "axis_1_max_current": 1.0,
+                "axis_1_max_load": 100.0,
+                "axis_1_max_motor_temp": 60.0,
+                "axis_1_max_speed": 50,
+                "axis_1_microsteps": 16,
+                "axis_1_min_angle": -180,
+                "axis_1_speed": 50,
+                "axis_1_steps_per_rev": 200,
+                "axis_1_x_ofset": 0,
+                "axis_1_y_ofset": 0,
+                "axis_1_z_ofset": 0,
+                "axis_1_ΔISTR_max": 0.2,
+                "axis_1_ΔISTR_min": 0.2,
+                "axis_2_acceleration": 50,
+                "axis_2_deceleration": 50,
+                "axis_2_endstop_max_angle": 180,
+                "axis_2_endstop_min_angle": -180,
+                "axis_2_gear_ratio": 1.0,
+                "axis_2_homing_direction": -1,
+                "axis_2_homing_offset": 0.0,
+                "axis_2_homing_speed": 10.0,
+                "axis_2_max_angle": 180,
+                "axis_2_max_current": 1.0,
+                "axis_2_max_load": 100.0,
+                "axis_2_max_motor_temp": 60.0,
+                "axis_2_max_speed": 50,
+                "axis_2_microsteps": 16,
+                "axis_2_min_angle": -180,
+                "axis_2_speed": 50,
+                "axis_2_steps_per_rev": 200,
+                "axis_2_x_ofset": 0,
+                "axis_2_y_ofset": 0,
+                "axis_2_z_ofset": 0,
+                "axis_2_ΔISTR_max": 0.2,
+                "axis_2_ΔISTR_min": 0.2,
+                "axis_3_acceleration": 50,
+                "axis_3_deceleration": 50,
+                "axis_3_endstop_max_angle": 180,
+                "axis_3_endstop_min_angle": -180,
+                "axis_3_gear_ratio": 1.0,
+                "axis_3_homing_direction": -1,
+                "axis_3_homing_offset": 0.0,
+                "axis_3_homing_speed": 10.0,
+                "axis_3_max_angle": 180,
+                "axis_3_max_current": 1.0,
+                "axis_3_max_load": 100.0,
+                "axis_3_max_motor_temp": 60.0,
+                "axis_3_max_speed": 50,
+                "axis_3_microsteps": 16,
+                "axis_3_min_angle": -180,
+                "axis_3_speed": 50,
+                "axis_3_steps_per_rev": 200,
+                "axis_3_x_ofset": 0,
+                "axis_3_y_ofset": 0,
+                "axis_3_z_ofset": 0,
+                "axis_3_ΔISTR_max": 0.2,
+                "axis_3_ΔISTR_min": 0.2,
+                "axis_4_acceleration": 50,
+                "axis_4_deceleration": 50,
+                "axis_4_endstop_max_angle": 180,
+                "axis_4_endstop_min_angle": -180,
+                "axis_4_gear_ratio": 1.0,
+                "axis_4_homing_direction": -1,
+                "axis_4_homing_offset": 0.0,
+                "axis_4_homing_speed": 10.0,
+                "axis_4_max_angle": 180,
+                "axis_4_max_current": 1.0,
+                "axis_4_max_load": 100.0,
+                "axis_4_max_motor_temp": 60.0,
+                "axis_4_max_speed": 50,
+                "axis_4_microsteps": 16,
+                "axis_4_min_angle": -180,
+                "axis_4_speed": 50,
+                "axis_4_steps_per_rev": 200,
+                "axis_4_x_ofset": 0,
+                "axis_4_y_ofset": 0,
+                "axis_4_z_ofset": 0,
+                "axis_4_ΔISTR_max": 0.2,
+                "axis_4_ΔISTR_min": 0.2,
+                "axis_5_acceleration": 50,
+                "axis_5_deceleration": 50,
+                "axis_5_endstop_max_angle": 180,
+                "axis_5_endstop_min_angle": -180,
+                "axis_5_gear_ratio": 1.0,
+                "axis_5_homing_direction": -1,
+                "axis_5_homing_offset": 0.0,
+                "axis_5_homing_speed": 10.0,
+                "axis_5_max_angle": 180,
+                "axis_5_max_current": 1.0,
+                "axis_5_max_load": 100.0,
+                "axis_5_max_motor_temp": 60.0,
+                "axis_5_max_speed": 50,
+                "axis_5_microsteps": 16,
+                "axis_5_min_angle": -180,
+                "axis_5_speed": 50,
+                "axis_5_steps_per_rev": 200,
+                "axis_5_x_ofset": 0,
+                "axis_5_y_ofset": 0,
+                "axis_5_z_ofset": 0,
+                "axis_5_ΔISTR_max": 0.2,
+                "axis_5_ΔISTR_min": 0.2,
+                "axis_6_acceleration": 50,
+                "axis_6_deceleration": 50,
+                "axis_6_endstop_max_angle": 180,
+                "axis_6_endstop_min_angle": -180,
+                "axis_6_gear_ratio": 1.0,
+                "axis_6_homing_direction": -1,
+                "axis_6_homing_offset": 0.0,
+                "axis_6_homing_speed": 10.0,
+                "axis_6_max_angle": 180,
+                "axis_6_max_current": 1.0,
+                "axis_6_max_load": 100.0,
+                "axis_6_max_motor_temp": 60.0,
+                "axis_6_max_speed": 50,
+                "axis_6_microsteps": 16,
+                "axis_6_min_angle": -180,
+                "axis_6_speed": 50,
+                "axis_6_steps_per_rev": 200,
+                "axis_6_x_ofset": 0,
+                "axis_6_y_ofset": 0,
+                "axis_6_z_ofset": 0,
+                "axis_6_ΔISTR_max": 0.2,
+                "axis_6_ΔISTR_min": 0.2,
+                "product": "HC-MK1",
+                "standard_l1_lenght": 210,
+                "standard_l2_lenght": 210,
+                "standard_l3_lenght": 210,
+                "standard_l4_lenght": 210,
+                "standard_l5_lenght": 210,
+                "standard_l6_lenght": 210
+            }
+        }
+    }
+}
+[29-12-2026 23:16:41] [DEBUG] Contains david: 
+[29-12-2026 23:16:41] [INFO] Login function
+[29-12-2026 23:16:41] [INFO] Load user preset function load: standard_l1_lenght for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: standard_l2_lenght for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: standard_l3_lenght for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: standard_l4_lenght for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: standard_l5_lenght for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: standard_l6_lenght for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: product for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_acceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_acceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_acceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_acceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_acceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_acceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_deceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_deceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_deceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_deceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_deceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_deceleration for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_max_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_max_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_max_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_max_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_max_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_max_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_ΔISTR_max for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_ΔISTR_max for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_ΔISTR_max for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_ΔISTR_max for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_ΔISTR_max for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_ΔISTR_max for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_ΔISTR_min for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_ΔISTR_min for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_ΔISTR_min for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_ΔISTR_min for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_ΔISTR_min for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_ΔISTR_min for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_x_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_x_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_x_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_x_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_x_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_x_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_y_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_y_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_y_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_y_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_y_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_y_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_z_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_z_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_z_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_z_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_z_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_z_ofset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_endstop_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_endstop_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_endstop_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_endstop_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_endstop_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_endstop_min_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_endstop_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_endstop_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_endstop_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_endstop_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_endstop_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_endstop_max_angle for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_homing_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_homing_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_homing_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_homing_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_homing_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_homing_speed for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_homing_direction for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_homing_direction for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_homing_direction for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_homing_direction for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_homing_direction for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_homing_direction for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_homing_offset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_homing_offset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_homing_offset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_homing_offset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_homing_offset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_homing_offset for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_steps_per_rev for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_steps_per_rev for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_steps_per_rev for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_steps_per_rev for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_steps_per_rev for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_steps_per_rev for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_microsteps for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_microsteps for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_microsteps for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_microsteps for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_microsteps for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_microsteps for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_gear_ratio for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_gear_ratio for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_gear_ratio for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_gear_ratio for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_gear_ratio for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_gear_ratio for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_max_current for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_max_current for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_max_current for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_max_current for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_max_current for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_max_current for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_max_motor_temp for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_max_motor_temp for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_max_motor_temp for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_max_motor_temp for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_max_motor_temp for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_max_motor_temp for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_1_max_load for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_2_max_load for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_3_max_load for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_4_max_load for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_5_max_load for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Load user preset function load: axis_6_max_load for user: rbu-main
+[29-12-2026 23:16:41] [INFO] Preset loaded
+[29-12-2026 23:16:41] [INFO] Startup terminal function
+[29-12-2026 23:16:55] [DEBUG] Starting fast connection sequence...
+[29-12-2026 23:16:55] [DEBUG] SERIAL- COM3 | Standard COM
+[29-12-2026 23:16:55] [DEBUG] SERIAL- COM9 | Arduino
+[29-12-2026 23:16:59] [DEBUG] GUI Port: COM3, Baudrate: 115200
+[29-12-2026 23:17:06] [DEBUG] CON1 Port: COM9, Baudrate: 9600
+[29-12-2026 23:17:06] [DEBUG] CON2 Port: , Baudrate: 
+[29-12-2026 23:17:06] [DEBUG] GUI connection successful!
+[29-12-2026 23:17:06] [DEBUG] CON1 connection successful!
+[29-12-2026 23:17:06] [ERROR] INVALID_BAUDRATE
+[29-12-2026 23:17:36] Waiting for Serial BEGINN
+[29-12-2026 23:17:40] [DEBUG] Received 76 serial bytes
+[29-12-2026 23:17:41] Serial BEGIN
+[29-12-2026 23:17:41] Reading code block... waiting for END
+[29-12-2026 23:17:41] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:17:41] [DEBUG] Added code-block line: MOVE 30 30 30 10 0 0
+[29-12-2026 23:17:41] [DEBUG] Added code-block line: MOVE 90 90 10 0 0 0
+[29-12-2026 23:17:41] Serial END
+[29-12-2026 23:17:44] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:17:44] Validating: MOVE 30 30 30 10 0 0
+[29-12-2026 23:17:44] Validating: MOVE 90 90 10 0 0 0
+[29-12-2026 23:17:44] Saved code block to slot 1
+[29-12-2026 23:17:44] Parser function
+[29-12-2026 23:17:44] [DEBUG] split function
+[29-12-2026 23:17:44] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:17:44] Parser function
+[29-12-2026 23:17:44] [DEBUG] split function
+[29-12-2026 23:17:44] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:17:44] Parser function
+[29-12-2026 23:17:44] [DEBUG] split function
+[29-12-2026 23:17:44] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:17:44] IK_prep: Loaded command block with 3 commands.
+[29-12-2026 23:17:46] [DEBUG]4
+[29-12-2026 23:17:46] [DEBUG] Controler OK
+[29-12-2026 23:17:49] [DEBUG]4
+[29-12-2026 23:17:49] [DEBUG] Controler OK
+[29-12-2026 23:17:49] [ERROR] MOVE__POINT_NOT_REACHABLE
+[29-12-2026 23:17:53] IK_prep: Block aborted.
+[29-12-2026 23:17:53] [ERROR] CODE_BLOCK_ABORTED
+[29-12-2026 23:18:18] Waiting for Serial BEGINN
+[29-12-2026 23:18:39] [DEBUG] Received 256 serial bytes
+[29-12-2026 23:18:39] Serial BEGIN
+[29-12-2026 23:18:39] Reading code block... waiting for END
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:39] [DEBUG] Received 71 serial bytes
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:39] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:39] Serial END
+[29-12-2026 23:18:42] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:42] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:42] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:42] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:42] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:18:42] Validating: MOVE 30 30 30 10 0 0
+[29-12-2026 23:18:42] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:18:42] Saved code block to slot 2
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] Parser function
+[29-12-2026 23:18:42] [DEBUG] split function
+[29-12-2026 23:18:42] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:18:42] IK_prep: Loaded command block with 15 commands.
+[29-12-2026 23:18:44] [DEBUG]4
+[29-12-2026 23:18:44] [DEBUG] Controler OK
+[29-12-2026 23:18:46] [DEBUG]4
+[29-12-2026 23:18:46] [DEBUG] Controler OK
+[29-12-2026 23:18:46] [ERROR] MOVE__POINT_NOT_REACHABLE
+[29-12-2026 23:18:53] IK_prep: Block aborted.
+[29-12-2026 23:18:53] [ERROR] CODE_BLOCK_ABORTED
+[29-12-2026 23:19:48] Waiting for Serial BEGINN
+[29-12-2026 23:19:48] [DEBUG] Received 256 serial bytes
+[29-12-2026 23:19:48] Serial BEGIN
+[29-12-2026 23:19:48] Reading code block... waiting for END
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:48] [DEBUG] Received 116 serial bytes
+[29-12-2026 23:19:49] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:49] [DEBUG] Added code-block line: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:49] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:49] [DEBUG] Added code-block line: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:49] [DEBUG] Added code-block line: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:49] [DEBUG] Added code-block line: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:49] Serial END
+[29-12-2026 23:19:51] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 20 20 20 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 0 5 0 0 0
+[29-12-2026 23:19:51] Validating: MOVE 10 10 0 0 0 0
+[29-12-2026 23:19:51] Saved code block to slot 3
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] Parser function
+[29-12-2026 23:19:51] [DEBUG] split function
+[29-12-2026 23:19:51] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:19:51] IK_prep: Loaded command block with 18 commands.
+[29-12-2026 23:19:54] [DEBUG]4
+[29-12-2026 23:19:54] [DEBUG] Controler OK
+[29-12-2026 23:19:56] [DEBUG]4
+[29-12-2026 23:19:56] [DEBUG] Controler OK
+[29-12-2026 23:19:56] [ERROR] MOVE__POINT_NOT_REACHABLE
+[29-12-2026 23:19:59] IK_prep: Block aborted.
+[29-12-2026 23:19:59] [ERROR] CODE_BLOCK_ABORTED
+[29-12-2026 23:20:54] Waiting for Serial BEGINN
+[29-12-2026 23:20:57] [DEBUG] Received 256 serial bytes
+[29-12-2026 23:20:57] Serial BEGIN
+[29-12-2026 23:20:57] Reading code block... waiting for END
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 5 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 5 0 6 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 5 0 7 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 6 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 7 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 8 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 5 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 5 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 5 0 6 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 5 0 7 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 6 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 7 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 8 0 5 0 0 0
+[29-12-2026 23:20:57] [DEBUG] Received 8 serial bytes
+[29-12-2026 23:20:57] [DEBUG] Added code-block line: MOVE 5 0 5 0 0 0
+[29-12-2026 23:20:57] Serial END
+[29-12-2026 23:21:00] Validating: MOVE 5 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 5 0 6 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 5 0 7 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 6 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 7 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 8 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 5 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 5 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 5 0 6 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 5 0 7 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 6 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 7 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 8 0 5 0 0 0
+[29-12-2026 23:21:00] Validating: MOVE 5 0 5 0 0 0
+[29-12-2026 23:21:00] Cleared all code-block save slots
+[29-12-2026 23:21:00] Saved code block to slot 1
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] Parser function
+[29-12-2026 23:21:00] [DEBUG] split function
+[29-12-2026 23:21:00] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:21:00] IK_prep: Loaded command block with 14 commands.
+[29-12-2026 23:21:02] [DEBUG]4
+[29-12-2026 23:21:02] [DEBUG] Controler OK
+[29-12-2026 23:21:04] [DEBUG]4
+[29-12-2026 23:21:04] [DEBUG] Controler OK
+[29-12-2026 23:21:07] [DEBUG]4
+[29-12-2026 23:21:07] [DEBUG] Controler OK
+[29-12-2026 23:21:09] [DEBUG]4
+[29-12-2026 23:21:09] [DEBUG] Controler OK
+[29-12-2026 23:21:11] [DEBUG]4
+[29-12-2026 23:21:11] [DEBUG] Controler OK
+[29-12-2026 23:21:14] [DEBUG]4
+[29-12-2026 23:21:14] [DEBUG] Controler OK
+[29-12-2026 23:21:16] [DEBUG]4
+[29-12-2026 23:21:16] [DEBUG] Controler OK
+[29-12-2026 23:21:19] [DEBUG]4
+[29-12-2026 23:21:19] [DEBUG] Controler OK
+[29-12-2026 23:21:21] [DEBUG]4
+[29-12-2026 23:21:21] [DEBUG] Controler OK
+[29-12-2026 23:21:23] [DEBUG]4
+[29-12-2026 23:21:23] [DEBUG] Controler OK
+[29-12-2026 23:21:26] [DEBUG]4
+[29-12-2026 23:21:26] [DEBUG] Controler OK
+[29-12-2026 23:21:28] [DEBUG]4
+[29-12-2026 23:21:28] [DEBUG] Controler OK
+[29-12-2026 23:21:30] [DEBUG]4
+[29-12-2026 23:21:30] [DEBUG] Controler OK
+[29-12-2026 23:21:33] [DEBUG]4
+[29-12-2026 23:21:33] [DEBUG] Controler OK
+[29-12-2026 23:22:02] [ERROR] UNKNOWN_SHELL_COMMAND (usage: sudo code slot <1-3>)
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] Parser function
+[29-12-2026 23:22:13] [DEBUG] split function
+[29-12-2026 23:22:13] [DialogiXMOVE] MOVE-Command
+[29-12-2026 23:22:13] IK_prep: Loaded command block with 14 commands.
+[29-12-2026 23:22:15] [DEBUG]4
+[29-12-2026 23:22:15] [DEBUG] Controler OK
+[29-12-2026 23:22:18] [DEBUG]4
+[29-12-2026 23:22:18] [DEBUG] Controler OK
+[29-12-2026 23:22:20] [DEBUG]4
+[29-12-2026 23:22:20] [DEBUG] Controler OK
+[29-12-2026 23:22:22] [DEBUG]4
+[29-12-2026 23:22:22] [DEBUG] Controler OK
+[29-12-2026 23:22:25] [DEBUG]4
+[29-12-2026 23:22:25] [DEBUG] Controler OK
+[29-12-2026 23:22:27] [DEBUG]4
+[29-12-2026 23:22:27] [DEBUG] Controler OK
+[29-12-2026 23:22:29] [DEBUG]4
+[29-12-2026 23:22:29] [DEBUG] Controler OK
+[29-12-2026 23:22:32] [DEBUG]4
+[29-12-2026 23:22:32] [DEBUG] Controler OK
+[29-12-2026 23:22:34] [DEBUG]4
+[29-12-2026 23:22:34] [DEBUG] Controler OK
+[29-12-2026 23:22:36] [DEBUG]4
+[29-12-2026 23:22:36] [DEBUG] Controler OK
+[29-12-2026 23:22:39] [DEBUG]4
+[29-12-2026 23:22:39] [DEBUG] Controler OK
+[29-12-2026 23:22:41] [DEBUG]4
+[29-12-2026 23:22:41] [DEBUG] Controler OK
+[29-12-2026 23:22:44] [DEBUG]4
+[29-12-2026 23:22:44] [DEBUG] Controler OK
+[29-12-2026 23:22:46] [DEBUG]4
+[29-12-2026 23:22:46] [DEBUG] Controler OK
+[29-12-2026 23:23:11] [ERROR] UNKNOWN_SHELL_COMMAND (sudo serial disconect)

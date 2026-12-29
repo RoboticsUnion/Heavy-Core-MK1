@@ -92,8 +92,6 @@ bool boot_up_axis1_6::homing_axis(int axis) {
 
 bool boot_up_axis1_6::boot_axis() {
 
-    // HERE WE MUST ADD AN PREPERATION TEXT
-
     terminal_out.terminal_custom_output(output_home_warning, ansi_color_chart::yellow);
 
     // Discovery phase

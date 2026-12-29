@@ -22,6 +22,7 @@
 #include "../Arm-logic/boot-up-sequenz/boot-up-GUI-CON/boot-up-GUI-CON.hpp"
 #include "../Arm-logic/boot-up-sequenz/boot-up-Main-CON/boot_axis1-6/boot-axis1-6.hpp"
 #include "../Arm-logic/IK-logic/IK-prep/IK-prep.hpp"
+#include "../Terminal/Run_saved_codes/run_saved_codes.hpp"
 
 #include <windows.h>
 
@@ -32,8 +33,11 @@ using namespace std;
 
 TerminalOUT terminal_out;
 
+run_saved_code_blk rscb;
+
 DeCode de_code;
 UserManager usr_manager;
+IK_prep ik;
 
 bool run = true;
 
@@ -103,6 +107,10 @@ static void all_functions_menu()
             "40. Load preset\n"
             "41. Change preset\n"
             "42. Show time\n"
+            "43. Run code blk 1\n"
+            "44. Run code blk 2\n"
+            "45. Run code blk 3\n"
+            
             " 0. Back");
 
         say("Function:");
@@ -167,7 +175,7 @@ static void all_functions_menu()
                 if (!is_open(serial.m_hSerialGUI, "GUI")) break;
 
                 const vector<string> block = data_prep.read_serial_GUI_code_block();
-                IK_prep ik;
+                
                 ik.load_block(de_code.DeCode_code_blk(block));
 
                 if (!is_open(serial.m_hSerialCON1, "CON1")) break;
@@ -196,6 +204,9 @@ static void all_functions_menu()
                 break;
             }
             case 42: say(usr_manager.time()); break;
+            case 43: rscb.run_saved_code_blk1(); break;
+            case 44: rscb.run_saved_code_blk2(); break;
+            case 45: rscb.run_saved_code_blk3(); break;
 
             default: terminal_out.print_error("INVALID_MENU_OPTION"); break;
             }

@@ -242,7 +242,7 @@ bool Serial::check_port(HANDLE& handle, const char* warning) {
         return true;
     }
 
-    if (handle != INVALID_HANDLE_VALUE) {  // nur gültige Handles schließen
+    if (handle != INVALID_HANDLE_VALUE) { 
         CloseHandle(handle);
         handle = INVALID_HANDLE_VALUE;
     }

@@ -45,7 +45,7 @@ bool IK_prep::run() {
 
         if (!ok) {
             logger.log_to("IK_prep: Block aborted.");
-            terminal_out.terminal_custom_output("IK_prep: Block abgebrochen.", ansi_color_chart::bg_red);
+            terminal_out.print_error("CODE_BLOCK_ABORTED");
             return false;
         }
     }

@@ -35,3 +35,5 @@ public:
     // Arbeitet alle Befehle nacheinander ab, stoppt beim ersten Fehler.
     bool run();
 };
+
+extern IK_prep ik;

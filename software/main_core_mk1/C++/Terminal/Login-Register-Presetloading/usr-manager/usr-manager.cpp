@@ -536,6 +536,8 @@ bool UserManager::login_user(string user_name, string password) {
     loaded_user = to_lower(user_name);
     loaded_password = password;
 
+    usr_manager.startup_terminal(usr_manager.loaded_user);
+
     return true;
 
 }
