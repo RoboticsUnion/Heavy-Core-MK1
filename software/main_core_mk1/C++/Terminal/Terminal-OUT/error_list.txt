@@ -150,3 +150,18 @@ SUDO_NOT_LOGGED_IN - Log in before using sudo.
 
 SUDO_WRONG_PASSWORD - Wrong sudo password.
 
+CON1_RETURNED_ERROR - Error was returned back from controler 1 could not transmit movment.
+
+CON1_NO_RETURN_EMPTY - Return from controler 1 was empty.
+
+NOT_IMPLEMENTET_IK - specific IK functions is empty
+
+NO_USER_LOGGED_IN - No user is logged in so no preset can be loaded first pleas logg in
+
+PRESET_SUSPEKT - Logged user preset is not loaded or wrong pleas check
+
+MOVE__POINT_NOT_REACHABLE - MOVE function , the point is not reachable with your limits!
+
+JOINT_OVER_LIMIT - The specific JOINT is over the limit
+
+CODE_BLOCK_ABORTED - block was aborted because an error accured

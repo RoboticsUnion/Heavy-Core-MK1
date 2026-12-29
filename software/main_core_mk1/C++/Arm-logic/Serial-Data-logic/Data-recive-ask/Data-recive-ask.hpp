@@ -5,7 +5,7 @@
 #include <regex>
 
 class DataReciveAsk {
-    private:
+    public:
         bool read_sensor_data(int sensor_id); // reads one line from the serial port
         bool read_all_sensor_data(); // reads a complete code block from the serial port into a vector, line by line
         

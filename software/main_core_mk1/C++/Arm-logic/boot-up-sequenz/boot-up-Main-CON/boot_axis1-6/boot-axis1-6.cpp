@@ -84,12 +84,15 @@ namespace {
 }
 
 bool boot_up_axis1_6::homing_axis(int axis) {
+    // Not implemented yet.
+    
+    return false;
 
 }
 
 bool boot_up_axis1_6::boot_axis() {
 
-    // HERE WE MUST ADD AN PREPERATION TEXT
+    terminal_out.terminal_custom_output(output_home_warning, ansi_color_chart::yellow);
 
     // Discovery phase
     // Send PING command to the axis and wait for response
@@ -157,7 +160,6 @@ bool boot_up_axis1_6::boot_axis() {
 
     terminal_out.terminal_custom_output("Hardware Check: OK", ansi_color_chart::green); // - new success message
     logger.log_to("Hardware Check: OK");
-    return true; // - was missing before
 
     // Provisioning phase
     // From this section onwards, each axis is configured individually; the preceding section was structured such that everything followed one after another.
@@ -200,14 +202,18 @@ bool boot_up_axis1_6::boot_axis() {
     data_send.send_data_back_CON1("CRC1 22");
     if(data_rd_b.read_data_back_line_CON1() == "ERR"){
         terminal_out.print_error("boot_axis_return_err");
-        return;
+        return false;
     }
+
     this_thread::sleep_for(std::chrono::milliseconds(200));
 
     secure();
 
     // homing
-    bua1_6.homing_axis(1);
+    if(bua1_6.homing_axis(1) == false){
+        terminal_out.print_error("err_homing");
+        return false;
+    }
 
     terminal_out.terminal_custom_output("HOMING FINISHED AXIS 1", ansi_color_chart::green);
 
@@ -217,14 +223,17 @@ bool boot_up_axis1_6::boot_axis() {
     data_send.send_data_back_CON1("CRC1 22");
     if(data_rd_b.read_data_back_line_CON1() == "ERR"){
         terminal_out.print_error("boot_axis_return_err");
-        return;
+        return false;
     }
     this_thread::sleep_for(std::chrono::milliseconds(200));
 
     secure();
 
     // homing
-    bua1_6.homing_axis(2);
+    if(bua1_6.homing_axis(2) == false){
+        terminal_out.print_error("err_homing");
+        return false;
+    }
 
     terminal_out.terminal_custom_output("HOMING FINISHED AXIS 1", ansi_color_chart::green);
 
@@ -234,15 +243,16 @@ bool boot_up_axis1_6::boot_axis() {
     data_send.send_data_back_CON1("CRC1 22");
     if(data_rd_b.read_data_back_line_CON1() == "ERR"){
         terminal_out.print_error("boot_axis_return_err");
-        return;
+        return false;
     }
     this_thread::sleep_for(std::chrono::milliseconds(200));
 
     secure();
 
-    // homing
-    bua1_6.homing_axis(3);
-
+    if(bua1_6.homing_axis(3) == false){
+        terminal_out.print_error("err_homing");
+        return false;
+    }
     terminal_out.terminal_custom_output("HOMING FINISHED AXIS 1", ansi_color_chart::green);
 
     this_thread::sleep_for(std::chrono::milliseconds(200));
@@ -251,14 +261,16 @@ bool boot_up_axis1_6::boot_axis() {
     data_send.send_data_back_CON1("CRC1 22");
     if(data_rd_b.read_data_back_line_CON1() == "ERR"){
         terminal_out.print_error("boot_axis_return_err");
-        return;
+        return false;
     }
     this_thread::sleep_for(std::chrono::milliseconds(200));
 
     secure();
 
-    // homing
-    bua1_6.homing_axis(4);
+    if(bua1_6.homing_axis(4) == false){
+        terminal_out.print_error("err_homing");
+        return false;
+    }
 
     terminal_out.terminal_custom_output("HOMING FINISHED AXIS 1", ansi_color_chart::green);
 
@@ -268,14 +280,16 @@ bool boot_up_axis1_6::boot_axis() {
     data_send.send_data_back_CON1("CRC1 22");
     if(data_rd_b.read_data_back_line_CON1() == "ERR"){
         terminal_out.print_error("boot_axis_return_err");
-        return;
+        return false;
     }
     this_thread::sleep_for(std::chrono::milliseconds(200));
 
     secure();
 
-    // homing
-    bua1_6.homing_axis(5);
+    if(bua1_6.homing_axis(5) == false){
+        terminal_out.print_error("err_homing");
+        return false;
+    }
 
     terminal_out.terminal_custom_output("HOMING FINISHED AXIS 1", ansi_color_chart::green);
 
@@ -285,14 +299,17 @@ bool boot_up_axis1_6::boot_axis() {
     data_send.send_data_back_CON1("CRC1 22");
     if(data_rd_b.read_data_back_line_CON1() == "ERR"){
         terminal_out.print_error("boot_axis_return_err");
-        return;
+        return false;
     }
     this_thread::sleep_for(std::chrono::milliseconds(200));
 
     secure();
 
     // homing
-    bua1_6.homing_axis(6);
+    if(bua1_6.homing_axis(6) == false){
+        terminal_out.print_error("err_homing");
+        return false;
+    }
 
     terminal_out.terminal_custom_output("HOMING FINISHED AXIS 1", ansi_color_chart::green);
 
@@ -300,6 +317,6 @@ bool boot_up_axis1_6::boot_axis() {
 
     terminal_out.terminal_custom_output("AXIS WERE BOOTED!", ansi_color_chart::green);
 
-
+    return true;
 
 }

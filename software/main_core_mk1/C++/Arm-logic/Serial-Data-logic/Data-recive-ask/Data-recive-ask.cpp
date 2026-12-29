@@ -29,7 +29,7 @@ bool DataReciveAsk::read_sensor_data(int sensor_id) {
         return false;
     }
 
-    const std::string request = "data_get " + std::to_string(sensor_id);
+    const std::string request = "data_get " + std::to_string(sensor_id) + "\n";
 
     if (sensor_id <= 7) {
         if (!data_send.send_data_back_CON1(request)) {

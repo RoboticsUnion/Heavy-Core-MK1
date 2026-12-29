@@ -1228,35 +1228,7 @@ const char PAGE_RSD[] PROGMEM = R"GUIRSD(<!DOCTYPE html>
         </p>
     </div>
 
-    <section class="panel">
-    <h2>Request values</h2>
-    <div class="control-group">
-        <button type="button" class="main-options" data-axis="1">Axis 1</button>
-        <button type="button" class="main-options" data-axis="2">Axis 2</button>
-        <button type="button" class="main-options" data-axis="3">Axis 3</button>
-        <button type="button" class="main-options" data-axis="4">Axis 4</button>
-        <button type="button" class="main-options" data-axis="5">Axis 5</button>
-        <button type="button" class="main-options" data-axis="6">Axis 6</button>
-        <button type="button" class="main-options" data-axis="ALL">All axes</button>
-    </div>
-    <p id="request-status" class="normal_text" role="status"></p>
-</section>
-<script>
-document.querySelectorAll("[data-axis]").forEach(button => {
-    button.addEventListener("click", async () => {
-        const command = "READ SENSOR DATA " + button.dataset.axis;
-        const status = document.getElementById("request-status");
-        try {
-            await window.serialBridgeSend(command + "\n");
-            status.textContent = "Sent: " + command;
-        } catch (error) {
-            status.textContent = "Error: " + error.message;
-        }
-    });
-});
-</script>
-
-<!-- AXIS DATA -->
+    <!-- AXIS DATA -->
     <div class="axis-grid">
 
         <!-- Achse 1 -->
@@ -2523,7 +2495,7 @@ CHAMBER READ - CONTROLER TEMP</code></article>
 
                     // Text in Byte-Array umwandeln und senden
                     const normalizedProgram = gcodeText.replace(/\r\n?/g, "\n").replace(/\n+$/, "");
-                    const daten = textEncoder.encode(`BEGINN\n${normalizedProgram}\nEND\n`);
+                    const daten = textEncoder.encode(`${normalizedProgram}\n`);
                     await writer.write(daten);
 
 
